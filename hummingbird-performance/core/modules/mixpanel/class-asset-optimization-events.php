@@ -9,6 +9,7 @@
 namespace Hummingbird\Core\Modules\Mixpanel;
 
 use Hummingbird\Core\Modules\Minify;
+use Hummingbird\Core\Settings;
 use Hummingbird\Core\Utils;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -114,11 +115,17 @@ class Asset_Optimization_Events extends Events {
 		}
 
 		$stats = Utils::get_ao_stats_data();
+		$mode  = Utils::get_minification_mode();
+
+		if ( ! $mode ) {
+			// Nothing is switched on yet (or the module is still off while Dev Mode is being enabled): name the view instead.
+			$mode = array( 'advanced' === Settings::get_setting( 'view', 'minify' ) ? 'manual' : 'auto' );
+		}
 
 		return $this->track(
 			'ao_updated',
 			array(
-				'Mode'                => Utils::get_minification_mode(),
+				'Mode'                => $mode,
 				'assets_found'        => isset( $stats['enqueued_files'] ) ? (int) $stats['enqueued_files'] : 0,
 				'total_files'         => (int) Utils::minified_files_count(),
 				'filesize_reductions' => isset( $stats['compressed_size'] ) ? absint( $stats['compressed_size'] ) : 0,

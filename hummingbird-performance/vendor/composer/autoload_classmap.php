@@ -114,6 +114,8 @@ return array(
     'Hummingbird\\Core\\Modules\\Minify\\Housekeeper' => $baseDir . '/core/modules/minify/class-housekeeper.php',
     'Hummingbird\\Core\\Modules\\Minify\\Minify_Group' => $baseDir . '/core/modules/minify/class-minify-group.php',
     'Hummingbird\\Core\\Modules\\Minify\\Minify_Groups_List' => $baseDir . '/core/modules/minify/class-minify-groups-list.php',
+    'Hummingbird\\Core\\Modules\\Minify\\Pending_Queue' => $baseDir . '/core/modules/minify/class-pending-queue.php',
+    'Hummingbird\\Core\\Modules\\Minify\\Pending_Queue_Snapshot' => $baseDir . '/core/modules/minify/class-pending-queue-snapshot.php',
     'Hummingbird\\Core\\Modules\\Minify\\Scanner' => $baseDir . '/core/modules/minify/class-scanner.php',
     'Hummingbird\\Core\\Modules\\Minify\\Sources_Collector' => $baseDir . '/core/modules/minify/class-sources-collector.php',
     'Hummingbird\\Core\\Modules\\Minify\\URI_Rewriter' => $baseDir . '/core/modules/minify/class-uri-rewriter.php',

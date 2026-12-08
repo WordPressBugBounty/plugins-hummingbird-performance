@@ -90,9 +90,11 @@ class Page_Cache extends Module {
 	 */
 	public function run() {
 		// Init modules and perform pre-run checks.
-		$this->init_filesystem();
+		// Run compatibility checks first so init_filesystem() can see the FastCGI
+		// error and skip recreating advanced-cache.php when static cache is active.
 		$this->check_plugin_compatibility();
 		$this->check_fast_cgi_cache();
+		$this->init_filesystem();
 
 		add_action( 'admin_init', array( $this, 'maybe_update_advanced_cache' ) );
 
@@ -137,8 +139,8 @@ class Page_Cache extends Module {
 		add_action( 'update_option_theme_mods_' . get_option( 'stylesheet' ), array( $this, 'clear_cache_after_theme_mods_update' ), 10, 2 );
 		add_action( 'save_post_wp_global_styles', array( $this, 'clear_cache_after_global_styles_save' ), 10, 3 );
 
-		// Only cache pages when there are no errors.
-		if ( ! is_wp_error( $this->error ) ) {
+		// Only cache pages when there are no errors, and FastCGI/SSC isn't already caching.
+		if ( ! is_wp_error( $this->error ) && ! Fast_CGI::is_fast_cgi_enabled() ) {
 			$this->init_caching();
 		}
 	}
@@ -202,6 +204,24 @@ class Page_Cache extends Module {
 	}
 
 	/**
+	 * Get the module error message to surface to the UI, if any.
+	 *
+	 * 'fast-cgi-cache-active' is the expected steady state while static/FastCGI
+	 * caching is active per v3 behavior.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @return string|false
+	 */
+	public function get_display_error() {
+		if ( ! is_wp_error( $this->error ) || 'fast-cgi-cache-active' === $this->error->get_error_code() ) {
+			return false;
+		}
+
+		return $this->error->get_error_message();
+	}
+
+	/**
 	 * *************************
 	 * I. INIT FUNCTIONS
 	 *
@@ -255,12 +275,10 @@ class Page_Cache extends Module {
 			$this->error = new WP_Error(
 				'advanced-cache-detected',
 				Whitelabel::replace_branding_terms(
-					sprintf( /* translators: %1$s - opening a tag, %2$s - closing a tag, %3$s - button tag, %4$s - closing button tag */
-						__( 'Hummingbird has detected an advanced-cache.php file in your site’s wp-content directory. %1$sManage your plugins%2$s and disable any other active caching plugins to ensure Hummingbird’s page caching works properly.<br>If no other caching plugins are active, the advanced-cache.php may have been left by a previously used caching plugin. You can remove the file from the wp-content directory, or remove it via your file manager or FTP.%3$sRemove file%4$s', 'wphb' ),
-						'<a href="' . esc_url( network_admin_url( 'plugins.php' ) ) . '">',
-						'</a>',
-						'<br><button id="wphb-remove-advanced-cache" style="margin-top: 10px" class="sui-button sui-button-blue" role="button">',
-						'</button>'
+					sprintf( /* translators: %1$s - opening strong tag, %2$s - closing strong tag */
+						__( 'Hummingbird has detected an %1$sadvanced-cache.php%2$s file in your site’s wp-content directory. Manage your plugins and disable any other active caching plugins to ensure Hummingbird’s page caching works properly. If no other caching plugins are active, the file may have been left by a previously used caching plugin.', 'wphb' ),
+						'<strong>',
+						'</strong>'
 					)
 				)
 			);
@@ -588,12 +606,9 @@ class Page_Cache extends Module {
 			$this->error = new WP_Error(
 				'no-wp-config-file',
 				Whitelabel::replace_branding_terms(
-					sprintf( /* translators: %1$s - code tag, %2$s - closing code tag, %3$s - button tag, %4$s - closing button tag */
-						__( "Hummingbird could not locate your site’s wp-config.php file. Please ensure the following line has been added to the file:%1\$sdefine('WP_CACHE', true);%2\$sClick Retry to try again.%3\$sRetry%4\$s", 'wphb' ),
-						'<br><code>',
-						'</code><br><br>',
-						'<br><a href="' . esc_url( network_admin_url( 'admin.php?page=wphb-caching' ) ) . '" style="margin-top: 10px" class="sui-button sui-button-blue">',
-						'</a>'
+					sprintf( /* translators: %s - code line to add to wp-config.php. */
+						__( 'Hummingbird could not locate your site’s wp-config.php file. Please ensure the following line has been added to the file: %s.', 'wphb' ),
+						"define('WP_CACHE', true);"
 					)
 				)
 			);
@@ -606,11 +621,9 @@ class Page_Cache extends Module {
 			$this->error = new WP_Error(
 				'wp-config-not-writable',
 				Whitelabel::replace_branding_terms(
-					sprintf( /* translators: %1$s - code tag, %2$s - closing code tag, button tag, %3$s - closing button tag */
-						__( "Hummingbird could not write to your site’s wp-config.php file. Click Retry to try again, or manually add the following line to the file:%1\$sdefine('WP_CACHE', true);%2\$sRetry%3\$s", 'wphb' ),
-						'<br><code>',
-						'</code><br><a href="' . esc_url( network_admin_url( 'admin.php?page=wphb-caching' ) ) . '" style="margin-top: 10px" class="sui-button sui-button-blue">',
-						'</a>'
+					sprintf( /* translators: %s - code line to add to wp-config.php. */
+						__( 'Hummingbird could not write to your site’s wp-config.php file. Please manually add the following line to the file: %s.', 'wphb' ),
+						"define('WP_CACHE', true);"
 					)
 				)
 			);
@@ -675,7 +688,7 @@ class Page_Cache extends Module {
 	 * @used-by Page_Cache::init_caching()
 	 */
 	private static function get_file_cache_path() {
-		global $wphb_cache_config, $wphb_cache_file, $wphb_meta_file;
+		global $wphb_cache_config, $wphb_cache_file, $wphb_meta_file, $wphb_cache_file_404;
 
 		$request_uri = self::get_request_uri();
 
@@ -714,13 +727,16 @@ class Page_Cache extends Module {
 			// Likely path traversal attack attempt: https://www.synopsys.com/glossary/what-is-path-traversal.html
 			self::log_msg( 'Invalid cache file path: ' . $raw_file_path );
 
-			$wphb_cache_file = false;
-			$wphb_meta_file  = false;
+			$wphb_cache_file     = false;
+			$wphb_meta_file      = false;
+			$wphb_cache_file_404 = false;
 		} else {
 			$filename = str_replace( '//', '/', $raw_file_path );
 
-			$wphb_cache_file = $filename . $ext;
-			$wphb_meta_file  = $filename . '-meta.php';
+			// distinct names for 404.
+			$wphb_cache_file     = $filename . $ext;
+			$wphb_meta_file      = $filename . '-meta.php';
+			$wphb_cache_file_404 = $filename . '-404' . $ext;
 
 			self::log_msg( 'Caching to file: ' . $wphb_cache_file );
 		}
@@ -839,16 +855,24 @@ class Page_Cache extends Module {
 		global $wphb_cache_config;
 
 		// Remove empty values.
-		$agent_pattern = array_filter( $wphb_cache_config->exclude_agents );
-		if ( empty( $agent_pattern ) ) {
+		$agent_patterns = array_filter( $wphb_cache_config->exclude_agents );
+		if ( empty( $agent_patterns ) ) {
 			return false;
 		}
 
 		$agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? stripslashes( $_SERVER['HTTP_USER_AGENT'] ) : ''; // Input var ok.
 
-		// In case no user agent or agent is in exclude list, we do not cache the page.
-		if ( empty( $agent ) || in_array( $agent, $agent_pattern, true ) ) {
+		// No user agent sent at all - don't cache to be safe.
+		if ( empty( $agent ) ) {
 			return true;
+		}
+
+		// Match exact agents as well as agents that merely contain one of the patterns (case-insensitive).
+		foreach ( $agent_patterns as $pattern ) {
+			$pattern = trim( $pattern );
+			if ( '' !== $pattern && false !== stripos( $agent, $pattern ) ) {
+				return true;
+			}
 		}
 
 		return false;
@@ -1125,17 +1149,13 @@ class Page_Cache extends Module {
 	 * Save settings to file.
 	 *
 	 * @since   1.7.0
-	 * @param   array $settings  Settings array.
+	 * @param   array $settings     Settings array.
+	 * @param   bool  $clear_cache  Whether to purge the cache after saving. Default true.
 	 * @used-by \Hummingbird\Admin\Pages\Caching::on_load()
 	 */
-	public function save_settings( $settings ) {
+	public function save_settings( $settings, $clear_cache = true ) {
 		if ( ! is_array( $settings ) ) {
 			return;
-		}
-
-		// If non-member enable cache_identifier.
-		if ( ! Utils::is_member() ) {
-			$settings['settings']['cache_identifier'] = 1;
 		}
 
 		global $wphb_cache_config, $wphb_fs;
@@ -1152,6 +1172,10 @@ class Page_Cache extends Module {
 		self::log_msg( 'Writing configuration to: ' . $config_file );
 		$settings['safemode_status'] = SafeMode::instance()->get_status();
 		$this->write_file( $config_file, wp_json_encode( $settings ) );
+
+		if ( ! $clear_cache ) {
+			return;
+		}
 
 		$this->clear_cache();
 	}
@@ -1181,7 +1205,8 @@ class Page_Cache extends Module {
 		}
 
 		// Do not disable page caching completely on MU if disabling only for subsite.
-		if ( is_multisite() && ! is_network_admin() ) {
+		$is_network_admin = is_network_admin() || Utils::is_ajax_network_admin() || ( defined( 'WPHB_IS_NETWORK_ADMIN' ) && WPHB_IS_NETWORK_ADMIN );
+		if ( is_multisite() && ! $is_network_admin ) {
 			return;
 		}
 
@@ -1196,12 +1221,11 @@ class Page_Cache extends Module {
 
 		// Remove only Hummingbird file.
 		if ( false !== strpos( file_get_contents( $adv_cache_file ), 'WPHB_ADVANCED_CACHE' ) ) {
-			$msg = 'Page cache deactivation: error removing advanced-cache.php file.';
 			if ( unlink( $adv_cache_file ) ) {
 				self::log_msg( 'Page cache deactivation: advanced-cache.php file removed.' );
+			} else {
+				self::log_msg( 'Page cache deactivation: error removing advanced-cache.php file.' );
 			}
-
-			self::log_msg( $msg );
 		}
 
 		// Reset cached pages count to 0.
@@ -1303,7 +1327,7 @@ class Page_Cache extends Module {
 	 * @return string
 	 */
 	public function cache_request( $buffer ) {
-		global $wphb_cache_file, $wphb_cache_config, $wphb_meta_file;
+		global $wphb_cache_file, $wphb_cache_config, $wphb_meta_file, $wphb_cache_file_404;
 
 		if ( Fast_CGI::is_fast_cgi_enabled() ) {
 			self::log_msg( 'Page not cached. Static server cache is enabled.' );
@@ -1376,8 +1400,11 @@ class Page_Cache extends Module {
 		$content = apply_filters( 'wphb_cache_content', $content );
 
 		if ( $wphb_cache_file ) {
+			$target_file = $is_404 ? $wphb_cache_file_404 : $wphb_cache_file;
+			$stale_file  = $is_404 ? $wphb_cache_file : $wphb_cache_file_404;
+
 			// If this is php file and caching for logged-in users - add die() on top (except for when it's compressed, just to avoid that extra decoding step).
-			if ( preg_match( '/\.php/', basename( $wphb_cache_file ) ) && ! $is_404 && ( ! isset( $wphb_cache_config->compress ) || ! $wphb_cache_config->compress ) ) {
+			if ( preg_match( '/\.php/', basename( $target_file ) ) && ! $is_404 && ( ! isset( $wphb_cache_config->compress ) || ! $wphb_cache_config->compress ) ) {
 				$content = '<?php die(); ?>' . $content;
 			}
 
@@ -1387,8 +1414,12 @@ class Page_Cache extends Module {
 				$content = gzencode( $content, 7 );
 			}
 
-			self::log_msg( 'Saving page to cache file: ' . $wphb_cache_file );
-			$this->write_file( $wphb_cache_file, $content );
+			self::log_msg( 'Saving page to cache file: ' . $target_file );
+			$this->write_file( $target_file, $content );
+
+			if ( $stale_file && file_exists( $stale_file ) ) {
+				unlink( $stale_file );
+			}
 
 			// Cache Headers if enabled.
 			if ( $wphb_cache_config->cache_headers ) {
@@ -1410,9 +1441,14 @@ class Page_Cache extends Module {
 	 * @access  private
 	 * @used-by Page_Cache::init_caching()
 	 * @used-by Page_Cache::start_cache()
+	 * @param bool $is_404  Whether the cache file being served is the '-404' variant.
 	 */
-	private static function send_headers() {
+	private static function send_headers( $is_404 = false ) {
 		global $wphb_cache_file, $wphb_cache_config;
+
+		if ( $is_404 ) {
+			http_response_code( 404 );
+		}
 
 		$headers_default = array(
 			'Content-Type'  => 'Content-Type: text/html; charset=UTF-8',
@@ -1764,7 +1800,7 @@ class Page_Cache extends Module {
 	 * @used-by advanced-cache.php
 	 */
 	public static function serve_cache() {
-		global $wphb_cache_file, $wphb_cache_config, $wphb_meta_file;
+		global $wphb_cache_file, $wphb_cache_config, $wphb_meta_file, $wphb_cache_file_404;
 
 		// Exit early if in admin.
 		if ( is_admin() ) {
@@ -1781,6 +1817,13 @@ class Page_Cache extends Module {
 		 * Generate file path where the cache will be saved.
 		 */
 		self::get_file_cache_path();
+
+		// Fall back to the '-404'.
+		$serving_404 = false;
+		if ( ! file_exists( $wphb_cache_file ) && file_exists( $wphb_cache_file_404 ) ) {
+			$wphb_cache_file = $wphb_cache_file_404;
+			$serving_404     = true;
+		}
 
 		/**
 		 * 2. Check if the files are there?
@@ -1814,7 +1857,7 @@ class Page_Cache extends Module {
 
 			self::log_msg( 'Cached file found. Serving to user.' );
 
-			self::send_headers();
+			self::send_headers( $serving_404 );
 
 			self::send_file( $wphb_cache_file );
 		}
@@ -1827,7 +1870,7 @@ class Page_Cache extends Module {
 	 * @used-by init action
 	 */
 	public function init_caching() {
-		global $wphb_cache_file, $wphb_cache_config, $wphb_meta_file;
+		global $wphb_cache_file, $wphb_cache_config, $wphb_meta_file, $wphb_cache_file_404;
 
 		if ( ! self::should_cache_request( self::get_request_uri() ) ) {
 			return;
@@ -1840,7 +1883,15 @@ class Page_Cache extends Module {
 		 */
 		self::get_file_cache_path();
 
-		$is_cached = file_exists( $wphb_cache_file );
+		$is_cached   = file_exists( $wphb_cache_file );
+		$serving_404 = false;
+
+		// Fall back to the '-404'.
+		if ( ! $is_cached && file_exists( $wphb_cache_file_404 ) ) {
+			$wphb_cache_file = $wphb_cache_file_404;
+			$is_cached       = true;
+			$serving_404     = true;
+		}
 
 		if ( $is_cached && $wphb_cache_config->cache_headers ) {
 			$is_cached = file_exists( $wphb_meta_file );
@@ -1852,7 +1903,7 @@ class Page_Cache extends Module {
 		if ( $is_cached ) {
 			self::log_msg( 'Cached file found. Serving to user.' );
 
-			self::send_headers();
+			self::send_headers( $serving_404 );
 
 			self::send_file( $wphb_cache_file );
 		} else {
@@ -2080,10 +2131,11 @@ class Page_Cache extends Module {
 		$options        = parent::get_options();
 		$network_action = false;
 
+		// We need to use this `define` for calls from Hub.
+		$is_network_admin = is_network_admin() || Utils::is_ajax_network_admin() || ( defined( 'WPHB_IS_NETWORK_ADMIN' ) && WPHB_IS_NETWORK_ADMIN );
+
 		if ( is_multisite() ) {
-			// We need to use this `define` for calls from Hub.
-			$is_network_admin = defined( 'WPHB_IS_NETWORK_ADMIN' ) && WPHB_IS_NETWORK_ADMIN;
-			if ( $network && ( is_network_admin() || Utils::is_ajax_network_admin() || $is_network_admin ) ) {
+			if ( $network && $is_network_admin ) {
 				// Updating for the whole network.
 				$network_action        = true;
 				$options['enabled']    = $value;
@@ -2112,7 +2164,7 @@ class Page_Cache extends Module {
 		}
 
 		// Do not disable global cache, when disabled on subsite.
-		if ( is_multisite() && ! is_network_admin() ) {
+		if ( is_multisite() && ! $is_network_admin ) {
 			return;
 		}
 
@@ -2195,11 +2247,22 @@ class Page_Cache extends Module {
 	 * @return bool
 	 */
 	public function module_status() {
-		$options = Settings::get_settings( 'page_cache' );
-
 		if ( Fast_CGI::is_fast_cgi_enabled() ) {
 			return true;
 		}
+
+		return $this->is_locally_enabled();
+	}
+
+	/**
+	 * Check if local page caching is turned on via its own settings, ignoring FastCGI status.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @return bool
+	 */
+	public function is_locally_enabled() {
+		$options = Settings::get_settings( 'page_cache' );
 
 		if ( false === $options['enabled'] ) {
 			return false;
@@ -2215,7 +2278,8 @@ class Page_Cache extends Module {
 			$current = $options['enabled'];
 		}
 
-		return $current;
+		// $current can be 'blog-admins' (truthy string, not a real bool) here.
+		return (bool) $current;
 	}
 
 	/**
@@ -2431,6 +2495,19 @@ class Page_Cache extends Module {
 		}
 
 		return false;
+	}
+
+	/**
+	 * Check if page cache is disabled by network settings.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @param array $options Page cache options.
+	 *
+	 * @return bool
+	 */
+	public static function is_disabled_by_network( $options ) :bool {
+		return is_multisite() && ! Fast_CGI::is_fast_cgi_enabled() && isset( $options['enabled'] ) && false === $options['enabled'];
 	}
 
 }

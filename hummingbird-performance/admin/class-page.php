@@ -236,7 +236,7 @@ abstract class Page {
 					'canManageNetwork'        => is_multisite() && current_user_can( 'manage_network' ),
 					'trackingEnabled'         => Utils::get_module( 'mixpanel_analytics' )->is_active(),
 					'logoUrl'                 => WPHB_DIR_URL . 'admin/assets/image/hb-icon@2x.png',
-					'wpmudevUrl'              => Utils::get_link( 'wpmudev', 'hummingbird_page_header' ),
+					'wpmudevUrl'              => Utils::get_link( 'hub' ),
 					'supportUrl'              => Utils::get_link( 'support', 'hummingbird_page_header' ),
 					'docsUrl'                 => Utils::get_documentation_url( $this->get_slug(), $view ),
 					'roadmapUrl'              => Utils::get_link( 'roadmap', 'hummingbird_profile_avatar_roadmap' ),
@@ -290,6 +290,10 @@ abstract class Page {
 	 * @return string Empty when there is nothing to show.
 	 */
 	protected function get_ao_scan_notice() {
+		if ( 'wphb-setup' === $this->get_slug() ) {
+			return '';
+		}
+
 		$cap = is_multisite() ? 'manage_network_plugins' : 'update_plugins';
 		if ( ! current_user_can( $cap ) ) {
 			return '';
@@ -315,6 +319,10 @@ abstract class Page {
 	 * @return array Empty array when there's nothing to show.
 	 */
 	protected function get_rate_notice() {
+		if ( 'wphb-setup' === $this->get_slug() ) {
+			return array();
+		}
+
 		$notice = $this->admin_notices->get_free_rated_notice();
 		if ( empty( $notice ) ) {
 			return array();
@@ -336,6 +344,10 @@ abstract class Page {
 	 * @return bool
 	 */
 	protected function get_share_usage_data_notice() {
+		if ( 'wphb-setup' === $this->get_slug() ) {
+			return false;
+		}
+
 		return (bool) $this->admin_notices->get_share_usage_data_notice();
 	}
 
@@ -348,6 +360,11 @@ abstract class Page {
 	 * @return array
 	 */
 	protected function get_global_notices() {
+		// No toasts on the setup wizard.
+		if ( 'wphb-setup' === $this->get_slug() ) {
+			return array();
+		}
+
 		$notices = array();
 
 		$builders = array(

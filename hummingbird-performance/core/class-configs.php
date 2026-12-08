@@ -36,6 +36,13 @@ class Configs {
 	const DELETED_HUB_IDS_OPTION = 'wphb-deleted-hub-config-ids';
 
 	/**
+	 * Site option holding Hub config ids whose name or note changed here but the Hub has not accepted yet.
+	 *
+	 * @since 4.0.0
+	 */
+	const PENDING_HUB_EDITS_OPTION = 'wphb-pending-hub-config-edits';
+
+	/**
 	 * Config defaults (that are different from plugin defaults).
 	 *
 	 * @var array $defaults
@@ -97,12 +104,92 @@ class Configs {
 			array(
 				'name'        => sanitize_text_field( $config['name'] ?? '' ),
 				'description' => sanitize_text_field( $config['description'] ?? '' ),
-				'package'     => array(
-					'name' => Utils::is_member() ? 'Hummingbird Pro' : 'Hummingbird',
-					'id'   => self::PACKAGE_ID,
-				),
+				'package'     => $this->get_hub_package(),
 				'config'      => wp_json_encode( $config['config'] ?? array() ),
 			)
+		);
+	}
+
+	/**
+	 * Send the changed name or note of Hub-synced configs to the Hub, otherwise the next re-check brings the old one back.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @param array $existing Stored list before the save.
+	 * @param array $list     Stored list after the save.
+	 *
+	 * @return array Hub ids the Hub did not accept; they are retried on the next re-check.
+	 */
+	public function sync_edits_to_hub( $existing, $list ) {
+		$existing_by_id = array_column( $existing, null, 'id' );
+		$failed         = array();
+
+		foreach ( $list as $config ) {
+			if ( ! isset( $config['id'], $existing_by_id[ $config['id'] ] ) ) {
+				continue;
+			}
+
+			$previous = $existing_by_id[ $config['id'] ];
+			$hub_id   = isset( $previous['hub_id'] ) ? (string) $previous['hub_id'] : '';
+
+			// Only the stored Hub id is used; a posted one that differs cannot point the edit at another config.
+			if ( '' === $hub_id || (string) ( $config['hub_id'] ?? '' ) !== $hub_id ) {
+				continue;
+			}
+
+			if ( ( $previous['name'] ?? '' ) === ( $config['name'] ?? '' ) && ( $previous['description'] ?? '' ) === ( $config['description'] ?? '' ) ) {
+				continue;
+			}
+
+			if ( $this->update_config_on_hub( $hub_id, $config ) ) {
+				$this->remove_pending_hub_edit( $hub_id );
+			} else {
+				$this->add_pending_hub_edit( $hub_id );
+				$failed[] = $hub_id;
+			}
+		}
+
+		return $failed;
+	}
+
+	/**
+	 * Send a config's current name and note to the Hub.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @param string $hub_id Hub config id.
+	 * @param array  $config Stored config row.
+	 *
+	 * @return bool True when the Hub accepted it.
+	 */
+	private function update_config_on_hub( $hub_id, $config ) {
+		if ( ! Utils::has_access_to_hub() ) {
+			return false;
+		}
+
+		$response = Utils::get_api()->package_configs->update_config(
+			$hub_id,
+			array(
+				'name'        => sanitize_text_field( $config['name'] ?? '' ),
+				'description' => sanitize_text_field( $config['description'] ?? '' ),
+				'package'     => $this->get_hub_package(),
+			)
+		);
+
+		return ! is_wp_error( $response );
+	}
+
+	/**
+	 * The package block every Hub config request carries.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @return array
+	 */
+	private function get_hub_package() {
+		return array(
+			'name' => Utils::is_member() ? 'Hummingbird Pro' : 'Hummingbird',
+			'id'   => self::PACKAGE_ID,
 		);
 	}
 
@@ -340,6 +427,10 @@ class Configs {
 			);
 		}
 
+		// Edits the Hub has not accepted yet go first, so the list fetched below already carries them.
+		$stored  = $this->get_stored_configs();
+		$pending = $this->retry_pending_hub_edits( $stored );
+
 		$response = Utils::get_api()->package_configs->get_configs( self::PACKAGE_ID );
 
 		if ( is_wp_error( $response ) ) {
@@ -355,7 +446,6 @@ class Configs {
 			);
 		}
 
-		$stored   = $this->get_stored_configs();
 		$deleted  = $this->get_deleted_hub_ids();
 		$next     = array();
 		$consumed = array();
@@ -403,9 +493,13 @@ class Configs {
 				'date' => $hub_config['date'],
 			);
 
-			$updated['hub_id']      = $hub_config['id'];
-			$updated['name']        = $hub_config['name'];
-			$updated['description'] = $hub_config['description'];
+			$updated['hub_id'] = $hub_config['id'];
+
+			// An edit the Hub has not accepted yet outranks the Hub copy until its retry succeeds.
+			if ( ! is_array( $match ) || ! in_array( $hub_id, $pending, true ) ) {
+				$updated['name']        = $hub_config['name'];
+				$updated['description'] = $hub_config['description'];
+			}
 
 			if ( ! empty( $hub_config['config'] ) ) {
 				$updated['config'] = $hub_config['config'];
@@ -427,6 +521,7 @@ class Configs {
 		}
 
 		update_site_option( 'wphb-preset_configs', $next );
+		$this->prune_pending_hub_edits( $next );
 
 		return $next;
 	}
@@ -572,6 +667,85 @@ class Configs {
 		$ids = array_diff( $this->get_deleted_hub_ids(), array( (string) $hub_id ) );
 
 		update_site_option( self::DELETED_HUB_IDS_OPTION, array_values( $ids ) );
+	}
+
+	/**
+	 * Hub config ids with a local name or note change the Hub has not accepted yet.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @return array
+	 */
+	private function get_pending_hub_edits() {
+		return array_map( 'strval', (array) get_site_option( self::PENDING_HUB_EDITS_OPTION, array() ) );
+	}
+
+	/**
+	 * Remember a Hub config whose edit the Hub has not accepted yet.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @param string $hub_id Hub config id.
+	 */
+	private function add_pending_hub_edit( $hub_id ) {
+		$ids   = $this->get_pending_hub_edits();
+		$ids[] = (string) $hub_id;
+		update_site_option( self::PENDING_HUB_EDITS_OPTION, array_values( array_unique( $ids ) ) );
+	}
+
+	/**
+	 * Forget a pending edit once the Hub accepted it.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @param string $hub_id Hub config id.
+	 */
+	private function remove_pending_hub_edit( $hub_id ) {
+		$ids = array_diff( $this->get_pending_hub_edits(), array( (string) $hub_id ) );
+		update_site_option( self::PENDING_HUB_EDITS_OPTION, array_values( $ids ) );
+	}
+
+	/**
+	 * Send every pending edit again from the stored rows.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @param array $stored Stored configs.
+	 *
+	 * @return array Hub ids still pending afterwards.
+	 */
+	private function retry_pending_hub_edits( $stored ) {
+		$pending = $this->get_pending_hub_edits();
+
+		foreach ( $stored as $config ) {
+			$hub_id = isset( $config['hub_id'] ) ? (string) $config['hub_id'] : '';
+
+			if ( '' !== $hub_id && in_array( $hub_id, $pending, true ) && $this->update_config_on_hub( $hub_id, $config ) ) {
+				$this->remove_pending_hub_edit( $hub_id );
+				$pending = array_values( array_diff( $pending, array( $hub_id ) ) );
+			}
+		}
+
+		return $pending;
+	}
+
+	/**
+	 * Drop pending edits of configs that no longer exist here or on the Hub.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @param array $configs The stored list after a re-check.
+	 */
+	private function prune_pending_hub_edits( $configs ) {
+		$kept = array();
+
+		foreach ( $configs as $config ) {
+			if ( ! empty( $config['hub_id'] ) ) {
+				$kept[] = (string) $config['hub_id'];
+			}
+		}
+
+		update_site_option( self::PENDING_HUB_EDITS_OPTION, array_values( array_intersect( $this->get_pending_hub_edits(), $kept ) ) );
 	}
 
 	/**

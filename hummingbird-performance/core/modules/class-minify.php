@@ -11,6 +11,7 @@ use Calotes\Model\Setting;
 use Hummingbird\Admin\Ajax\Notices;
 use Hummingbird\Core\Filesystem;
 use Hummingbird\Core\Module;
+use Hummingbird\Core\Mutex;
 use Hummingbird\Core\SafeMode;
 use Hummingbird\Core\Settings;
 use Hummingbird\Core\Utils;
@@ -33,6 +34,13 @@ class Minify extends Module {
 	 * @var array
 	 */
 	private $group_queue = array();
+
+	/**
+	 * Pending queue.
+	 *
+	 * @var Minify\Pending_Queue
+	 */
+	private $pending_queue;
 
 	/**
 	 * Source collector.
@@ -123,13 +131,24 @@ class Minify extends Module {
 	const AO_TRANSIENT_NAME = 'wphb-processing';
 
 	/**
+	 * Seconds to wait for the queue-run lock before giving up.
+	 *
+	 * The loser of a run does not wait for the winner to finish; the winner is already draining
+	 * the set, so the loser is refused at once and schedules a run before it returns.
+	 *
+	 * @var int
+	 */
+	const QUEUE_RUN_LOCK_TIMEOUT = 0;
+
+	/**
 	 * Initializes the module. Always executed even if the module is deactivated.
 	 *
 	 * We need the scanner module to be always active, because HB uses is_scanning to detect
 	 * if there is a scan going on.
 	 */
 	public function init() {
-		$this->scanner = new Minify\Scanner();
+		$this->scanner             = new Minify\Scanner();
+		$this->pending_queue       = new Minify\Pending_Queue();
 
 		add_filter( 'wp_hummingbird_is_active_module_minify', array( $this, 'minify_module_status' ) );
 
@@ -971,12 +990,8 @@ class Minify extends Module {
 	 */
 	public function trigger_process_queue_cron() {
 		// Trigger the queue through WP CRON, so we don't waste load time.
-		$this->sources_collector->save_collection();
-
-		$queue = $this->get_queue_to_process();
-		$this->add_items_to_persistent_queue( $queue );
-		$queue = $this->get_pending_persistent_queue();
-		if ( empty( $queue ) ) {
+		$this->pending_queue->add( $this->get_queue_to_process() );
+		if ( $this->pending_queue->is_empty() ) {
 			return;
 		}
 
@@ -991,69 +1006,105 @@ class Minify extends Module {
 	 * Process the queue: Minify and combine files
 	 */
 	public function process_queue() {
-		// Process the queue.
-		if ( get_transient( self::AO_TRANSIENT_NAME ) ) {
-			// Still processing. Try again.
+		$ran = false;
+
+		self::get_queue_run_mutex()->execute(
+			function () use ( &$ran ) {
+				$ran = true;
+
+				$this->pending_queue->discard_legacy();
+
+				$read = $this->pending_queue->read();
+
+				foreach ( $read->get_dropped_keys() as $dropped_key ) {
+					$this->pending_queue->remove( $dropped_key );
+				}
+
+				set_transient( self::AO_TRANSIENT_NAME, true, self::AO_TRANSIENT_EXPIRATION );
+				// Process 8 groups max in a request.
+				$count = 0;
+
+				foreach ( $read->get_groups() as $entry_key => $item ) {
+					if ( $count >= 8 ) {
+						break;
+					}
+
+					if ( $item->should_generate_file() ) {
+						$result = $item->process_group();
+						if ( is_wp_error( $result ) ) {
+							$this->errors_controller->add_server_error( $result );
+						}
+					}
+					if ( ! $this->pending_queue->remove( $entry_key ) ) {
+						$this->log( 'Pending group ' . $entry_key . ' was not acknowledged: no matching entry in the queue.' );
+					}
+					$count++;
+				}
+
+				// Completion is decided from the set as it is now, not from the snapshot the run started with.
+				$remaining = $this->pending_queue->read();
+
+				if ( ! $remaining->is_failed() && array() === $remaining->get_groups() ) {
+					// Finish processing.
+					delete_transient( self::AO_TRANSIENT_NAME );
+					// Update AO completion date.
+					self::update_ao_completion_time();
+					if ( defined( 'DOING_CRON' ) && DOING_CRON ) {
+						/**
+						 * Unfortunately, during cron we are not able to detect the first page load, so it will get cached.
+						 * Page load -> page caching and cron are triggered at the same time, but this is the limitation,
+						 * that page cache will not have the wphb-processing transient at this stage. To counter this,
+						 * we will purge all cache when Asset Optimization is done.
+						 *
+						 * @since 3.0.0
+						 * @see Page_Cache::cache_request() for transient check without cron.
+						 */
+						do_action( 'wphb_clear_page_cache' );
+					}
+				} else {
+					// Still needs processing, or the set could not be read: try again later.
+					if ( ! ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) ) {
+						self::schedule_process_queue_cron();
+					}
+					// Refresh transient.
+					set_transient( self::AO_TRANSIENT_NAME, true, self::AO_TRANSIENT_EXPIRATION );
+				}
+			}
+		);
+
+		if ( ! $ran ) {
+			// Another run holds the lock and will drain the set: make sure one is scheduled.
 			if ( ! ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) ) {
 				self::schedule_process_queue_cron();
 			}
-			return;
 		}
+	}
 
-		$queue = $this->get_pending_persistent_queue();
+	/**
+	 * Get the advisory lock that keeps two queue runs from overlapping.
+	 *
+	 * @return Mutex
+	 */
+	public static function get_queue_run_mutex() {
+		$mutex = new Mutex( self::get_queue_run_lock_name() );
 
-		set_transient( self::AO_TRANSIENT_NAME, true, self::AO_TRANSIENT_EXPIRATION );
-		// Process 10 groups max in a request.
-		$count = 0;
+		return $mutex->set_timeout( self::QUEUE_RUN_LOCK_TIMEOUT )->set_break_on_timeout( true );
+	}
 
-		$new_queue = $queue;
-		foreach ( $queue as $key => $item ) {
-			if ( $count >= 8 ) {
-				break;
-			}
-			if ( ! ( $item instanceof Minify\Minify_Group ) ) {
-				continue;
-			}
+	/**
+	 * Build the queue-run lock name, scoped to this install and site.
+	 *
+	 * An advisory lock name is global to the database server, so it carries the database, the
+	 * table prefix, and on multisite the site it guards.
+	 *
+	 * @return string
+	 */
+	private static function get_queue_run_lock_name() {
+		global $wpdb;
 
-			if ( $item->should_generate_file() ) {
-				$result = $item->process_group();
-				if ( is_wp_error( $result ) ) {
-					$this->errors_controller->add_server_error( $result );
-				}
-			}
-			$this->remove_item_from_persistent_queue( $item->hash );
-			unset( $new_queue[ $key ] );
-			$count++;
-		}
+		$site_scope = is_multisite() ? get_current_blog_id() . ':' . get_current_network_id() : 'single';
 
-		if ( ! ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) ) {
-			if ( ! empty( $new_queue ) ) {
-				// Still needs processing.
-				self::schedule_process_queue_cron();
-			}
-		}
-
-		if ( empty( $new_queue ) ) {
-			// Finish processing.
-			delete_transient( self::AO_TRANSIENT_NAME );
-			// Update AO completion date.
-			self::update_ao_completion_time();
-			if ( defined( 'DOING_CRON' ) && DOING_CRON ) {
-				/**
-				 * Unfortunately, during cron we are not able to detect the first page load, so it will get cached.
-				 * Page load -> page caching and cron are triggered at the same time, but this is the limitation,
-				 * that page cache will not have the wphb-processing transient at this stage. To counter this,
-				 * we will purge all cache when Asset Optimization is done.
-				 *
-				 * @since 3.0.0
-				 * @see Page_Cache::cache_request() for transient check without cron.
-				 */
-				do_action( 'wphb_clear_page_cache' );
-			}
-		} else {
-			// Refresh transient.
-			set_transient( self::AO_TRANSIENT_NAME, true, self::AO_TRANSIENT_EXPIRATION );
-		}
+		return 'wphb_ao_queue_run_' . md5( DB_NAME . '|' . $wpdb->prefix . '|' . $site_scope );
 	}
 
 	/**
@@ -1066,87 +1117,46 @@ class Minify extends Module {
 	}
 
 	/**
-	 * Save a list of groups to a persistent option in database.
-	 *
-	 * If a timeout happens during groups processing, we won't lose the data needed to process the rest of groups.
-	 *
-	 * @param array $items  Array of items.
-	 */
-	private function add_items_to_persistent_queue( $items ) {
-		// Nothing to be added.
-		if ( empty( $items ) ) {
-			return;
-		}
-
-		$current_queue = $this->get_pending_persistent_queue();
-		if ( empty( $current_queue ) ) {
-			update_option( 'wphb_process_queue', $items, 'no' );
-			return;
-		}
-
-		$updated = false;
-
-		$current_queue_hashes = wp_list_pluck( $current_queue, 'hash' );
-		foreach ( $items as $item ) {
-			if ( ! in_array( $item->hash, $current_queue_hashes, true ) ) {
-				$updated         = true;
-				$current_queue[] = $item;
-			}
-		}
-
-		if ( $updated ) {
-			update_option( 'wphb_process_queue', $current_queue, 'no' );
-		}
-	}
-
-	/**
-	 * Remove a group from the persistent queue
-	 *
-	 * @param string $hash  Item hash.
-	 */
-	private function remove_item_from_persistent_queue( $hash ) {
-		$queue = $this->get_pending_persistent_queue();
-		$items = wp_list_filter(
-			$queue,
-			array(
-				'hash' => $hash,
-			)
-		);
-
-		if ( ! $items ) {
-			return;
-		}
-
-		$keys = array_keys( $items );
-		foreach ( $keys as $key ) {
-			unset( $queue[ $key ] );
-		}
-
-		$queue = array_values( $queue );
-
-		if ( empty( $queue ) ) {
-			$this->delete_pending_persistent_queue();
-			return;
-		}
-
-		update_option( 'wphb_process_queue', $queue, 'no' );
-	}
-
-	/**
 	 * Get the list of groups that are yet pending to be processed
+	 *
+	 * @deprecated 4.1.0 Use read_pending_queue() instead.
+	 * @return Minify\Minify_Group[]
 	 */
 	public function get_pending_persistent_queue() {
-		$queue = get_option( 'wphb_process_queue', array() );
+		_deprecated_function( __METHOD__, '4.1.0', 'Hummingbird\Core\Modules\Minify::read_pending_queue' );
 
-		return is_array( $queue ) ? $queue : array();
+		return array_values( $this->pending_queue->read()->get_groups() );
+	}
+
+	/**
+	 * Read the pending queue.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @return Minify\Pending_Queue_Snapshot
+	 */
+	public function read_pending_queue() {
+		return $this->pending_queue->read();
+	}
+
+	/**
+	 * Discard a pending set stored in an older format.
+	 *
+	 * @see Minify\Pending_Queue::discard_legacy()
+	 */
+	public function discard_legacy_pending_queue() {
+		$this->pending_queue->discard_legacy();
 	}
 
 	/**
 	 * Deletes the persistent queue completely
+	 *
+	 * @deprecated 4.1.0 Use clear_pending_process_queue() instead.
 	 */
 	public function delete_pending_persistent_queue() {
-		delete_option( 'wphb_process_queue' );
-		wp_cache_delete( 'wphb_process_queue', 'options' );
+		_deprecated_function( __METHOD__, '4.1.0', 'Hummingbird\Core\Modules\Minify::clear_pending_process_queue' );
+
+		$this->pending_queue->delete();
 	}
 
 	/**
@@ -1202,11 +1212,16 @@ class Minify extends Module {
 
 	/**
 	 * Clear pending queue.
+	 *
+	 * Discards the whole pending set together with the run throttle and the loop warning, so a
+	 * site whose set has stopped draining can be reset by hand. Nothing else is removed: the
+	 * optimized files already generated stay where they are. The next page views re-queue the
+	 * groups they still need, so the set refills on its own and clearing it costs a reprocessing
+	 * pass rather than the work already done.
 	 */
 	public static function clear_pending_process_queue() {
 		delete_transient( 'wphb_infinite_loop_warning' );
-		delete_option( 'wphb_process_queue' );
-		wp_cache_delete( 'wphb_process_queue', 'options' );
+		( new Minify\Pending_Queue() )->delete();
 		delete_transient( self::AO_TRANSIENT_NAME );
 	}
 
@@ -1306,6 +1321,17 @@ class Minify extends Module {
 		}
 
 		return $current;
+	}
+
+	/**
+	 * Whether Asset Optimization is switched off for the whole network.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @return bool
+	 */
+	public static function is_disabled_network_wide() {
+		return is_multisite() && false === Settings::get_setting( 'enabled', 'minify' );
 	}
 
 	/**

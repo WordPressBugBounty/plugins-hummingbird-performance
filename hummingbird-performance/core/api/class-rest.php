@@ -7,7 +7,6 @@
 
 namespace Hummingbird\Core\Api;
 
-use Hummingbird\Core\Configs;
 use Hummingbird\Core\Modules\Minify;
 use Hummingbird\Core\Utils;
 use Hummingbird\Core\SafeMode;
@@ -101,24 +100,6 @@ class Rest {
 					return true;
 				},
 				'permission_callback' => '__return_true',
-			)
-		);
-
-		// Configs route.
-		register_rest_route(
-			$this->get_namespace(),
-			'/preset_configs',
-			array(
-				array(
-					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => array( $this, 'get_configs' ),
-					'permission_callback' => array( $this, 'check_manage_options_permissions' ),
-				),
-				array(
-					'methods'             => WP_REST_Server::CREATABLE,
-					'callback'            => array( $this, 'set_configs' ),
-					'permission_callback' => array( $this, 'check_manage_options_permissions' ),
-				),
 			)
 		);
 
@@ -274,61 +255,6 @@ class Rest {
 	}
 
 	/**
-	 * Gets the local list of configs.
-	 *
-	 * @since 3.0.1
-	 *
-	 * @return array
-	 */
-	public function get_configs() {
-		$stored_configs = get_site_option( 'wphb-preset_configs', false );
-
-		if ( false === $stored_configs ) {
-			$configs = new Configs();
-
-			$stored_configs = array( $configs->get_basic_config() );
-
-			update_site_option( 'wphb-preset_configs', $stored_configs );
-		}
-
-		return $stored_configs;
-	}
-
-	/**
-	 * Updates the local list of configs.
-	 *
-	 * @since 3.0.1
-	 *
-	 * @param WP_REST_Request $request Class containing the request data.
-	 *
-	 * @return array|WP_Error
-	 */
-	public function set_configs( $request ) {
-		$data = json_decode( $request->get_body(), true );
-
-		if ( ! is_array( $data ) ) {
-			return new WP_Error( '400', esc_html__( 'Missing configs data', 'wphb' ), array( 'status' => 400 ) );
-		}
-
-		foreach ( $data as $key => $value ) {
-			if ( isset( $value['name'] ) ) {
-				$name = sanitize_text_field( $value['name'] );
-
-				$data[ $key ]['name'] = empty( $name ) ? __( 'Undefined', 'wphb' ) : $name;
-			}
-
-			if ( isset( $value['description'] ) ) {
-				$data[ $key ]['description'] = sanitize_text_field( $value['description'] );
-			}
-		}
-
-		// We might want to sanitize before this.
-		update_site_option( 'wphb-preset_configs', $data );
-
-		return $data;
-	}
-
-	/**
 	 * Get asset optimization settings.
 	 *
 	 * @sicne 3.4.0
@@ -336,20 +262,39 @@ class Rest {
 	 * @return WP_REST_Response
 	 */
 	public function get_minify_settings() {
-		$minify_module  = Utils::get_module( 'minify' );
-		$options        = $minify_module->get_options();
-		$ao_queue_count = Utils::is_ao_status_bar_enabled() ? count( $minify_module->get_pending_persistent_queue() ) : 0;
-		$ao_queue       = array(
-			'aoQueueCount'    => $ao_queue_count,
-			'aoCompletedTime' => Utils::is_ao_status_bar_enabled() ? $options['ao_completed_time'] : '',
+		$minify_module = Utils::get_module( 'minify' );
+		$options       = $minify_module->get_options();
+		$ao_queue      = array(
+			'aoQueueCount'     => 0,
+			'aoQueueOldestAge' => null,
+			'aoQueueVersion'   => Minify\Pending_Queue::FORMAT_VERSION,
+			'aoQueueDropped'   => 0,
+			'aoQueueRunning'   => false,
+			'aoCompletedTime'  => Utils::is_ao_status_bar_enabled() ? $options['ao_completed_time'] : '',
 		);
 
-		if ( $ao_queue_count ) {
-			// we need error controller atleast if not all module actions.
-			if ( is_null( $minify_module->errors_controller ) ) {
-				$minify_module->errors_controller = new Minify\Errors_Controller();
+		if ( Utils::is_ao_status_bar_enabled() ) {
+			$queue_read                   = $minify_module->read_pending_queue();
+			$ao_queue['aoQueueCount']     = count( $queue_read->get_groups() );
+			$ao_queue['aoQueueOldestAge'] = $queue_read->get_oldest_age();
+			$ao_queue['aoQueueDropped']   = $queue_read->get_dropped_count();
+
+			// A probe on the same key: acquiring it means no run holds it; a refusal means one does.
+			$queue_run_in_progress = true;
+			Minify::get_queue_run_mutex()->set_timeout( 0 )->execute(
+				function () use ( &$queue_run_in_progress ) {
+					$queue_run_in_progress = false;
+				}
+			);
+			$ao_queue['aoQueueRunning'] = $queue_run_in_progress;
+
+			if ( $ao_queue['aoQueueCount'] ) {
+				// we need error controller atleast if not all module actions.
+				if ( is_null( $minify_module->errors_controller ) ) {
+					$minify_module->errors_controller = new Minify\Errors_Controller();
+				}
+				$minify_module->process_queue();
 			}
-			$minify_module->process_queue();
 		}
 
 		$response = array(

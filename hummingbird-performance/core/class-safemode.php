@@ -98,6 +98,24 @@ class SafeMode {
 	private const SETTING_META_KEYS = array( 'group', 'label', 'parent', 'parent_is', 'stored', 'values', 'hidden' );
 
 	/**
+	 * Keys Dev Mode's per-asset table writes directly; not staged individually (would be one row
+	 * per file), so checked separately via `has_dev_mode_file_changes()`.
+	 *
+	 * @var array
+	 */
+	public const DEV_MODE_FILE_SETTINGS = array(
+		'async',
+		'block',
+		'defer',
+		'dont_combine',
+		'dont_minify',
+		'fonts',
+		'inline',
+		'position',
+		'preload',
+	);
+
+	/**
 	 * Get the staged settings manifest, keyed by group.
 	 *
 	 * Each entry is `array( 'module', 'settings' )`. The module is the option set the settings
@@ -1434,6 +1452,10 @@ class SafeMode {
 			$changed = true;
 		}
 
+		if ( self::has_dev_mode_file_changes( $hb_settings, $safe_mode_settings ) ) {
+			$changed = true;
+		}
+
 		// Cache config file changes (excluding safemode_status).
 		if ( file_exists( $this->fs->basedir . '/wphb-cache.backup.php' ) &&
 			file_exists( $this->fs->basedir . '/wphb-cache.php' ) ) {
@@ -1471,6 +1493,58 @@ class SafeMode {
 		}
 
 		return $changed;
+	}
+
+	/**
+	 * Whether Dev Mode's per-asset settings differ between the live and Safe Mode copies.
+	 *
+	 * @param array $hb_settings        Live settings, unfiltered.
+	 * @param array $safe_mode_settings Safe Mode settings, unfiltered.
+	 *
+	 * @return bool
+	 */
+	public static function has_dev_mode_file_changes( array $hb_settings, array $safe_mode_settings ): bool {
+		$live = (array) ( $hb_settings['minify'] ?? array() );
+		$safe = (array) ( $safe_mode_settings['minify'] ?? array() );
+
+		// Same gating as `dont_minify`'s staged row - inactive settings shouldn't report as changed.
+		if ( ! self::is_parent_enabled( 'enabled', $safe ) || 'advanced' !== ( $safe['view'] ?? '' ) ) {
+			return false;
+		}
+
+		foreach ( self::DEV_MODE_FILE_SETTINGS as $key ) {
+			$live_value = self::normalize_file_setting_value( $live[ $key ] ?? null );
+			$safe_value = self::normalize_file_setting_value( $safe[ $key ] ?? null );
+
+			if ( $live_value !== $safe_value ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Recursively sort a file-setting value so storage order doesn't cause a false diff.
+	 *
+	 * @param mixed $value The value to normalize.
+	 * @return mixed
+	 */
+	private static function normalize_file_setting_value( $value ) {
+		if ( ! is_array( $value ) ) {
+			return $value;
+		}
+
+		$normalized = array_map( array( self::class, 'normalize_file_setting_value' ), $value );
+		$is_list    = array_keys( $normalized ) === range( 0, count( $normalized ) - 1 );
+
+		if ( $is_list ) {
+			sort( $normalized );
+		} else {
+			ksort( $normalized );
+		}
+
+		return $normalized;
 	}
 
 	/**

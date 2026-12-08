@@ -101,7 +101,7 @@
 					WPHBLazyComment.enableCommentLoad();
 				}
 
-				WPHBLazyComment.putCommentContent( wphbGlobal.commentForm, false );
+				WPHBLazyComment.putCommentContent( wphbGlobal.commentForm.html, false );
 			}
 			
 			// If we've the load on click enabled

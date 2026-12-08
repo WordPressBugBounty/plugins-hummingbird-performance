@@ -82,6 +82,10 @@ class Hosting extends Service {
 	 * @return array|mixed|object|WP_Error
 	 */
 	public function toggle_fast_cgi( $action ) {
+		if ( is_multisite() && ! current_user_can( 'manage_network' ) ) {
+			return false;
+		}
+
 		$site_id = $this->get_site_id();
 		if ( ! $site_id ) {
 			return false;
@@ -178,7 +182,6 @@ class Hosting extends Service {
 	 */
 	public function has_fast_cgi() {
 		$site_id = $this->get_site_id();
-
 		if ( $site_id && function_exists( 'wpmudev_hosting_features' ) ) {
 			$hosting_details = wpmudev_hosting_features();
 			if ( isset( $hosting_details['static_cache'] ) ) {

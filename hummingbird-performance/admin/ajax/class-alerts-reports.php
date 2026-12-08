@@ -59,7 +59,94 @@ class Alerts_Reports {
 			die();
 		}
 
+		$this->refresh_alert_recipients_from_hub();
+
 		wp_send_json_success( self::get_page_data() );
+	}
+
+	/**
+	 * Update the stored alert recipients' confirmation status (pending/subscribed/can resend) from the Hub.
+	 *
+	 * @since 4.1.0
+	 */
+	private function refresh_alert_recipients_from_hub() {
+		if ( is_multisite() && ( get_current_blog_id() !== get_main_site_id() ) ) {
+			return;
+		}
+
+		if ( ! Utils::has_access_to_hub() ) {
+			return;
+		}
+
+		$uptime_alert_settings = Settings::get_setting( 'notifications', 'uptime' );
+		if ( ! is_array( $uptime_alert_settings ) || empty( $uptime_alert_settings['recipients'] ) || ! is_array( $uptime_alert_settings['recipients'] ) ) {
+			return;
+		}
+
+		// No payload: read the Hub's settings without changing its recipient list.
+		try {
+			$response = Utils::get_api()->uptime->sync_hub();
+		} catch ( Exception $e ) {
+			return;
+		}
+
+		if ( is_wp_error( $response ) ) {
+			return;
+		}
+
+		$confirmed_recipients = ( is_object( $response ) && isset( $response->notification->recipients ) && is_array( $response->notification->recipients ) )
+			? $response->notification->recipients
+			: array();
+
+		if ( empty( $confirmed_recipients ) ) {
+			return;
+		}
+
+		$hub_status_by_email = array();
+		foreach ( $confirmed_recipients as $confirmed ) {
+			if ( empty( $confirmed->email ) ) {
+				continue;
+			}
+			$hub_status_by_email[ strtolower( $confirmed->email ) ] = array(
+				'is_pending'                 => ! empty( $confirmed->is_pending ),
+				'is_subscribed'              => ! empty( $confirmed->is_subscribed ),
+				'is_can_resend_confirmation' => ! empty( $confirmed->is_can_resend_confirmation ),
+			);
+		}
+
+		$changed = false;
+
+		$apply_hub_status = static function ( &$recipient ) use ( $hub_status_by_email, &$changed ) {
+			if ( empty( $recipient['email'] ) ) {
+				return;
+			}
+			$key = strtolower( $recipient['email'] );
+			if ( ! isset( $hub_status_by_email[ $key ] ) ) {
+				return;
+			}
+			foreach ( $hub_status_by_email[ $key ] as $field => $value ) {
+				if ( ! isset( $recipient[ $field ] ) || $recipient[ $field ] !== $value ) {
+					$recipient[ $field ] = $value;
+					$changed             = true;
+				}
+			}
+		};
+
+		foreach ( $uptime_alert_settings['recipients'] as &$recipient ) {
+			$apply_hub_status( $recipient );
+		}
+		unset( $recipient );
+
+		if ( isset( $uptime_alert_settings['all_recipients'] ) && is_array( $uptime_alert_settings['all_recipients'] ) ) {
+			foreach ( $uptime_alert_settings['all_recipients'] as &$recipient ) {
+				$apply_hub_status( $recipient );
+			}
+			unset( $recipient );
+		}
+
+		if ( $changed ) {
+			Settings::update_setting( 'notifications', $uptime_alert_settings, 'uptime' );
+		}
 	}
 
 	/**
@@ -124,6 +211,19 @@ class Alerts_Reports {
 
 		$sanitized_recipients = $this->sanitize_recipients_with_subscriptions( $incoming_recipients );
 
+		// Fall back to the pre-existing per-feature recipients (not just an empty
+		// array) when `all_recipients` was never saved before, so the first save
+		// through this endpoint (e.g. after an upgrade from the legacy UI) doesn't
+		// log every already-existing recipient as newly "added".
+		$previous_all_recipients = $is_subsite_context
+			? ( isset( $performance_settings['all_recipients'] ) && is_array( $performance_settings['all_recipients'] )
+				? $performance_settings['all_recipients']
+				: ( isset( $performance_settings['recipients'] ) && is_array( $performance_settings['recipients'] ) ? $performance_settings['recipients'] : array() ) )
+			: ( isset( $uptime_alert_settings['all_recipients'] ) && is_array( $uptime_alert_settings['all_recipients'] )
+				? $uptime_alert_settings['all_recipients']
+				: self::get_master_recipients_for_view( $performance_settings, $uptime_report_settings, $uptime_alert_settings ) );
+		$previous_recipient_emails = array_map( 'strtolower', wp_list_pluck( $previous_all_recipients, 'email' ) );
+
 		if ( $is_subsite_context ) {
 			$performance_settings['all_recipients'] = $this->get_all_recipients(
 				$sanitized_recipients,
@@ -139,6 +239,14 @@ class Alerts_Reports {
 					: array()
 			);
 		}
+
+		$new_recipient_emails = array_map(
+			'strtolower',
+			wp_list_pluck(
+				$is_subsite_context ? $performance_settings['all_recipients'] : $uptime_alert_settings['all_recipients'],
+				'email'
+			)
+		);
 
 		$performance_settings['recipients'] = $this->get_recipients_for_subscription(
 			$sanitized_recipients,
@@ -206,9 +314,15 @@ class Alerts_Reports {
 		}
 
 		$this->sync_report_schedule( 'performance', $performance_enabled );
-		if ( ! $is_subsite_context && Utils::get_module( 'uptime' )->is_active() ) {
-			$this->sync_report_schedule( 'uptime', $uptime_report_enabled );
-			$this->sync_uptime_alerts( $uptime_alert_settings );
+		if ( ! $is_subsite_context ) {
+			$is_uptime_active = Utils::get_module( 'uptime' )->is_active();
+			if ( $is_uptime_active ) {
+				$this->sync_report_schedule( 'uptime', $uptime_report_enabled );
+			}
+
+			// Always sync recipients to the Hub, even if Uptime is inactive, so local removals don't get overwritten by its stale copy later.
+			// With Uptime inactive the sync is best effort: a Hub error does not fail the save, and the next save sends the full list again.
+			$this->sync_uptime_alerts( $uptime_alert_settings, $is_uptime_active );
 		}
 
 		$mixpanel = Utils::get_module( 'mixpanel_analytics' );
@@ -240,6 +354,19 @@ class Alerts_Reports {
 				__( 'Uptime alerts disabled.', 'wphb' )
 			);
 			$mixpanel->track_feature_toggle( 'Uptime notifications', $was_uptime_alert_enabled, $uptime_alert_enabled );
+		}
+
+		// Skip when this save only auto-subscribed the implicit default recipient
+		// (frontend's subscribeDefaultRecipient, triggered by turning a schedule/
+		// alert toggle on) rather than a real user-initiated add/remove.
+		if ( empty( $data['silentRecipientSync'] ) ) {
+			if ( array_diff( $new_recipient_emails, $previous_recipient_emails ) ) {
+				Activity_Log::record( self::ACTIVITY_MODULE, __( 'Recipient added.', 'wphb' ) );
+			}
+
+			if ( array_diff( $previous_recipient_emails, $new_recipient_emails ) ) {
+				Activity_Log::record( self::ACTIVITY_MODULE, __( 'Recipient removed.', 'wphb' ) );
+			}
 		}
 
 		wp_send_json_success( self::get_page_data() );
@@ -470,6 +597,7 @@ class Alerts_Reports {
 			'isUptimeActive'     => Utils::get_module( 'uptime' )->is_active(),
 			'uptimeUrl'          => add_query_arg( array( 'view' => 'uptime' ), Utils::get_admin_menu_url( 'advanced' ) ),
 			'hubConnectUrl'      => Hub_Connector::get_connect_site_url( 'wphb-settings', 'hummingbird_alerts_reports_connect' ),
+			'defaultRecipient'   => self::get_default_recipient(),
 			'performanceReports' => array(
 				'enabled'         => ! empty( $performance_reports['enabled'] ),
 				'frequency'       => isset( $performance_reports['frequency'] ) ? (int) $performance_reports['frequency'] : 7,
@@ -500,6 +628,24 @@ class Alerts_Reports {
 	}
 
 	/**
+	 * Default recipient (site admin) that the Hub always keeps on the uptime alert, used to seed a fresh site's recipient list on first enable.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @return array
+	 */
+	private static function get_default_recipient() {
+		$email = sanitize_email( get_option( 'admin_email' ) );
+		$user  = $email ? get_user_by( 'email', $email ) : false;
+
+		return array(
+			'name'   => $user ? $user->display_name : get_bloginfo( 'name' ),
+			'email'  => $email,
+			'avatar' => $email ? get_avatar_url( $email ) : '',
+		);
+	}
+
+	/**
 	 * Build the source list used by the React recipient table.
 	 *
 	 * @param array $performance_reports Performance report settings.
@@ -509,17 +655,41 @@ class Alerts_Reports {
 	 * @return array
 	 */
 	private static function get_master_recipients_for_view( $performance_reports, $uptime_reports, $uptime_alerts ) {
-		if ( isset( $uptime_alerts['all_recipients'] ) && is_array( $uptime_alerts['all_recipients'] ) ) {
-			return $uptime_alerts['all_recipients'];
-		}
+		$by_email = array();
 
-		$combined = array_merge(
-			isset( $performance_reports['recipients'] ) && is_array( $performance_reports['recipients'] ) ? $performance_reports['recipients'] : array(),
-			isset( $uptime_reports['recipients'] ) && is_array( $uptime_reports['recipients'] ) ? $uptime_reports['recipients'] : array(),
-			isset( $uptime_alerts['recipients'] ) && is_array( $uptime_alerts['recipients'] ) ? $uptime_alerts['recipients'] : array()
-		);
+		// First source to mention an email wins its record; `recipients` is kept
+		// synced with the Hub so it must win over the other, less fresh lists.
+		$add_source = static function ( $recipients ) use ( &$by_email ) {
+			if ( ! is_array( $recipients ) ) {
+				return;
+			}
 
-		return self::normalize_recipients_for_view( $combined );
+			foreach ( $recipients as $recipient ) {
+				if ( ! is_array( $recipient ) || empty( $recipient['email'] ) ) {
+					continue;
+				}
+
+				$email = sanitize_email( $recipient['email'] );
+				if ( ! $email ) {
+					continue;
+				}
+
+				$key = strtolower( $email );
+				if ( isset( $by_email[ $key ] ) ) {
+					continue;
+				}
+
+				$by_email[ $key ] = $recipient;
+			}
+		};
+
+		$add_source( isset( $uptime_alerts['recipients'] ) ? $uptime_alerts['recipients'] : array() );
+		$add_source( isset( $uptime_alerts['all_recipients'] ) ? $uptime_alerts['all_recipients'] : array() );
+		$add_source( isset( $performance_reports['recipients'] ) ? $performance_reports['recipients'] : array() );
+		$add_source( isset( $uptime_reports['recipients'] ) ? $uptime_reports['recipients'] : array() );
+
+		// Raw records (is_pending/is_subscribed/...); callers normalize via normalize_recipients_for_view().
+		return array_values( $by_email );
 	}
 
 	/**
@@ -576,9 +746,10 @@ class Alerts_Reports {
 	/**
 	 * Sync uptime notification values with The Hub.
 	 *
-	 * @param array $settings Notification settings.
+	 * @param array $settings      Notification settings.
+	 * @param bool  $fail_on_error Whether a Hub error ends the request with an error response.
 	 */
-	private function sync_uptime_alerts( $settings ) {
+	private function sync_uptime_alerts( $settings, $fail_on_error ) {
 		if ( ! Utils::has_access_to_hub() ) {
 			return;
 		}
@@ -596,7 +767,7 @@ class Alerts_Reports {
 		try {
 			$response = Utils::get_api()->uptime->sync_hub( $request_data );
 
-			if ( is_wp_error( $response ) ) {
+			if ( is_wp_error( $response ) && $fail_on_error ) {
 				wp_send_json_error(
 					array(
 						'message' => $response->get_error_message(),
@@ -604,11 +775,13 @@ class Alerts_Reports {
 				);
 			}
 		} catch ( Exception $e ) {
-			wp_send_json_error(
-				array(
-					'message' => $e->getMessage(),
-				)
-			);
+			if ( $fail_on_error ) {
+				wp_send_json_error(
+					array(
+						'message' => $e->getMessage(),
+					)
+				);
+			}
 		}
 	}
 
@@ -714,6 +887,24 @@ class Alerts_Reports {
 	}
 
 	/**
+	 * The Hub is the source of truth once a recipient exists locally; never let
+	 * a stale frontend resubmit regress an already-known status field.
+	 *
+	 * A recipient who is only now subscribed to alerts has no record on the existing
+	 * alerts list yet, so that list takes the status from their new confirmation request.
+	 *
+	 * @param array $payload         Recipient payload being built (by reference).
+	 * @param array $existing_record Existing stored recipient record.
+	 */
+	private static function preserve_existing_status_fields( array &$payload, array $existing_record ) {
+		foreach ( array( 'is_pending', 'is_subscribed', 'is_can_resend_confirmation' ) as $status_field ) {
+			if ( isset( $existing_record[ $status_field ] ) ) {
+				$payload[ $status_field ] = $existing_record[ $status_field ];
+			}
+		}
+	}
+
+	/**
 	 * Keep only recipients subscribed to one feature.
 	 *
 	 * @param array  $recipients          Sanitized recipients with subscriptions.
@@ -775,7 +966,9 @@ class Alerts_Reports {
 
 			$email_key = strtolower( $email );
 			if ( isset( $existing_by_email[ $email_key ] ) && is_array( $existing_by_email[ $email_key ] ) ) {
-				$payload = wp_parse_args( $payload, $existing_by_email[ $email_key ] );
+				$existing_record = $existing_by_email[ $email_key ];
+				$payload         = wp_parse_args( $payload, $existing_record );
+				self::preserve_existing_status_fields( $payload, $existing_record );
 			}
 
 			$filtered[] = $payload;
@@ -837,7 +1030,9 @@ class Alerts_Reports {
 
 			$email_key = strtolower( $email );
 			if ( isset( $existing_by_email[ $email_key ] ) && is_array( $existing_by_email[ $email_key ] ) ) {
-				$payload = wp_parse_args( $payload, $existing_by_email[ $email_key ] );
+				$existing_record = $existing_by_email[ $email_key ];
+				$payload         = wp_parse_args( $payload, $existing_record );
+				self::preserve_existing_status_fields( $payload, $existing_record );
 			}
 
 			$all_recipients[] = $payload;

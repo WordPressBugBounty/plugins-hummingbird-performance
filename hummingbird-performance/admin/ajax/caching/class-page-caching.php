@@ -44,6 +44,7 @@ class Page_Caching {
 			'page_cache_toggle',
 			'page_cache_clear',
 			'page_caching_save_permissions',
+			'remove_advanced_cache',
 		);
 
 		foreach ( $endpoints as $endpoint ) {
@@ -70,17 +71,21 @@ class Page_Caching {
 		$fast_cgi_settings  = Fast_CGI::wphb_fast_cgi_data();
 		$static_cache_ttl   = isset( $fast_cgi_settings->ttl ) ? (int) $fast_cgi_settings->ttl : 480;
 		$static_bypass_urls = isset( $fast_cgi_settings->bypass_urls ) && is_array( $fast_cgi_settings->bypass_urls ) ? $fast_cgi_settings->bypass_urls : array();
-
-		$page_cache_error = is_wp_error( $module->error ) ? $module->error->get_error_message() : false;
+		$page_cache_error = $module->get_display_error();
+		$page_cache_error_code = is_wp_error( $module->error ) ? $module->error->get_error_code() : false;
+		$manage_plugins_url = is_multisite() && current_user_can( 'manage_network_plugins' ) ? network_admin_url( 'plugins.php' ) : admin_url( 'plugins.php' );
 
 		wp_send_json_success(
 			array(
 				'enabled'            => $module->is_active(),
 				'error'              => $page_cache_error,
+				'errorCode'          => $page_cache_error_code,
+				'managePluginsUrl'   => $manage_plugins_url,
 				'settings'           => $module->get_settings(),
 				'cachedFiles'        => $file_count,
 				'adminsCanDisable'   => isset( $options['enabled'] ) && 'blog-admins' === $options['enabled'],
-				'cacheMethod'        => Fast_CGI::is_fast_cgi_enabled() ? 'static' : 'local',
+				'disabledByNetwork'  => $module::is_disabled_by_network( $options ),
+				'cacheMethod'        => Fast_CGI::get_display_cache_method( $module->is_active() ),
 				'isFastCgiSupported' => Fast_CGI::is_fast_cgi_supported(),
 				'staticCacheTtl'     => $static_cache_ttl,
 				'staticBypassUrls'   => $static_bypass_urls,
@@ -94,6 +99,37 @@ class Page_Caching {
 					'varnish' => false,
 					'opcache' => false,
 				),
+			)
+		);
+	}
+
+	/**
+	 * Remove a foreign advanced-cache.php file left behind by another caching plugin
+	 * (the "advanced-cache-detected" error's "Remove file" toast action).
+	 *
+	 * @since 4.0.1
+	 */
+	public function remove_advanced_cache() {
+		check_ajax_referer( 'wphb-fetch' );
+
+		if ( ! current_user_can( Utils::get_admin_capability() ) ) {
+			die();
+		}
+
+		$adv_cache_file = dirname( get_theme_root() ) . '/advanced-cache.php';
+		if ( file_exists( $adv_cache_file ) ) {
+			unlink( $adv_cache_file );
+		}
+
+		$module = Utils::get_module( 'page_cache' );
+		if ( is_wp_error( $module->error ) && 'advanced-cache-detected' === $module->error->get_error_code() ) {
+			$module->error = false;
+		}
+
+		wp_send_json_success(
+			array(
+				'error'     => is_wp_error( $module->error ) ? $module->error->get_error_message() : false,
+				'errorCode' => is_wp_error( $module->error ) ? $module->error->get_error_code() : false,
 			)
 		);
 	}
@@ -161,21 +197,43 @@ class Page_Caching {
 		if ( isset( $data['exclude'] ) && is_array( $data['exclude'] ) ) {
 			foreach ( array( 'url_strings', 'user_agents', 'cookies' ) as $key ) {
 				if ( isset( $data['exclude'][ $key ] ) && is_array( $data['exclude'][ $key ] ) ) {
-					$values = array_values( array_filter( array_map( 'sanitize_text_field', $data['exclude'][ $key ] ) ) );
+					$values = array_values(
+						array_filter(
+							array_map( 'sanitize_text_field', $data['exclude'][ $key ] )
+						)
+					);
 
-					// URL strings are used as regex patterns — apply the same escaping the old UI used.
+					// URL strings are used as regex patterns — apply the same escaping
+					// the old UI used, then validate the final stored pattern.
 					if ( 'url_strings' === $key ) {
-						$values = array_map(
-							static function ( $string ) {
-								$string = str_replace( '\\', '', $string );
-								$string = str_replace( '/', '\/', $string );
-								$string = preg_replace( '/.php$/', '\\.php', $string );
-								$string = preg_replace( '/.xml$/', '\\.xml', $string );
-								$string = preg_replace( '/.yml$/', '\\.yml', $string );
-								return $string;
-							},
-							$values
-						);
+						$normalized_values = array();
+
+						foreach ( $values as $string ) {
+							$string = str_replace( '\\', '', $string );
+							$string = str_replace( '/', '\/', $string );
+							$string = preg_replace( '/\.php$/', '\\.php', $string );
+							$string = preg_replace( '/\.xml$/', '\\.xml', $string );
+							$string = preg_replace( '/\.yml$/', '\\.yml', $string );
+
+							// Validate the transformed value that will actually be stored.
+							if ( false === @preg_match( '/' . $string . '/i', '' ) ) {
+								wp_send_json_error(
+									array(
+										'error'   => 'invalid_exclusion_pattern',
+										'message' => sprintf(
+											/* translators: %s: invalid exclusion pattern */
+											__( '"%s" is not a valid exclusion pattern.', 'wphb' ),
+											$string
+										),
+									),
+									400 
+								);
+							}
+
+							$normalized_values[] = $string;
+						}
+
+						$values = $normalized_values;
 					}
 
 					$current['exclude'][ $key ] = $values;
@@ -551,9 +609,6 @@ class Page_Caching {
 			}
 			$error_message = is_wp_error( $response ) ? $response->get_error_message() : '';
 			$fast_cgi_on   = empty( $error_message );
-			if ( $fast_cgi_on ) {
-				$module->disable();
-			}
 		} else {
 			$response      = Utils::get_api()->hosting->toggle_fast_cgi( false );
 			$error_message = is_wp_error( $response ) ? $response->get_error_message() : '';
@@ -1000,6 +1055,8 @@ class Page_Caching {
 			);
 		}
 
+		Activity_Log::record( self::ACTIVITY_MODULE, __( 'Page cache cleared.', 'wphb' ) );
+
 		wp_send_json_success(
 			array(
 				'cachedFiles' => Page_Cache::get_cached_pages_count(),
@@ -1026,6 +1083,10 @@ class Page_Caching {
 
 		if ( ! is_array( $data ) || ! array_key_exists( 'subsitesCanDisable', $data ) ) {
 			wp_send_json_error( array( 'message' => __( 'Missing settings data.', 'wphb' ) ) );
+		}
+
+		if ( is_multisite() && Fast_CGI::is_fast_cgi_enabled() ) {
+			wp_send_json_error( array( 'message' => __( 'Cannot change page caching permissions while FastCGI is enabled.', 'wphb' ) ) );
 		}
 
 		$module  = Utils::get_module( 'page_cache' );
@@ -1055,7 +1116,8 @@ class Page_Caching {
 
 		return array(
 			'subsitesCanDisable' => isset( $options['enabled'] ) && 'blog-admins' === $options['enabled'],
-			'moduleActive'       => isset( $options['enabled'] ) && false !== $options['enabled'],
+			'moduleActive'       => Fast_CGI::is_fast_cgi_enabled() || ( isset( $options['enabled'] ) && false !== $options['enabled'] ),
+			'isStaticServer'     => Fast_CGI::is_fast_cgi_enabled(),
 		);
 	}
 }

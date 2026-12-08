@@ -52,7 +52,7 @@ $generated_i18n_strings = array(
 	__( 'Performance test failed', 'wphb' ),
 
 	// Reference: front/shared/context/usePerformanceScan.js:131
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:198
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:212
 	__( 'Ok', 'wphb' ),
 
 	// Reference: front/shared/context/usePerformanceScan.js:137
@@ -129,8 +129,8 @@ $generated_i18n_strings = array(
 	__( 'Auto-save changes', 'wphb' ),
 
 	// Reference: front/ui/components/AutoSaveIndicator/AutoSaveIndicator.jsx:35
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:424
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:347
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:425
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:344
 	__( 'Saving...', 'wphb' ),
 
 	// Reference: front/ui/components/AutoSaveIndicator/AutoSaveIndicator.jsx:36
@@ -143,6 +143,60 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/components/AutoSaveIndicator/AutoSaveIndicator.jsx:39
 	// Reference: front/ui/layout/PageHeader.jsx:359
 	__( 'Changes were not saved. Reload and retry.', 'wphb' ),
+
+	// Reference: front/ui/components/CacheCleanedModal/CacheCleanedModal.jsx:107
+	// Reference: front/ui/components/HummingbirdToast/HummingbirdToast.jsx:13
+	// Reference: front/ui/hooks/useHubConnectPrompt.jsx:22
+	// Reference: front/ui/hooks/usePageNotices.jsx:92
+	// Reference: front/ui/pages/advanced-tools/components/Uptime/Uptime.jsx:96
+	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/GzipCompression.jsx:108
+	__( 'OK', 'wphb' ),
+
+	// Reference: front/ui/components/CacheCleanedModal/CacheCleanedModal.jsx:111
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:475
+	__( 'Clear Cache', 'wphb' ),
+
+	// Reference: front/ui/components/CacheCleanedModal/CacheCleanedModal.jsx:122
+	__( 'Clear your cache?', 'wphb' ),
+
+	// Reference: front/ui/components/CacheCleanedModal/CacheCleanedModal.jsx:93
+	// Reference: front/ui/hooks/useHummingbirdApi.js:195
+	__( 'Request failed.', 'wphb' ),
+
+	// Reference: front/ui/components/CacheCleanedModal/CacheCleanedModal.jsx:98
+	__( 'Cache purged.', 'wphb' ),
+
+	// Reference: front/ui/components/ClearNetworkCacheModal/ClearNetworkCacheModal.jsx:69
+	// Reference: front/ui/components/DashboardRequiredModal/DashboardRequiredModal.jsx:87
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:451
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:381
+	// Reference: front/ui/components/SafeMode/SafeModeDisableModal/SafeModeDisableModal.jsx:102
+	// Reference: front/ui/components/SafeMode/SafeModePerformanceTestModal/SafeModePerformanceTestModal.jsx:73
+	// Reference: front/ui/components/SafeMode/SafeModeReviewPublishModal/SafeModeReviewPublishModal.jsx:342
+	// Reference: front/ui/components/SchedulePanel/SchedulePanel.jsx:273
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:511
+	// Reference: front/ui/pages/advanced-tools/components/Uptime/components/DisableUptimeModal.jsx:51
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:335
+	// Reference: front/ui/pages/asset-optimization/components/CriticalCSS/CssLoadingModeModal.jsx:170
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/BulkUpdateModal.jsx:67
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:704
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:747
+	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/ConfigureCompressionModal.jsx:276
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:762
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:560
+	// Reference: front/ui/pages/settings/components/Configs/ConfigAction.jsx:560
+	// Reference: front/ui/pages/settings/components/Configs/ConfigList.jsx:395
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:458
+	__( 'Cancel', 'wphb' ),
+
+	// Reference: front/ui/components/ClearNetworkCacheModal/ClearNetworkCacheModal.jsx:72
+	__( 'Clear now', 'wphb' ),
+
+	// Reference: front/ui/components/ClearNetworkCacheModal/ClearNetworkCacheModal.jsx:83
+	__( 'Clear page cache', 'wphb' ),
+
+	// Reference: front/ui/components/ClearNetworkCacheModal/ClearNetworkCacheModal.jsx:84
+	__( 'Do you want to clear the page cache on all subsites at once?', 'wphb' ),
 
 	// Reference: front/ui/components/DashboardRequiredModal/DashboardRequiredModal.jsx:32
 	__( 'Login to Dashboard', 'wphb' ),
@@ -158,28 +212,6 @@ $generated_i18n_strings = array(
 
 	// Reference: front/ui/components/DashboardRequiredModal/DashboardRequiredModal.jsx:83
 	__( 'Ensure you have installed, activated and logged into the WPMU DEV Dashboard.', 'wphb' ),
-
-	// Reference: front/ui/components/DashboardRequiredModal/DashboardRequiredModal.jsx:87
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:450
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:350
-	// Reference: front/ui/components/SafeMode/SafeModeDisableModal/SafeModeDisableModal.jsx:102
-	// Reference: front/ui/components/SafeMode/SafeModePerformanceTestModal/SafeModePerformanceTestModal.jsx:73
-	// Reference: front/ui/components/SafeMode/SafeModeReviewPublishModal/SafeModeReviewPublishModal.jsx:342
-	// Reference: front/ui/components/SchedulePanel/SchedulePanel.jsx:273
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:514
-	// Reference: front/ui/pages/advanced-tools/components/Uptime/components/DisableUptimeModal.jsx:51
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:353
-	// Reference: front/ui/pages/asset-optimization/components/CriticalCSS/CssLoadingModeModal.jsx:170
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/BulkUpdateModal.jsx:67
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:684
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:737
-	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/ConfigureCompressionModal.jsx:276
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:755
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:563
-	// Reference: front/ui/pages/settings/components/Configs/ConfigAction.jsx:560
-	// Reference: front/ui/pages/settings/components/Configs/ConfigList.jsx:395
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:457
-	__( 'Cancel', 'wphb' ),
 
 	// Reference: front/ui/components/ErrorStatusPanel/ErrorStatusPanel.jsx:37
 	__( 'Error', 'wphb' ),
@@ -212,7 +244,7 @@ $generated_i18n_strings = array(
 	__( 'Continue with Google', 'wphb' ),
 
 	// Reference: front/ui/components/HubConnectionFlow/HubConnectionFlow.jsx:71
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:432
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:433
 	__( 'Email', 'wphb' ),
 
 	// Reference: front/ui/components/HubConnectionFlow/HubConnectionFlow.jsx:72
@@ -228,25 +260,17 @@ $generated_i18n_strings = array(
 	__( 'Please enter your email address.', 'wphb' ),
 
 	// Reference: front/ui/components/HubConnectionFlow/HubConnectionFlow.jsx:77
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:462
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:459
 	__( 'Please enter a valid email address.', 'wphb' ),
 
 	// Reference: front/ui/components/HubConnectionFlow/HubConnectionFlow.jsx:78
 	__( 'Please enter your password.', 'wphb' ),
 
-	// Reference: front/ui/components/HubSiteConnecting/HubSiteConnecting.jsx:104
+	// Reference: front/ui/components/HubSiteConnecting/HubSiteConnecting.jsx:106
 	// Reference: front/ui/layout/ErrorBoundary/ErrorBoundaryFallback.jsx:31
 	__( 'Something went wrong', 'wphb' ),
 
-	// Reference: front/ui/components/HubSiteConnecting/HubSiteConnecting.jsx:106
-	// Reference: front/ui/components/HummingbirdToast/HummingbirdToast.jsx:13
-	// Reference: front/ui/hooks/useHubConnectPrompt.jsx:22
-	// Reference: front/ui/hooks/usePageNotices.jsx:90
-	// Reference: front/ui/pages/advanced-tools/components/Uptime/Uptime.jsx:96
-	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/GzipCompression.jsx:108
-	__( 'OK', 'wphb' ),
-
-	// Reference: front/ui/components/HubSiteConnecting/HubSiteConnecting.jsx:112
+	// Reference: front/ui/components/HubSiteConnecting/HubSiteConnecting.jsx:108
 	__( 'Reload', 'wphb' ),
 
 	// Reference: front/ui/components/HubSiteConnecting/HubSiteConnecting.jsx:25
@@ -321,26 +345,26 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/components/SlideInModal/SlideInModal.jsx:149
 	// Reference: front/ui/components/WelcomeModal/WelcomeModal.jsx:149
 	// Reference: front/ui/pages/advanced-tools/components/Uptime/components/UptimeWelcomeModal.jsx:39
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:526
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:527
 	__( 'Close', 'wphb' ),
 
 	// Reference: front/ui/components/InfoTooltip/InfoTooltip.jsx:42
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:493
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1667
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:497
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1867
 	__( 'More information', 'wphb' ),
 
 	// Reference: front/ui/components/ProFeatureLock/ProFeatureLock.jsx:62
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertCard.jsx:105
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertCard.jsx:107
 	// Reference: front/ui/pages/advanced-tools/components/Uptime/Uptime.jsx:253
 	// Reference: front/ui/pages/asset-optimization/components/CriticalCSS/CriticalCSS.jsx:382
-	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:253
-	// Reference: front/ui/pages/dashboard/components/DashboardWidgetCard.jsx:69
+	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:265
+	// Reference: front/ui/pages/dashboard/components/DashboardWidgetCard.jsx:70
 	__( 'Learn more', 'wphb' ),
 
 	// Reference: front/ui/components/ProFeatureLock/ProFeatureLock.jsx:73
 	// Reference: front/ui/components/ProFeatureModal/ProFeatureModal.jsx:73
-	// Reference: front/ui/pages/cdn/components/MainContent.jsx:196
-	// Reference: front/ui/pages/dashboard/components/DashboardWidgetCard.jsx:76
+	// Reference: front/ui/pages/cdn/components/MainContent.jsx:202
+	// Reference: front/ui/pages/dashboard/components/DashboardWidgetCard.jsx:77
 	__( 'Upgrade', 'wphb' ),
 
 	// Reference: front/ui/components/ProFeatureModal/ProFeatureModal.jsx:61
@@ -352,7 +376,7 @@ $generated_i18n_strings = array(
 	__( 'This email address is already added as a recipient. Edit the existing recipient to add more report types.', 'wphb' ),
 
 	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:252
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:705
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:903
 	__( 'Performance reports', 'wphb' ),
 
 	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:253
@@ -378,7 +402,7 @@ $generated_i18n_strings = array(
 	__( 'Reports', 'wphb' ),
 
 	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:316
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:55
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:57
 	__( 'Alert', 'wphb' ),
 
 	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:325
@@ -387,122 +411,127 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:326
 	__( 'More information about uptime threshold alerts', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:343
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:332
+	__( 'Uptime threshold alert', 'wphb' ),
+
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:344
 	__( 'Uptime Threshold', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:383
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:384
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:556
 	__( 'Save changes', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:402
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:403
 	__( 'Invite by email', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:402
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:403
 	__( 'Add by email', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:419
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:420
 	__( 'First name', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:425
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:426
 	__( 'Last name', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:447
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:448
 	__( 'Send verification email', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:447
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:63
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:448
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:78
 	__( 'Add recipient', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:463
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:464
 	__( 'Search', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:464
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:465
 	__( 'Search WordPress user', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:469
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:470
 	__( 'Enter at least three characters to search by name or email.', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:475
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:623
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:476
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:440
 	__( 'Searching…', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:505
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:688
-	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:274
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:506
 	__( 'Add', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:512
+	// Reference: front/ui/components/RecipientsList/RecipientPanel.jsx:513
 	__( 'No matching users found.', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:104
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:106
 	__( 'Recipients', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:106
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:108
 	__( 'New recipient', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:161
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:168
 	__( 'Recipient updated.', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:161
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:168
 	__( 'Recipient added.', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:173
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:187
 	__( 'Recipient removed.', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:193
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:207
 	/* translators: %s is the recipient's email address. */
 	__( 'Awaiting email verification from %s.', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:200
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:214
 	__( 'Resend', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:232
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:246
 	__( 'Name', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:233
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:247
 	// Reference: front/ui/pages/asset-optimization/components/CriticalCSS/CriticalCSS.jsx:411
 	__( 'Status', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:238
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:252
 	__( 'Set reports, alerts and add recipients.', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:240
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:254
 	__( 'No recipients added yet.', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:249
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:266
 	__( 'Awaiting recipient confirmation', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:286
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:303
 	__( 'Recipient settings', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:302
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:319
 	__( 'Re-send verification email', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:313
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:330
 	__( 'Edit recipient', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:323
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:333
+	__( 'At least one email recipient is needed.', 'wphb' ),
+
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:352
 	// Reference: front/ui/pages/settings/components/Configs/ConfigAction.jsx:234
 	// Reference: front/ui/pages/settings/components/Configs/ConfigList.jsx:171
 	__( 'Delete', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:348
-	__( 'Delete recipient?', 'wphb' ),
-
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:349
-	__( 'This will remove the recipient from all notification modules. This action cannot be undone.', 'wphb' ),
-
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:35
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:37
 	__( 'Performance', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:361
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:520
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:379
+	__( 'Delete recipient?', 'wphb' ),
+
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:380
+	__( 'This will remove the recipient from all notification modules. This action cannot be undone.', 'wphb' ),
+
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:392
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:517
 	// Reference: front/ui/pages/settings/components/Configs/ConfigAction.jsx:441
 	// Reference: front/ui/pages/settings/components/Configs/ConfigList.jsx:408
 	__( 'Confirm', 'wphb' ),
 
-	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:45
+	// Reference: front/ui/components/RecipientsList/RecipientsList.jsx:47
 	// Reference: front/ui/pages/advanced-tools/AdvancedToolsPage.jsx:28
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:731
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:931
 	// Reference: front/ui/pages/advanced-tools/components/Uptime/Uptime.jsx:317
 	// Reference: front/ui/pages/advanced-tools/components/Uptime/components/UptimeWelcomeModal.jsx:47
 	// Reference: front/ui/pages/settings/components/Configs/ConfigsContext.jsx:19
@@ -616,7 +645,7 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/components/SafeMode/SafeModeReviewPublishModal/SafeModeReviewPublishModal.jsx:117
 	// Reference: front/ui/pages/advanced-tools/components/Uptime/components/StatusTag.jsx:30
 	// Reference: front/ui/pages/asset-optimization/components/FontOptimization/FontOptimization.jsx:136
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:81
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:123
 	__( 'Off', 'wphb' ),
 
 	// Reference: front/ui/components/SafeMode/SafeModeReviewPublishModal/SafeModeReviewPublishModal.jsx:118
@@ -660,7 +689,7 @@ $generated_i18n_strings = array(
 	__( 'Clear cache after publishing changes.', 'wphb' ),
 
 	// Reference: front/ui/components/SafeMode/SafeModeReviewPublishModal/SafeModeReviewPublishModal.jsx:351
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:537
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:557
 	__( 'Publish changes', 'wphb' ),
 
 	// Reference: front/ui/components/SafeMode/SafeModeReviewPublishModal/SafeModeReviewPublishModal.jsx:361
@@ -815,24 +844,26 @@ $generated_i18n_strings = array(
 	__( 'Quicker CDN integration - Serve CSS, JS, and fonts globally—with exclusions when needed.', 'wphb' ),
 
 	// Reference: front/ui/hooks/useCacheClearedToast.jsx:19
-	// Reference: front/ui/hooks/useHummingbirdToast.jsx:22
+	// Reference: front/ui/hooks/useHummingbirdToast.jsx:31
 	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/CleanupCard.jsx:48
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:638
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:222
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:647
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:241
 	// Reference: front/ui/pages/asset-optimization/components/CriticalCSS/CriticalCSS.jsx:374
-	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:245
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:464
+	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:257
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:579
 	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/ConfigureCompressionModal.jsx:164
 	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/GzipCompression.jsx:209
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:663
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:231
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:486
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2035
-	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:158
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:669
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:232
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:540
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2233
+	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:210
 	// Reference: front/ui/pages/settings/components/OtherSettings/DebugLogSetting.jsx:86
 	__( 'Dismiss', 'wphb' ),
 
 	// Reference: front/ui/hooks/useDraft.js:93
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:84
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:216
 	__( 'Only digits are allowed.', 'wphb' ),
 
 	// Reference: front/ui/hooks/useDraft.js:97
@@ -840,6 +871,8 @@ $generated_i18n_strings = array(
 	__( 'Enter up to %d digits.', 'wphb' ),
 
 	// Reference: front/ui/hooks/useDraft.js:99
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:87
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:219
 	__( 'Enter a whole number.', 'wphb' ),
 
 	// Reference: front/ui/hooks/useHubConnectPrompt.jsx:19
@@ -847,9 +880,6 @@ $generated_i18n_strings = array(
 
 	// Reference: front/ui/hooks/useHummingbirdApi.js:191
 	__( 'Unexpected response from the server.', 'wphb' ),
-
-	// Reference: front/ui/hooks/useHummingbirdApi.js:195
-	__( 'Request failed.', 'wphb' ),
 
 	// Reference: front/ui/hooks/useRateNotice.jsx:36
 	__( 'Rate Hummingbird', 'wphb' ),
@@ -913,38 +943,44 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/settings/SettingsPage.jsx:63
 	__( 'Settings sections', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertCard.jsx:115
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertCard.jsx:117
 	__( 'Enable Uptime Threshold to send uptime notifications to your recipients when the selected threshold is reached.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertCard.jsx:44
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertCard.jsx:45
 	// Reference: front/ui/pages/advanced-tools/components/Uptime/Uptime.jsx:335
 	__( 'Uptime alert', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertCard.jsx:45
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertCard.jsx:46
 	__( 'Get notified instantly when your site experiences uptime issues.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertCard.jsx:55
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertCard.jsx:65
 	__( 'Uptime threshold', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertCard.jsx:89
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertCard.jsx:91
 	__( 'Instant', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:262
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:1005
+	__( 'Instant Alerts', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:1006
+	__( 'Know the moment your site goes down with instant email alerts.', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:287
 	__( 'Get alerts instantly', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:263
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:288
 	__( 'Receive an email as soon as your site goes down.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:266
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:291
 	__( 'Respond faster', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:267
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:292
 	__( 'Start troubleshooting the moment an issue is detected.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:270
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:295
 	__( 'Minimize downtime', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:271
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:296
 	__( 'Resolve issues sooner and reduce disruption for your users.', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:30
@@ -956,107 +992,107 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:32
 	__( 'Historic field data', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:320
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:347
 	__( 'Select the time of day for the uptime report schedule.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:321
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:348
 	__( 'Select the day of the week for the uptime report schedule.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:322
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:349
 	__( 'Select the day of the month for the uptime report schedule.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:325
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:352
 	__( 'Select the time of day for the performance scan schedule.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:326
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:353
 	__( 'Select the day of the week for the performance scan schedule.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:327
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:354
 	__( 'Select the day of the month for the performance scan schedule.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:330
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:357
 	__( 'Failed to send confirmation email. Please try again.', 'wphb' ),
-
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:334
-	__( 'Activate Uptime before setting up reports or alerts.', 'wphb' ),
-
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:335
-	__( 'Activate Uptime first', 'wphb' ),
-
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:337
-	// Reference: front/ui/pages/dashboard/DashboardPage.jsx:76
-	// Reference: front/ui/pages/settings/components/Configs/Configs.jsx:51
-	__( 'Not now', 'wphb' ),
-
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:340
-	__( 'Go to Uptime', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:36
 	__( 'All devices', 'wphb' ),
 
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:361
+	__( 'Activate Uptime before setting up reports or alerts.', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:362
+	__( 'Activate Uptime first', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:364
+	// Reference: front/ui/pages/dashboard/DashboardPage.jsx:76
+	// Reference: front/ui/pages/settings/components/Configs/Configs.jsx:51
+	__( 'Not now', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:367
+	__( 'Go to Uptime', 'wphb' ),
+
 	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:37
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:132
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:135
 	__( 'Desktop', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:38
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:138
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:141
 	__( 'Mobile', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:423
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:454
 	__( 'Failed to save Alerts & Reports settings. Please try again.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:460
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:60
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:512
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:63
 	__( 'to turn on Performance Reports.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:461
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:61
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:513
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:64
 	__( 'Contact your Network Admin to enable Performance Reports.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:485
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:553
 	__( 'to turn on Uptime Reports.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:503
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:587
 	__( 'to turn on Uptime Threshold.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:697
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:895
 	__( 'No recipients added. Add at least one recipient to receive your enabled reports and alerts.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:706
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:904
+	__( 'Performance reports schedule', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:905
 	__( 'Schedule and configure performance report delivery.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:707
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:906
 	__( 'Test', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:729
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:928
 	__( 'Uptime reports', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:730
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:929
+	__( 'Uptime reports schedule', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:930
 	__( 'Send scheduled uptime monitoring summaries to your recipients.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:795
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:996
 	__( 'Schedule Report', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:795
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:996
 	__( 'Schedule Scan', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:804
-	__( 'Instant Alerts', 'wphb' ),
-
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/AlertsReports.jsx:805
-	__( 'Know the moment your site goes down with instant email alerts.', 'wphb' ),
-
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/ReportScheduleCard.jsx:41
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:34
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/ReportScheduleCard.jsx:42
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:35
 	__( 'Schedule', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/ReportScheduleCard.jsx:55
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/ReportScheduleCard.jsx:57
 	__( 'Included reports', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/ReportScheduleCard.jsx:68
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/ReportScheduleCard.jsx:70
 	__( 'Device', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/ReportScheduleCard.jsx:69
+	// Reference: front/ui/pages/advanced-tools/components/AlertsReports/ReportScheduleCard.jsx:71
 	__( 'Which device types to test as part of the scheduled performance report.', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/CleanupCard.jsx:105
@@ -1087,7 +1123,7 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:212
 	__( 'to turn on Database Cleanup Schedule.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:269
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:264
 	__( 'Failed to save database cleanup schedule. Please try again.', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:27
@@ -1111,10 +1147,10 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:33
 	__( 'All Transients', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:343
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:339
 	__( 'Failed to delete entries. Please try again.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:366
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:362
 	__( 'Failed to disable database cleanup schedule. Please try again.', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:37
@@ -1138,28 +1174,28 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:43
 	__( 'Cached data that themes and plugins have stored, but may still be in use. Note: the next page to load could take a bit longer due to WordPress regenerating transients.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:476
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:473
 	__( 'Select the time of day for the cleanup schedule.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:477
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:474
 	__( 'Select the day of the week for the cleanup schedule.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:478
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:475
 	__( 'Select the day of the month for the cleanup schedule.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:489
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:486
 	__( 'Are you sure?', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:50
 	__( 'Are you sure you want to clear draft posts and move them to the trash? Trashed posts can be permanently deleted below.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:506
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:503
 	__( 'Delete all?', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:509
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:506
 	__( 'All your data will be permanently removed.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:511
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:508
 	__( 'This action can’t be undone.', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:55
@@ -1173,7 +1209,7 @@ $generated_i18n_strings = array(
 	__( 'Delete permanently', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:70
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:323
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:334
 	__( 'Post revisions', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:71
@@ -1194,28 +1230,31 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/DatabaseCleanup.jsx:76
 	__( 'All transients', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:26
-	__( 'Scheduled cleanup', 'wphb' ),
-
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:27
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:28
 	__( 'Schedule database cleanups and receive results by email.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:33
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:34
 	__( 'Cleanup', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:44
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:36
+	__( 'Scheduled cleanup', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:46
 	__( 'Included tables', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:45
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:47
 	__( 'Select which tables should be included in the database cleanup report.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:61
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:56
+	__( 'No tables selected. Select at least one table to run the scheduled cleanup.', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:76
 	__( 'Email recipients', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:62
+	// Reference: front/ui/pages/advanced-tools/components/DatabaseCleanup/ScheduledCleanupCard.jsx:77
 	__( 'Add recipients to receive scheduled cleanup reports by email.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:204
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:203
 	__( 'Enter the maximum number of revisions to keep, or enter 0 to disable revisions.', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:267
@@ -1224,145 +1263,145 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:268
 	__( 'Here are a few additional tweaks you can make to further reduce your page load times.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:276
-	__( 'Viewport meta optimization', 'wphb' ),
-
 	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:277
 	__( 'Automatically set the viewport meta tag on your site for improved mobile responsiveness and Core Web Vitals scores.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:284
-	__( 'Remove URL query strings', 'wphb' ),
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:279
+	__( 'Viewport meta optimization', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:285
 	__( 'Some proxy caching servers and even some CDNs cannot cache static assets with query strings, resulting in a large missed opportunity for increased speeds.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:304
-	__( 'Remove default emoji files', 'wphb' ),
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:288
+	__( 'Remove URL query strings', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:305
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:306
 	__( 'WordPress adds Javascript and CSS files to convert common symbols like “:)” to visual emojis. If you don’t need emojis this will remove two unnecessary assets.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:317
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:309
+	__( 'Remove default emoji files', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:319
 	__( 'This option is overwritten by global network settings.', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:32
 	__( 'Disable cart fragments to reduce AJAX requests, then choose where to apply it.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:326
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:328
 	__( 'WordPress post revisions track and save every content edit, allowing for easy comparison, restoration, and collaboration by storing each change.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:347
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:355
 	__( 'WooCommerce cart fragments', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:397
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:401
 	__( 'Non-WooCommerce', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:408
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:412
 	__( 'All pages', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:415
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:419
 	__( 'After disabling, enable', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:429
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:433
 	__( 'Redirect to the cart page after successful addition', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:431
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:435
 	__( 'in WooCommerce settings so customers are sent directly to the cart.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:433
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:437
 	__( 'This option requires WooCommerce to be installed and activated.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:444
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:451
 	__( 'Lazy load comments', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:455
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:459
 	__( 'Choose when comments load', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:470
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:474
 	__( 'On scroll', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:471
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:475
 	__( 'This method will automatically load the comments section when it scrolls into view. The new comment section will appear at the top of the comments to make adding comment easier.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:491
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:495
 	__( 'On click', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:492
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:496
 	__( 'This method will require the visitor to click a button to load up the comments and is the most supported method for most websites.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:502
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:506
 	__( 'Comment limit', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:505
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:509
 	__( 'Limit comments loaded from the database to reduce query time.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:505
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:509
 	__( 'Change this in', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:507
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:511
 	__( 'Discussion Settings.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:515
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:519
 	__( 'limit', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:520
-	__( 'Preload comments', 'wphb' ),
-
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:521
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:525
 	__( 'Enable this option to preload the first page of comments.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:532
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:529
+	__( 'Preload comments', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:537
 	__( 'Threshold', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:533
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:538
 	__( 'In addition to choosing how many comments to lazy load each time, you can also prevent lazy loading if there are only a few comments. Set this value here as the minimum number of comments before engaging lazy loading.', 'wphb' ),
-
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:539
-	/* translators: %s is the Gravatar Caching text, which links to the Gravatar Caching settings. */
-	__( 'Enable <link>Gravatar Caching</link> to store local copies of avatars used in comments and your theme.', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:54
 	/* translators: %s: the rejected entries, comma separated. */
 	__( 'These entries aren’t valid hosts: %s', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:546
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:544
+	/* translators: %s is the Gravatar Caching text, which links to the Gravatar Caching settings. */
+	__( 'Enable <link>Gravatar Caching</link> to store local copies of avatars used in comments and your theme.', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:554
 	__( 'Gravatar Caching', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:572
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:563
+	__( 'Lazy load comments threshold', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:580
 	__( 'DNS tweaks', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:578
-	__( 'DNS prefetch', 'wphb' ),
-
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:589
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:597
 	__( 'Use defaults', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:598
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:606
 	__( 'Resolve external domains early to speed up connections.', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:618
+	__( 'DNS prefetch', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:627
 	__( 'Enter one host per line using // instead of http:// or https://.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:623
-	__( 'Preconnect', 'wphb' ),
-
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:634
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:643
 	__( 'Connect to external domains early for faster loading.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:654
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:655
+	__( 'Preconnect', 'wphb' ),
+
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:664
 	__( 'Enter one host per line without http:// or https://.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:656
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:666
 	__( 'Preconnect requests exclude the crossorigin attribute by default.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:661
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:671
 	__( 'See <a>the documentation</a> before enabling it.', 'wphb' ),
 
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:663
+	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:673
 	__( 'documentation', 'wphb' ),
-
-	// Reference: front/ui/pages/advanced-tools/components/Tools/ToolsTab.jsx:675
-	__( 'Saving tools settings.', 'wphb' ),
 
 	// Reference: front/ui/pages/advanced-tools/components/Uptime/Uptime.jsx:173
 	__( 'Uptime activation failed', 'wphb' ),
@@ -1502,11 +1541,11 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/asset-optimization/AssetOptimizationPage.jsx:53
 	// Reference: front/ui/pages/asset-optimization/components/FontOptimization/FontOptimization.jsx:116
 	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/ConfigureCompressionModal.jsx:30
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:71
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:113
 	__( 'Automatic', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/AssetOptimizationPage.jsx:59
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:380
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:398
 	__( 'Dev Mode', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:33
@@ -1515,103 +1554,100 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:34
 	__( 'Hummingbird will minify your CSS files, generating a version that loads faster. It will remove unnecessary characters or lines of code from your file to make it more compact.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:340
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:351
 	__( 'Error while starting the file check. Please try again.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:357
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:378
 	__( 'Combine & compress', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:358
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:379
 	__( 'Optimizing your assets will compress and organize them in a way that improves page load times.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:372
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:394
+	__( 'Compresses your files for faster delivery while improving site speed by decluttering CSS and JavaScript', 'wphb' ),
+
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:396
 	// Reference: front/ui/pages/asset-optimization/components/DevMode/BulkUpdateModal.jsx:15
 	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevModeAsset.jsx:35
 	__( 'Compress', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:373
-	__( 'Compresses your files for faster delivery while improving site speed by decluttering CSS and JavaScript', 'wphb' ),
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:409
+	__( 'Combines multiple JS and CSS files into fewer files, reducing the number of requests made when a page is loaded.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:387
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:411
 	// Reference: front/ui/pages/asset-optimization/components/DevMode/BulkUpdateModal.jsx:17
 	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevModeAsset.jsx:36
 	__( 'Combine', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:388
-	__( 'Combines multiple JS and CSS files into fewer files, reducing the number of requests made when a page is loaded.', 'wphb' ),
-
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:397
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:418
 	__( 'Choose files to optimize automatically.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:399
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:420
 	__( 'Added/removed plugins or themes? Update your file list to include new files, and remove old ones.', 'wphb' ),
-
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:417
-	__( 'Scanning…', 'wphb' ),
-
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:418
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:295
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:407
-	__( 'Re-check', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:43
 	__( 'JavaScript files', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:436
-	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:329
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:36
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2004
-	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:139
-	__( 'Exclusions', 'wphb' ),
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:438
+	__( 'Scanning…', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:437
-	__( 'By default, we\'ll optimize all the CSS and JS files we can find. If you have specific files you want to leave as-is, list them here, and we\'ll exclude them.', 'wphb' ),
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:439
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:298
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:404
+	__( 'Re-check', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:44
 	__( 'JavaScript minification is the process of removing whitespace and any code that is not necessary to create a smaller but valid code.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:447
-	// Reference: front/ui/pages/asset-optimization/components/CriticalCSS/CriticalCSS.jsx:456
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:457
 	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:341
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:36
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2202
+	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:191
+	__( 'Exclusions', 'wphb' ),
+
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:458
+	__( 'By default, we\'ll optimize all the CSS and JS files we can find. If you have specific files you want to leave as-is, list them here, and we\'ll exclude them.', 'wphb' ),
+
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:468
+	// Reference: front/ui/pages/asset-optimization/components/CriticalCSS/CriticalCSS.jsx:456
+	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:353
 	__( 'Manage', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:454
-	__( 'Clear Cache', 'wphb' ),
-
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:457
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:478
 	__( 'Clear all local or hosted assets and recompress files that need it.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:469
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:517
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:277
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:592
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1296
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:490
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:535
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:280
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:647
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1459
 	__( 'Clear cache', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:482
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:503
 	__( 'Dev mode is enabled.', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:53
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:215
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:218
 	__( 'Fonts', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompress.jsx:54
 	__( 'Enable this option to optimize the delivery of your fonts so they don\'t trigger the "Eliminate render-blocking resources" recommendation in your performance tests.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:237
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:522
-	__( 'Exclusion Type', 'wphb' ),
-
 	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:256
-	__( 'Active exclusions', 'wphb' ),
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:637
+	__( 'Exclusion Type', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:26
 	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:95
 	__( 'Sensitive resources are excluded automatically. Add custom exclusions only when needed.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:264
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:537
-	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:147
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:275
+	__( 'Active exclusions', 'wphb' ),
+
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:283
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:652
+	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:199
 	__( 'Clear all', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:29
@@ -1624,18 +1660,22 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:31
 	__( 'Scripts', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:314
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:607
-	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:216
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:321
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:731
+	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:266
 	__( 'Add exclusion', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:340
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:722
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:325
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:454
+	__( 'No matching exclusions', 'wphb' ),
+
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:325
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:455
 	__( 'No more exclusions available', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:358
+	// Reference: front/ui/pages/asset-optimization/components/CombineCompress/CombineCompressExclusionsModal.jsx:340
 	// Reference: front/ui/pages/asset-optimization/components/CriticalCSS/CssLoadingModeModal.jsx:173
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:742
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:752
 	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/ConfigureCompressionModal.jsx:279
 	// Reference: front/ui/pages/settings/components/Configs/ConfigAction.jsx:552
 	// Reference: front/ui/pages/settings/components/Configs/ConfigList.jsx:378
@@ -1777,54 +1817,54 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/asset-optimization/components/CriticalCSS/CssLoadingModeModal.jsx:9
 	__( 'Full page', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:288
-	__( 'Timeout settings', 'wphb' ),
-
-	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:289
-	__( 'Set a timeout in seconds that the scripts will be loaded if no user interaction has been detected.', 'wphb' ),
-
-	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:296
-	__( '20 seconds or longer is recommended.', 'wphb' ),
-
 	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:30
 	__( 'Load pages faster ', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:306
-	__( 'Timeout', 'wphb' ),
+	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:300
+	__( 'Timeout settings', 'wphb' ),
+
+	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:301
+	__( 'Set a timeout in seconds that the scripts will be loaded if no user interaction has been detected.', 'wphb' ),
+
+	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:308
+	__( '20 seconds or longer is recommended.', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:31
 	__( 'Delay non-critical scripts to reduce initial page load time.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:320
-	__( 'Exclude inline JavaScript from delay', 'wphb' ),
+	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:318
+	__( 'Timeout', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:321
+	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:333
 	__( 'Enable this option if you have critical inline scripts that need to execute immediately for proper page functionality.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:330
-	__( 'Manage which scripts are excluded from or included in the delay.', 'wphb' ),
+	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:335
+	__( 'Exclude inline JavaScript from delay', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:34
 	__( 'Automatic fallback timeout', 'wphb' ),
 
+	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:342
+	__( 'Manage which scripts are excluded from or included in the delay.', 'wphb' ),
+
 	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:35
 	__( 'Load delayed scripts after a set time if no interaction occurs.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:356
-	__( 'Delay JS Exclusions', 'wphb' ),
-
-	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:367
-	// Reference: front/ui/pages/settings/components/Configs/ConfigStatus.jsx:17
-	__( 'Delay JavaScript', 'wphb' ),
-
 	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:368
-	__( 'Prioritize content loading', 'wphb' ),
-
-	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:369
-	__( 'Improve load times by delaying non-essential JavaScript until user interaction.', 'wphb' ),
+	__( 'Delay JS Exclusions', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:38
 	__( 'Flexible exclusions', 'wphb' ),
+
+	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:381
+	// Reference: front/ui/pages/settings/components/Configs/ConfigStatus.jsx:17
+	__( 'Delay JavaScript', 'wphb' ),
+
+	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:382
+	__( 'Prioritize content loading', 'wphb' ),
+
+	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:383
+	__( 'Improve load times by delaying non-essential JavaScript until user interaction.', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/DelayJS/DelayJS.jsx:39
 	__( 'Exclude files, URLs, plugins, themes, ads, trackers, and more.', 'wphb' ),
@@ -1858,152 +1898,152 @@ $generated_i18n_strings = array(
 	__( 'Inline', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/DevMode/BulkUpdateModal.jsx:32
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:557
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:577
 	__( 'Bulk update', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/DevMode/BulkUpdateModal.jsx:41
 	__( 'Choose what bulk update actions you’d like to apply to the selected files. You still have to publish your changes before they will be set live.', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/DevMode/BulkUpdateModal.jsx:71
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:433
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:434
 	// Reference: front/ui/pages/settings/components/Configs/ConfigAction.jsx:424
 	__( 'Apply', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:125
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:128
 	__( 'File check completed.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:174
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:177
 	__( 'All plugins and themes', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:208
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:211
 	__( 'No assets found yet. Select Recheck files to scan this site.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:210
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:213
 	__( 'No assets match your filters. Try adjusting or clearing them.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:213
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:480
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:216
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:595
 	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/GzipCompression.jsx:15
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:86
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:87
 	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:28
 	__( 'CSS', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:214
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:217
 	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/GzipCompression.jsx:14
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:84
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:85
 	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:22
 	__( 'JavaScript', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:221
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:224
 	__( 'Select all CSS assets', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:222
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:225
 	__( 'Select all JavaScript assets', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:223
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:226
 	__( 'Font assets cannot be selected in bulk', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:301
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:304
 	__( 'Unable to publish the asset settings. Please try again.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:313
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:316
 	__( 'Your changes have been published.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:315
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:318
 	__( 'Files queued for compression will generate once someone visits your homepage.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:333
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:336
 	__( 'File check started.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:342
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:345
 	__( 'Unable to start the file check. Please try again.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:354
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:357
 	__( 'Unable to disable Dev Mode. Please try again.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:369
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:387
 	__( 'Recheck files', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:389
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:407
 	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevModeAsset.jsx:47
 	__( 'Disable', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:393
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:411
 	__( 'Manually configure your optimization settings (compress, combine, move, inline, defer, async, and preload) and then publish your changes.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:408
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:426
 	__( 'Search by name or extensions', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:426
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:444
 	__( 'Open filter options', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:428
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:446
 	__( 'Filter', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:438
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:456
 	__( 'Display files', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:451
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:705
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:469
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:712
 	__( 'All files', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:452
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:470
 	__( 'Hosted locally', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:453
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:471
 	__( 'External files', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:463
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:481
 	__( 'Sort by', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:472
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:490
 	__( 'Search plugins and themes', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:488
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:506
 	__( 'Apply filter', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:502
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:520
 	__( 'Clear filter', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:521
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:539
 	__( 'Fetching latest data', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:544
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:564
 	__( 'Bulk update selected files', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:548
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:568
 	/* translators: %d: number of selected assets. */
 	__( '%d items selected', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:554
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:574
 	__( 'Deselect all', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:579
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:599
 	__( 'Loading assets…', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:629
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:649
 	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:52
 	__( 'Files', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:630
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:650
 	__( 'Optimization Options', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:669
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:689
 	__( 'Disable Dev Mode?', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:673
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:693
 	__( 'Are you sure you want to disable Dev Mode? You can enable it again from ', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:679
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:699
 	__( 'Settings > Others', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:681
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:701
 	__( ' page.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:688
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:708
 	__( 'Disable Dev Mode', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:90
+	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevMode.jsx:93
 	__( 'Unable to load the asset list. Please try again.', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/DevMode/DevModeAsset.jsx:110
@@ -2111,17 +2151,22 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:37
 	__( 'Inclusions', 'wphb' ),
 
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:416
+	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:130
+	/* translators: %s: the path typed into the search field. */
+	__( 'Add "%s"', 'wphb' ),
+
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:444
+	__( 'No matching posts found', 'wphb' ),
+
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:445
+	__( 'Start typing to search posts and pages', 'wphb' ),
+
 	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:48
 	__( 'Ads/Trackers', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:488
-	__( 'Add CSS here', 'wphb' ),
-
 	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:51
 	__( 'All types', 'wphb' ),
-
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:529
-	__( 'Active Exclusions', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:53
 	__( 'Post Types', 'wphb' ),
@@ -2132,27 +2177,28 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:54
 	__( 'Post URLs', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:545
-	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/ConfigureCompressionModal.jsx:197
-	__( 'Loading…', 'wphb' ),
-
 	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:55
 	__( 'Plugins/Themes', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:56
 	__( 'Keywords', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:617
-	__( 'Search posts and pages…', 'wphb' ),
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:603
+	__( 'Add CSS here', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:628
-	__( 'No matching posts found', 'wphb' ),
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:644
+	__( 'Active Exclusions', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:633
-	__( 'Start typing to search posts and pages', 'wphb' ),
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:663
+	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:227
+	__( 'Advanced view', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:671
-	__( 'Type a keyword and press Enter…', 'wphb' ),
+	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/ConfigureCompressionModal.jsx:197
+	__( 'Loading…', 'wphb' ),
+
+	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:723
+	__( 'Keyword exclusions', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/ExclusionsModal/ExclusionsModal.jsx:73
 	__( 'WP File', 'wphb' ),
@@ -2202,22 +2248,22 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/asset-optimization/components/FontOptimization/FontOptimization.jsx:284
 	__( 'Apply a similar fallback font that visitors will temporarily see until the primary font loads.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/FontOptimization/FontOptimization.jsx:310
-	__( 'Preload Fonts', 'wphb' ),
-
 	// Reference: front/ui/pages/asset-optimization/components/FontOptimization/FontOptimization.jsx:311
 	__( 'Instruct browsers to preload fonts that are critical to your site\'s user experience (e.g., content users are likely to interact with first).', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/FontOptimization/FontOptimization.jsx:368
-	__( 'Preload font files', 'wphb' ),
+	// Reference: front/ui/pages/asset-optimization/components/FontOptimization/FontOptimization.jsx:313
+	__( 'Preload Fonts', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/FontOptimization/FontOptimization.jsx:369
 	__( 'Manually specify font file URLs to preload on every page.', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/FontOptimization/FontOptimization.jsx:378
+	// Reference: front/ui/pages/asset-optimization/components/FontOptimization/FontOptimization.jsx:374
+	__( 'Preload font files', 'wphb' ),
+
+	// Reference: front/ui/pages/asset-optimization/components/FontOptimization/FontOptimization.jsx:379
 	__( 'Add URL', 'wphb' ),
 
-	// Reference: front/ui/pages/asset-optimization/components/FontOptimization/FontOptimization.jsx:388
+	// Reference: front/ui/pages/asset-optimization/components/FontOptimization/FontOptimization.jsx:389
 	__( 'Enter one font file URL per line. Domains are removed automatically. Supports OTF, TTF, SVG, WOFF and WOFF2.', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/FontOptimization/FontOptimization.jsx:94
@@ -2225,11 +2271,11 @@ $generated_i18n_strings = array(
 	__( 'These entries aren’t font files: %s', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/ConfigureCompressionModal.jsx:129
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:404
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:405
 	__( 'Copied!', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/ConfigureCompressionModal.jsx:130
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:405
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:406
 	__( 'Copy', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/ConfigureCompressionModal.jsx:149
@@ -2275,7 +2321,7 @@ $generated_i18n_strings = array(
 	__( 'Active', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/GzipCompression.jsx:121
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:126
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:180
 	// Reference: front/ui/pages/settings/components/Configs/ConfigsContext.jsx:27
 	__( 'Disabled', 'wphb' ),
 
@@ -2317,7 +2363,7 @@ $generated_i18n_strings = array(
 	__( 'Detected compression type', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/GzipCompression.jsx:279
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:494
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:548
 	__( 'FILE TYPE', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/GzipCompression.jsx:313
@@ -2327,220 +2373,220 @@ $generated_i18n_strings = array(
 	__( 'Configure advanced compression options per file type.', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/components/GzipCompression/GzipCompression.jsx:323
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:531
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:585
 	__( 'Configure', 'wphb' ),
 
 	// Reference: front/ui/pages/asset-optimization/hooks/useAoClearCache.js:22
 	__( 'Your cache has been successfully cleared. Your assets will regenerate the next time someone visits your website.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/CachingPage.jsx:16
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1313
+	// Reference: front/ui/pages/caching/CachingPage.jsx:17
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1492
 	// Reference: front/ui/pages/dashboard/components/PageCachingCard.jsx:31
-	// Reference: front/ui/pages/settings/components/Permissions/PageCachingSection.jsx:51
+	// Reference: front/ui/pages/settings/components/Permissions/PageCachingSection.jsx:52
 	__( 'Page Caching', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/CachingPage.jsx:23
+	// Reference: front/ui/pages/caching/CachingPage.jsx:24
 	// Reference: front/ui/pages/settings/SettingsPage.jsx:52
 	__( 'Others', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/CachingPage.jsx:39
+	// Reference: front/ui/pages/caching/CachingPage.jsx:54
 	__( 'Caching sections', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:13
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:14
 	__( '1. Server type', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:14
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:15
 	__( '2. Set expiry', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:15
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:16
 	__( '3. Add rules', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:26
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:27
 	__( 'A high-performance server', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:28
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:29
 	__( 'Nginx web server', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:33
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:34
 	__( 'Apache', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:34
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:35
 	__( 'The most widely used server', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:36
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:37
 	__( 'Apache web server', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:409
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:410
 	__( 'Server', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:41
-	__( 'LiteSpeed', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:410
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:411
 	__( 'Nginx', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:42
-	__( 'Built-in caching server', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:421
-	__( 'the selected duration', 'wphb' ),
+	__( 'OpenLiteSpeed', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:422
+	__( 'the selected duration', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:423
 	__( 'Next', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:428
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:429
 	__( 'Finish', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:430
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:43
+	__( 'Built-in caching server', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:431
 	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:42
 	__( 'Checking...', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:430
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:431
 	__( 'Check', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:433
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:434
 	__( 'Applying...', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:44
-	__( 'LiteSpeed web server', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:441
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:442
 	/* translators: %s: selected web server name */
 	__( '%s is now configured with custom cache durations for your selected file types.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:447
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:448
 	/* translators: 1: selected web server name, 2: selected cache duration */
 	__( '%1$s is now configured to cache assets for %2$s, the recommended duration.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:454
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:45
+	__( 'OpenLiteSpeed web server', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:455
 	/* translators: 1: selected web server name, 2: selected cache duration */
 	__( '%1$s is now configured to cache assets for %2$s.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:479
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:480
 	__( 'Browser caching is ready', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:49
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:50
 	__( 'IIS', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:50
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:51
 	__( 'Microsoft web server', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:512
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:513
 	__( 'Configure Browser Caching', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:517
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:518
 	/* translators: 1: current step number, 2: total step count */
 	__( 'Step %1$d of %2$d', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:52
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:53
 	__( 'IIS web server', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:538
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:539
 	__( 'Configuration steps', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:574
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:575
 	/* translators: %s: detected web server name. */
 	__( '%s was detected as your web server. If this is incorrect, select another server to generate the correct Hummingbird configuration.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:58
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:28
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:59
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:70
 	__( '1 hour', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:59
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:60
 	__( '3 hours', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:60
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:29
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:61
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:71
 	__( '4 hours', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:61
-	__( '5 hours', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:611
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:612
 	__( 'Copy the generated code into your nginx.conf (usually located at /etc/nginx/nginx.conf or /usr/local/nginx/conf/nginx.conf), add it to the http or server section, and then reload or restart NGINX.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:614
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:616
 	/* translators: %s: selected cache duration e.g. 1 year */
-	__( 'Configure Cache-Control in the LiteSpeed WebAdmin Console using the OpenLiteSpeed guide and set Expires by Type to %s. Alternatively, copy the generated code into your .htaccess file, save, and restart/reload LiteSpeed.', 'wphb' ),
+	__( 'Configure Cache-Control in the OpenLiteSpeed WebAdmin Console using the <guideLink>OpenLiteSpeed guide</guideLink> and set Expires by Type to %s. Alternatively, copy the generated code into your .htaccess file, save, and restart/reload OpenLiteSpeed.', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:62
-	__( '6 hours', 'wphb' ),
+	__( '5 hours', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:63
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:31
-	__( '12 hours', 'wphb' ),
+	__( '6 hours', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:64
-	__( '16 hours', 'wphb' ),
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:73
+	__( '12 hours', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:65
-	__( '20 hours', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:656
-	__( 'Choose how long browsers cache each file type.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:658
-	__( 'Google recommends at least one year.', 'wphb' ),
+	__( '16 hours', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:66
-	__( '1 day', 'wphb' ),
+	__( '20 hours', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:662
+	__( 'Choose how long browsers cache each file type.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:664
+	__( 'Google recommends at least one year.', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:67
-	__( '2 days', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:678
-	__( 'For IIS 7 servers and above,', 'wphb' ),
+	__( '1 day', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:68
-	__( '3 days', 'wphb' ),
+	__( '2 days', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:680
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:684
+	__( 'For IIS 7 servers and above,', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:686
 	__( 'visit Microsoft TechNet', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:69
-	__( '4 days', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:694
-	__( 'Customize expiry times', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:695
-	__( 'Choose how long browsers cache each file type. Google recommends at least one year.', 'wphb' ),
+	__( '3 days', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:70
-	__( '5 days', 'wphb' ),
+	__( '4 days', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:701
+	__( 'Choose how long browsers cache each file type. Google recommends at least one year.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:704
+	__( 'Customize expiry times', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:71
-	__( '8 days', 'wphb' ),
+	__( '5 days', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:72
-	__( '16 days', 'wphb' ),
+	__( '8 days', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:73
-	__( '24 days', 'wphb' ),
+	__( '16 days', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:74
-	__( '1 month', 'wphb' ),
+	__( '24 days', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:75
-	__( '2 months', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:755
-	__( 'Back', 'wphb' ),
+	__( '1 month', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:76
-	__( '3 months', 'wphb' ),
+	__( '2 months', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:762
+	__( 'Back', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:77
-	__( '6 months', 'wphb' ),
+	__( '3 months', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:78
+	__( '6 months', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:79
 	__( '1 year', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:85
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:86
 	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:34
 	__( 'Media', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:87
+	// Reference: front/ui/pages/caching/components/ConfigureCachingModal/ConfigureCachingModal.jsx:88
 	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:40
 	__( 'Images', 'wphb' ),
 
@@ -2553,50 +2599,50 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:155
 	__( 'Cloudflare was connected successfully.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:191
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:198
 	__( 'Cloudflare integration', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:209
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:210
 	__( 'Cloudflare is not connected', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:214
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:349
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:215
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:346
 	__( 'Connect', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:226
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:227
 	__( 'Cloudflare speeds up your site with global caching and optimization. APO extends caching to dynamic content and third-party scripts for faster delivery.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:243
-	__( 'Automatic platform optimization', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:244
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:245
 	__( 'Automatic Platform Optimization is a paid service and you need to purchase it to enable it. You can purchase it from the Cloudflare dashboard.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:262
-	__( 'Cache by device types', 'wphb' ),
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:249
+	__( 'Automatic platform optimization', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:263
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:265
 	__( 'Cache by device types tooltip', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:278
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:269
+	__( 'Cache by device types', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:281
 	__( 'Clear the cloudflare cache.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:284
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:287
 	__( 'Clearing…', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:284
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:287
 	// Reference: front/ui/pages/settings/components/OtherSettings/DebugLogPanel.jsx:67
 	__( 'Clear', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:288
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:535
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:291
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:589
 	__( 'Recheck status', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:289
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:292
 	__( 'Recheck the status of the Cloudflare settings.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:295
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:535
+	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:298
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:589
 	__( 'Checking…', 'wphb' ),
 
 	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:56
@@ -2611,370 +2657,428 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/caching/components/OthersTab/CloudflareCard.jsx:73
 	__( 'Cloudflare was disconnected successfully.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:289
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:286
 	__( 'Cloudflare is connected, but no active zones were found for this domain. Make sure your domain is added to Cloudflare.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:330
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:327
 	__( 'An error occurred while connecting to Cloudflare.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:344
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:341
 	__( 'Continue', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:375
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:372
 	__( 'Connect Cloudflare', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:377
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:374
 	__( 'Manage your Cloudflare in Hummingbird', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:426
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:423
 	__( 'Global API key', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:431
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:428
 	__( 'API token', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:449
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:446
 	__( 'Cloudflare email account', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:458
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:455
 	__( 'Email address is required.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:472
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:469
 	__( 'Cloudflare global API key', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:479
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:476
 	__( 'Global API key is required.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:498
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:495
 	__( 'Cloudflare API token', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:502
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:499
 	__( 'API token must be at least 40 characters.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:506
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:503
 	__( 'Enter 40 or more digit API code here', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:509
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:506
 	/* translators: %d: number of characters entered. */
 	__( '%d chars (min. 40)', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:526
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:523
 	__( 'Zone', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:527
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:524
 	__( 'The Cloudflare zone associated with your account.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:536
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:533
 	__( 'Select zone', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:571
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:568
 	__( 'Need help getting an API token?', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:576
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:573
 	__( 'In Cloudflare, go to My Profile → API Tokens → Create Token. Use the Edit zone DNS template or create a custom token with the required permissions.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:588
+	// Reference: front/ui/pages/caching/components/OthersTab/ConfigureCFModal/ConfigureCFModal.jsx:585
 	__( 'View documentation', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:470
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:524
 	__( 'Browser caching', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:481
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:535
 	__( 'A one-year cache expiry is recommended.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:497
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:551
 	__( 'CACHE EXPIRY', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:518
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:572
 	/* translators: %s: file type label */
 	__( 'Configure %s expiry', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:549
-	__( 'Gravatar caching', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:550
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:604
 	__( 'Store Gravatar avatars locally for faster loading. Choose how often the cache is cleared.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:571
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:608
+	__( 'Gravatar caching', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:626
 	__( 'Store Gravatar avatars locally for faster loading.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:573
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:628
 	__( 'Choose how often the cache is cleared.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:582
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:637
 	__( 'Clears all locally cached avatars used in comments and in your theme.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:607
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:668
 	__( 'RSS caching', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:622
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:678
 	__( 'Expiry time', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:623
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:679
 	__( 'The longer you cache it for, the less load on your server.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:658
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:686
+	__( 'RSS caching expiry time', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:711
 	__( 'Choose how long WordPress caches RSS feeds, or turn feed caching off.', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1285
-	__( 'Clear the cached version of all pages so visitors receive the latest content and changes.', 'wphb' ),
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:75
+	__( 'seconds', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1341
-	__( 'Stores static HTML copies of your pages and posts to improve load times.', 'wphb' ),
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:76
+	__( 'minutes', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1355
-	__( 'Page caching is currently active.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1371
-	__( 'Cached files', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1371
-	__( 'Pages are cached when someone first visits them. This number is the total count of static files being cached (not pages) and can be larger than the total number of physical pages you have.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1372
-	__( 'files', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1377
-	__( 'Hummingbird stores static HTML copies to speed up page loading. Server-side caching stores static pages for faster loading and supports up to 10× more concurrent visitors.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1377
-	__( 'Hummingbird stores static HTML copies to speed up page loading.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1381
-	__( 'Cache method', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1412
-	__( 'Serves pre-built static HTML through Nginx or Apache, bypassing PHP for maximum performance. Requires server-level configuration.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1413
-	__( 'Stores cached pages on your server using PHP. Works with any server setup, needs minimal configuration, and suits most WordPress sites.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1417
-	__( 'Preload cache', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1433
-	__( 'Choose which pages to preload. We recommend always including the homepage.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1482
-	__( 'Cache coverage', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1508
-	__( 'Select the page types to cache.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1517
-	__( 'Page Types', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1530
-	__( 'Your blog is your front page', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1534
-	__( 'More information about Blog', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1585
-	__( 'Cache on mobile devices', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1586
-	__( 'By default, page caching is enabled for mobile devices. If you don\'t want to use mobile caching, simply disable this setting.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1593
-	__( 'Cache for logged-in users', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1594
-	__( 'Caching pages for logged in users can reduce load on your server, but can cause strange behavior with some themes/plugins.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1601
-	__( 'Use', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1601
-	__( 'define (\'DONOTCACHEPAGE\', true);', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1601
-	__( 'to exclude specific pages or templates from caching.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1612
-	__( 'File change detection', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1624
-	__( 'Choose how the system responds when changes to your file structure are detected.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1634
-	__( 'File change detection mode', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1691
-	__( 'Caching rules', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1707
-	__( 'Advanced rules', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1718
-	__( 'Choose which requests are cached and how cached pages are served.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1729
-	__( 'Cache URL queries', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1729
-	__( 'You can turn on caching pages with GET parameters (?x=y at the end of a url), though generally this isn\'t a good idea if those pages are dynamic.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1732
-	__( 'Cache HTTP headers', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1732
-	__( 'By default, Hummingbird won\'t cache HTTP headers. Enable this feature to include them.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1735
-	__( 'Cache 404 requests', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1735
-	__( 'Even though 404s are bad and you will want to avoid them with redirects, you can still choose to cache your 404 page to avoid additional load on your server.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1738
-	__( 'Identify cached pages', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1738
-	__( 'Hummingbird will insert a comment into your page\'s «head» tag to easily identify if it\'s cached or not.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1750
-	__( 'Serve compressed cached files', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1750
-	__( 'Improves performance on servers, where gzip compression is disabled or not available.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1760
-	__( 'Note: Gzip compression already enabled on the server.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1768
-	__( 'Purge rules', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1792
-	__( 'Clear cache at set intervals', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1793
-	__( 'A cache cleanup will occur following page or post updates at the interval you set.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1856
-	__( 'Purge Varnish cache', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1856
-	__( 'Varnish caching increases response to HTTP requests and reduces server workload, significantly accelerating delivery. When enabled it will purge Varnish cache when you publish posts, pages or comments.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1868
-	__( 'Purge OPcache', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1868
-	__( 'OPcache stores script bytecode in memory so PHP scripts don\'t have to be loaded and parsed with every request. OPcache cache will be cleared when you click "Clear cache" button located in the admin bar.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1875
-	__( 'OPcache is already enabled and optimally preconfigured in our servers. It will automatically detect and recache any php file changes.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1876
-	__( 'Note: OpCache is only available if you have the service setup on your server.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1909
-	__( 'Cache lifetime', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1910
-	__( 'Adjust the static server cache expiry as needed.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1925
-	__( 'Caching Purge rules', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1937
-	__( 'Choose when cached pages are cleared automatically.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1949
-	__( 'Clear full cache after a post or page update', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1950
-	__( 'If one of your pages or posts gets updated, turning this setting on will also regenerate all cached archives and taxonomies for all post types.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1955
-	__( 'Clear cache after a comment is posted', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1956
-	__( 'The page cache will be cleared after each comment made on a post.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1963
-	__( 'Query String (Params)', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1975
-	__( 'Specify any query string you want to cache.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2030
-	__( 'Specify any URLs you don\'t want to cache.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2041
-	__( 'Exclude URL strings', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2042
-	__( 'You can tell Hummingbird not to cache specific URLs, or any URLs that contain strings. Add one entry per line.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2063
-	__( 'Exclude user agent', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2064
-	__( 'Specify any user agents you don\'t want to send cached pages to like bots, spiders and crawlers. We\'ve added a couple of common ones for you.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2081
-	__( 'Exclude cookies', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2082
-	__( 'Specify the cookie IDs you don\'t want cached. Add one ID per line.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:23
-	__( 'Local server', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:24
-	__( 'Static server', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:30
-	__( '8 hours', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:32
-	__( '24 hours', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:54
-	__( 'Homepage', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:55
-	__( 'Any updated page or post', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:59
-	__( 'Front page', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:60
-	__( 'Blog', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:61
-	__( 'Pages', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:62
-	__( 'Posts', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:63
-	__( 'Archives', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:64
-	__( 'Categories', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:65
-	__( 'Tags', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:72
-	__( 'Automatically clear your cache instead of prompting you to do it manually.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:76
-	__( 'Notify me', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:77
-	__( 'Get a global notice inside your WordPress Admin area anytime your cache needs clearing.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:82
-	__( 'Disable warnings in your WP Admin area.', 'wphb' ),
-
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:87
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:77
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:129
 	__( 'hours', 'wphb' ),
 
-	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:88
+	// Reference: front/ui/pages/caching/components/OthersTab/OthersTab.jsx:92
+	/* translators: 1: minimum value, 2: maximum value, 3: unit label (seconds/minutes/hours). */
+	__( 'Enter a value between %1$d and %2$d %3$s.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:101
+	__( 'Front page', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:102
+	__( 'Blog', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:103
+	__( 'Pages', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:104
+	__( 'Posts', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:105
+	__( 'Archives', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:106
+	__( 'Categories', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:107
+	__( 'Tags', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:114
+	__( 'Automatically clear your cache instead of prompting you to do it manually.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:118
+	__( 'Notify me', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:119
+	__( 'Get a global notice inside your WordPress Admin area anytime your cache needs clearing.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:124
+	__( 'Disable warnings in your WP Admin area.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:130
 	__( 'days', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1445
+	__( 'Clear the cached version of all pages so visitors receive the latest content and changes.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1500
+	__( 'Page caching has been disabled by your network administrator. The configuration will appear here once it’s enabled at the network level.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1525
+	__( 'Static Server Cache is currently active from network. By default your subsite inherits your network admin’s cache settings.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1526
+	__( 'Page caching is currently active.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1544
+	__( 'Cached files', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1544
+	__( 'Pages are cached when someone first visits them. This number is the total count of static files being cached (not pages) and can be larger than the total number of physical pages you have.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1545
+	__( 'files', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1550
+	__( 'Hummingbird stores static HTML copies to speed up page loading. Server-side caching stores static pages for faster loading and supports up to 10× more concurrent visitors.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1550
+	__( 'Hummingbird stores static HTML copies to speed up page loading.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1554
+	__( 'Cache method', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1587
+	__( 'Static Server Cache is currently active. If you wish to update settings or switch to Local Page Cache, please ensure you are connected to the WPMU DEV Dashboard plugin.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1595
+	__( 'Local page caching is currently supported. To switch to Static Server Cache, please connect the WPMU Dev Dashboard plugin.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1603
+	__( 'Serves pre-built static HTML through Nginx or Apache, bypassing PHP for maximum performance. Requires server-level configuration.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1604
+	__( 'Stores cached pages on your server using PHP. Works with any server setup, needs minimal configuration, and suits most WordPress sites.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1616
+	__( 'Preload cache', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1627
+	__( 'Choose which pages to preload. We recommend always including the homepage.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1682
+	__( 'Cache coverage', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1708
+	__( 'Select the page types to cache.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1717
+	__( 'Page Types', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1730
+	__( 'Your blog is your front page', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1734
+	__( 'More information about Blog', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1786
+	__( 'By default, page caching is enabled for mobile devices. If you don\'t want to use mobile caching, simply disable this setting.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1788
+	__( 'Cache on mobile devices', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1794
+	__( 'Caching pages for logged in users can reduce load on your server, but can cause strange behavior with some themes/plugins.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1797
+	__( 'Cache for logged-in users', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1801
+	__( 'Use', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1801
+	__( 'define (\'DONOTCACHEPAGE\', true);', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1801
+	__( 'to exclude specific pages or templates from caching.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1812
+	__( 'File change detection', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1824
+	__( 'Choose how the system responds when changes to your file structure are detected.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1834
+	__( 'File change detection mode', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1891
+	__( 'Caching rules', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1907
+	__( 'Advanced rules', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1918
+	__( 'Choose which requests are cached and how cached pages are served.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1929
+	__( 'You can turn on caching pages with GET parameters (?x=y at the end of a url), though generally this isn\'t a good idea if those pages are dynamic.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1930
+	__( 'Cache URL queries', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1932
+	__( 'By default, Hummingbird won\'t cache HTTP headers. Enable this feature to include them.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1933
+	__( 'Cache HTTP headers', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1935
+	__( 'Even though 404s are bad and you will want to avoid them with redirects, you can still choose to cache your 404 page to avoid additional load on your server.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1936
+	__( 'Cache 404 requests', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1938
+	__( 'Hummingbird will insert a comment into your page\'s «head» tag to easily identify if it\'s cached or not.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1939
+	__( 'Identify cached pages', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1950
+	__( 'Improves performance on servers, where gzip compression is disabled or not available.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1951
+	__( 'Serve compressed cached files', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1960
+	__( 'Note: Gzip compression already enabled on the server.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1968
+	__( 'Purge rules', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1993
+	__( 'A cache cleanup will occur following page or post updates at the interval you set.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:1999
+	__( 'Clear cache at set intervals', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2013
+	__( 'Clear cache interval', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2052
+	__( 'Varnish caching increases response to HTTP requests and reduces server workload, significantly accelerating delivery. When enabled it will purge Varnish cache when you publish posts, pages or comments.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2053
+	__( 'Purge Varnish cache', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2064
+	__( 'OPcache stores script bytecode in memory so PHP scripts don\'t have to be loaded and parsed with every request. OPcache cache will be cleared when you click "Clear cache" button located in the admin bar.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2065
+	__( 'Purge OPcache', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2071
+	__( 'OPcache is already enabled and optimally preconfigured in our servers. It will automatically detect and recache any php file changes.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2072
+	__( 'Note: OpCache is only available if you have the service setup on your server.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2105
+	__( 'Cache lifetime', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2106
+	__( 'Adjust the static server cache expiry as needed.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2121
+	__( 'Caching Purge rules', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2133
+	__( 'Choose when cached pages are cleared automatically.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2146
+	__( 'If one of your pages or posts gets updated, turning this setting on will also regenerate all cached archives and taxonomies for all post types.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2148
+	__( 'Clear full cache after a post or page update', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2152
+	__( 'The page cache will be cleared after each comment made on a post.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2154
+	__( 'Clear cache after a comment is posted', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2159
+	__( 'Query String (Params)', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2171
+	__( 'Specify any query string you want to cache.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2228
+	__( 'Specify any URLs you don\'t want to cache.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2240
+	__( 'You can tell Hummingbird not to cache specific URLs, or any URLs that contain strings. Add one entry per line.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2247
+	__( 'Exclude URL strings', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:225
+	/* translators: 1: minimum days, 2: maximum days. */
+	__( 'Enter a value between %1$d and %2$d days.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2265
+	__( 'Specify any user agents you don\'t want to send cached pages to like bots, spiders and crawlers. We\'ve added a couple of common ones for you.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2272
+	__( 'Exclude user agent', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:228
+	/* translators: 1: minimum hours, 2: maximum hours. */
+	__( 'Enter a value between %1$d and %2$d hours.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2286
+	__( 'Specify the cookie IDs you don\'t want cached. Add one ID per line.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:2293
+	__( 'Exclude cookies', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:25
+	__( 'Local server', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:26
+	__( 'Static server', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:280
+	__( 'Manage plugins', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:285
+	__( 'Remove file', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:35
+	/* translators: 1: the offending entry, 2: max number of characters allowed per entry. */
+	__( '"%1$s" — entry must not exceed %2$d characters.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:42
+	/* translators: %s: the offending entry. */
+	__( '"%s" is not a valid pattern.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:446
+	__( 'Stores static HTML copies of your pages and posts to improve load times. Server-side page caching allows for an average of 10 times more concurrent visitors than regular page caching.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:447
+	__( 'Stores static HTML copies of your pages and posts to improve load times.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:54
+	/* translators: %s: the offending entry. */
+	__( '"%s" contains characters that aren’t allowed.', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:72
+	__( '8 hours', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:74
+	__( '24 hours', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:96
+	__( 'Homepage', 'wphb' ),
+
+	// Reference: front/ui/pages/caching/components/PageCachingTab/PageCachingTab.jsx:97
+	__( 'Any updated page or post', 'wphb' ),
 
 	// Reference: front/ui/pages/cdn/components/CDNStatusNotice.jsx:21
 	__( 'Your CSS and JS files are being served via CDN.', 'wphb' ),
@@ -2988,36 +3092,39 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/cdn/components/CDNStatusNotice.jsx:46
 	__( 'CDN bandwidth is almost exhausted. Upgrade your plan to avoid disruption. <upgradeLink>Upgrade plan</upgradeLink>', 'wphb' ),
 
-	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:190
+	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:254
 	__( 'Remove exclusion', 'wphb' ),
 
-	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:255
-	__( '/wp-content/uploads/private/', 'wphb' ),
+	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:270
+	__( 'No matching files', 'wphb' ),
 
-	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:286
+	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:277
+	__( 'CDN exclusions', 'wphb' ),
+
+	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:279
 	__( 'One path per line, e.g. /wp-content/uploads/private/', 'wphb' ),
 
-	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:293
+	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:286
 	__( 'Enter the URLs or file paths that should not be served through the CDN. Add one item per line.', 'wphb' ),
 
-	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:33
+	// Reference: front/ui/pages/cdn/components/CdnExclusions.jsx:34
 	__( 'Enter any file paths or partial URLs you want to exclude from CDN rewriting.', 'wphb' ),
 
-	// Reference: front/ui/pages/cdn/components/MainContent.jsx:144
+	// Reference: front/ui/pages/cdn/components/MainContent.jsx:149
 	__( 'CDN could not be updated. Please try again.', 'wphb' ),
 
-	// Reference: front/ui/pages/cdn/components/MainContent.jsx:181
+	// Reference: front/ui/pages/cdn/components/MainContent.jsx:187
 	__( 'Global CDN map preview', 'wphb' ),
 
-	// Reference: front/ui/pages/cdn/components/MainContent.jsx:224
+	// Reference: front/ui/pages/cdn/components/MainContent.jsx:231
 	// Reference: front/ui/pages/dashboard/components/CDNCard.jsx:21
 	// Reference: front/ui/pages/settings/components/Configs/ConfigsContext.jsx:14
 	__( 'CDN', 'wphb' ),
 
-	// Reference: front/ui/pages/cdn/components/MainContent.jsx:225
+	// Reference: front/ui/pages/cdn/components/MainContent.jsx:232
 	__( 'Faster CSS & JS files', 'wphb' ),
 
-	// Reference: front/ui/pages/cdn/components/MainContent.jsx:226
+	// Reference: front/ui/pages/cdn/components/MainContent.jsx:233
 	__( 'Serve files from 119 CDN locations worldwide.', 'wphb' ),
 
 	// Reference: front/ui/pages/cdn/components/MainContent.jsx:29
@@ -3056,7 +3163,7 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/cdn/components/MainContent.jsx:50
 	__( 'Combines duplicate requests so your server handles less traffic.', 'wphb' ),
 
-	// Reference: front/ui/pages/cdn/components/MainContent.jsx:88
+	// Reference: front/ui/pages/cdn/components/MainContent.jsx:93
 	__( 'Serve your CSS, JS, and fonts from 119 global locations. <link>Learn more</link>', 'wphb' ),
 
 	// Reference: front/ui/pages/dashboard/DashboardPage.jsx:73
@@ -3074,7 +3181,7 @@ $generated_i18n_strings = array(
 
 	// Reference: front/ui/pages/dashboard/components/CDNCard.jsx:28
 	// Reference: front/ui/pages/dashboard/components/CriticalCSSCard.jsx:52
-	// Reference: front/ui/pages/dashboard/components/DashboardWidgetCard.jsx:77
+	// Reference: front/ui/pages/dashboard/components/DashboardWidgetCard.jsx:78
 	// Reference: front/ui/pages/dashboard/components/DelayJavascriptCard.jsx:29
 	__( 'Pro', 'wphb' ),
 
@@ -3084,71 +3191,71 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/dashboard/components/CriticalCSSCard.jsx:50
 	__( 'Load essential CSS first for faster rendering.', 'wphb' ),
 
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:114
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:101
+	__( 'Performance tests are unavailable while Critical CSS is generating. Try again once it’s finished.', 'wphb' ),
+
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:117
 	__( 'No test yet', 'wphb' ),
 
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:12
-	__( 'Largest Contentful Paint measures when the main content becomes visible.', 'wphb' ),
-
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:126
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:129
 	__( 'Run Performance Test', 'wphb' ),
 
 	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:13
-	__( 'Total Blocking Time measures how long the page is blocked from responding to input.', 'wphb' ),
+	__( 'Largest Contentful Paint measures when the main content becomes visible.', 'wphb' ),
 
 	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:14
-	__( 'Cumulative Layout Shift measures unexpected movement of content on the page.', 'wphb' ),
-
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:149
-	__( 'Performance summary', 'wphb' ),
+	__( 'Total Blocking Time measures how long the page is blocked from responding to input.', 'wphb' ),
 
 	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:15
-	__( 'First Contentful Paint measures when the first piece of content appears.', 'wphb' ),
+	__( 'Cumulative Layout Shift measures unexpected movement of content on the page.', 'wphb' ),
 
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:154
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:152
+	__( 'Performance summary', 'wphb' ),
+
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:157
 	__( 'Clear all active cache types from one place.', 'wphb' ),
 
 	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:16
-	__( 'Speed Index measures how quickly the visible parts of the page are displayed.', 'wphb' ),
+	__( 'First Contentful Paint measures when the first piece of content appears.', 'wphb' ),
 
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:161
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:164
 	__( 'Clear all cache', 'wphb' ),
 
 	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:17
+	__( 'Speed Index measures how quickly the visible parts of the page are displayed.', 'wphb' ),
+
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:18
 	__( 'Time to First Byte measures how quickly the server starts responding.', 'wphb' ),
 
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:181
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:184
 	__( 'PageSpeed', 'wphb' ),
 
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:183
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:186
 	__( 'Your PageSpeed score is based on the latest performance test for the selected device.', 'wphb' ),
 
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:219
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:222
 	__( 'View on PageSpeed Insights', 'wphb' ),
 
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:244
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:247
 	__( 'Set up a scheduled report', 'wphb' ),
 
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:259
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:262
 	__( 'N/A', 'wphb' ),
 
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:79
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:82
 	// Reference: front/ui/pages/setup-wizard/components/WelcomeStep.jsx:185
 	/* translators: %d: Number of minutes until another performance test can be run. */
 	_n_noop( 'Hummingbird is catching her breath - you can run another test in %d minute.', 'Hummingbird is catching her breath - you can run another test in %d minutes.', 'wphb' ),
 
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:86
+	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:89
 	// Reference: front/ui/pages/setup-wizard/components/WelcomeStep.jsx:192
 	/* translators: %d: Number of minutes until another performance test can be run. */
 	_n_noop( 'You can run another test in %d minute.', 'You can run another test in %d minutes.', 'wphb' ),
 
-	// Reference: front/ui/pages/dashboard/components/DashboardHeroCard.jsx:98
-	__( 'Performance tests are unavailable while Critical CSS is generating. Try again once it’s finished.', 'wphb' ),
-
 	// Reference: front/ui/pages/dashboard/components/DashboardWidgetCard.jsx:48
 	__( 'Impact on', 'wphb' ),
 
-	// Reference: front/ui/pages/dashboard/components/DashboardWidgetCard.jsx:85
+	// Reference: front/ui/pages/dashboard/components/DashboardWidgetCard.jsx:86
 	/* translators: %s: feature name. */
 	__( '%s settings', 'wphb' ),
 
@@ -3348,7 +3455,7 @@ $generated_i18n_strings = array(
 	__( 'Set up Hummingbird once. Apply it everywhere.', 'wphb' ),
 
 	// Reference: front/ui/pages/settings/components/Configs/ConfigWelcomeModal.jsx:65
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:440
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:441
 	__( 'Got it', 'wphb' ),
 
 	// Reference: front/ui/pages/settings/components/Configs/Configs.jsx:107
@@ -3404,11 +3511,11 @@ $generated_i18n_strings = array(
 	/* translators: %s - cache type, e.g. Page Cache */
 	__( '%s is disabled', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/ClearCacheShortcutCard.jsx:62
-	__( 'Clear cache shortcut', 'wphb' ),
-
 	// Reference: front/ui/pages/settings/components/OtherSettings/ClearCacheShortcutCard.jsx:65
 	__( 'Quick access to clear cache from the WordPress Admin Bar.', 'wphb' ),
+
+	// Reference: front/ui/pages/settings/components/OtherSettings/ClearCacheShortcutCard.jsx:68
+	__( 'Clear cache shortcut', 'wphb' ),
 
 	// Reference: front/ui/pages/settings/components/OtherSettings/ClearCacheShortcutCard.jsx:8
 	__( 'When this option is selected, clicking the Clear Cache button in the WordPress Admin Bar will clear all active cache types, such as Page Cache, Combine & Compress Cache, and Cloudflare Cache.', 'wphb' ),
@@ -3445,11 +3552,11 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/settings/components/OtherSettings/DebugLogSetting.jsx:18
 	__( 'No logs available yet.', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/DebugLogSetting.jsx:55
-	__( 'Debug log', 'wphb' ),
-
 	// Reference: front/ui/pages/settings/components/OtherSettings/DebugLogSetting.jsx:60
 	__( 'More information about the debug log', 'wphb' ),
+
+	// Reference: front/ui/pages/settings/components/OtherSettings/DebugLogSetting.jsx:67
+	__( 'Debug log', 'wphb' ),
 
 	// Reference: front/ui/pages/settings/components/OtherSettings/HummingbirdInfoCard.jsx:23
 	__( 'Version', 'wphb' ),
@@ -3460,57 +3567,57 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/settings/components/OtherSettings/HummingbirdInfoCard.jsx:37
 	__( 'Developer', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/HummingbirdInfoCard.jsx:44
+	// Reference: front/ui/pages/settings/components/OtherSettings/HummingbirdInfoCard.jsx:51
 	__( 'Hummingbird plugin information', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:120
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:121
 	// Reference: front/ui/pages/settings/components/Permissions/usePermissionSave.js:75
 	__( 'Failed to save settings. Please try again.', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:232
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:233
 	__( 'Log file cleared.', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:237
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:238
 	__( 'Failed to clear the log file. Please try again.', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:253
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:254
 	__( 'Failed to reset settings. Please try again.', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:263
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:264
 	__( 'Clear log file?', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:269
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:270
 	/* translators: %s: log file name. */
 	__( 'Are you sure you want to clear the %s? This can’t be undone.', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:279
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:280
 	__( 'Clear log file', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:391
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:392
 	__( 'Just be Careful!', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:395
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:396
 	__( 'Manual mode offers full control but can break your site. Make one change at a time and check your frontend.', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:412
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:413
 	__( 'Switch to Dev Mode', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:421
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:422
 	__( 'Preset configuration will be applied.', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:425
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:426
 	__( 'Automatic restores your last optimization choice and inherits current Dev settings. Dev-only settings (e.g., defer/inline) will be discarded and not saved if you switch back.', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:431
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:432
 	__( 'Don\'t show me this again.', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:448
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:449
 	__( 'Reset to factory settings?', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:451
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:452
 	__( 'Are you sure you want to reset Hummingbird\'s settings back to the factory defaults?', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:466
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettings.jsx:467
 	__( 'Reset settings', 'wphb' ),
 
 	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettingsControls.jsx:105
@@ -3537,9 +3644,6 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettingsControls.jsx:151
 	__( 'Reset', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettingsControls.jsx:56
-	__( 'Share usage data', 'wphb' ),
-
 	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettingsControls.jsx:60
 	__( 'Help make Hummingbird better by letting our designers learn how you’re using the plugin.', 'wphb' ),
 
@@ -3549,8 +3653,8 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettingsControls.jsx:68
 	__( 'Help us improve by sharing anonymous usage data. Recommended.', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettingsControls.jsx:80
-	__( 'Preserve settings', 'wphb' ),
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettingsControls.jsx:71
+	__( 'Share usage data', 'wphb' ),
 
 	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettingsControls.jsx:83
 	__( 'Choose whether to save your settings for next time, or reset them.', 'wphb' ),
@@ -3558,22 +3662,28 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettingsControls.jsx:87
 	__( 'More information about preserving settings', 'wphb' ),
 
+	// Reference: front/ui/pages/settings/components/OtherSettings/OtherSettingsControls.jsx:91
+	__( 'Preserve settings', 'wphb' ),
+
 	// Reference: front/ui/pages/settings/components/Permissions/AssetOptimizationSection.jsx:107
 	__( 'Subsites', 'wphb' ),
 
 	// Reference: front/ui/pages/settings/components/Permissions/AssetOptimizationSection.jsx:110
 	__( 'Enable the Asset Optimization module for your subsites and further configure it as per your liking.', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/Permissions/AssetOptimizationSection.jsx:134
+	// Reference: front/ui/pages/settings/components/Permissions/AssetOptimizationSection.jsx:117
+	__( 'Asset Optimization on subsites', 'wphb' ),
+
+	// Reference: front/ui/pages/settings/components/Permissions/AssetOptimizationSection.jsx:136
 	__( 'Minimum user role', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/Permissions/AssetOptimizationSection.jsx:137
+	// Reference: front/ui/pages/settings/components/Permissions/AssetOptimizationSection.jsx:139
 	__( 'Choose the minimum user role required to configure the Asset Optimization module in your subsites.', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/Permissions/AssetOptimizationSection.jsx:161
+	// Reference: front/ui/pages/settings/components/Permissions/AssetOptimizationSection.jsx:163
 	__( 'File location', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/Permissions/AssetOptimizationSection.jsx:175
+	// Reference: front/ui/pages/settings/components/Permissions/AssetOptimizationSection.jsx:177
 	__( 'Choose where Hummingbird should store your modified assets. Leave this blank to use the default folder, or define your own as a relative path. Note: changing the directory will clear out all the generated assets.', 'wphb' ),
 
 	// Reference: front/ui/pages/settings/components/Permissions/AssetOptimizationSection.jsx:22
@@ -3585,16 +3695,19 @@ $generated_i18n_strings = array(
 	// Reference: front/ui/pages/settings/components/Permissions/AssetOptimizationSection.jsx:59
 	__( 'Choose a folder inside your site, or leave this blank to use the default folder.', 'wphb' ),
 
+	// Reference: front/ui/pages/settings/components/Permissions/PageCachingSection.jsx:104
+	__( 'Static Server Cache is currently active from network. By default subsites inherit your network admin’s cache settings and can’t disable SSC individually.', 'wphb' ),
+
 	// Reference: front/ui/pages/settings/components/Permissions/PageCachingSection.jsx:11
 	__( 'This setting adds the Page Caching tab to Hummingbird and allows a network or subsite admin to disable Page Caching if they wish to. Note: It does not allow them to modify your network settings.', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/Permissions/PageCachingSection.jsx:64
-	__( 'Allow subsites to disable page caching', 'wphb' ),
-
-	// Reference: front/ui/pages/settings/components/Permissions/PageCachingSection.jsx:69
+	// Reference: front/ui/pages/settings/components/Permissions/PageCachingSection.jsx:70
 	__( 'More information about letting subsites disable page caching', 'wphb' ),
 
-	// Reference: front/ui/pages/settings/components/Permissions/PageCachingSection.jsx:88
+	// Reference: front/ui/pages/settings/components/Permissions/PageCachingSection.jsx:77
+	__( 'Allow subsites to disable page caching', 'wphb' ),
+
+	// Reference: front/ui/pages/settings/components/Permissions/PageCachingSection.jsx:90
 	__( 'Page caching is turned off for the whole network. Turn it on from the Caching page to choose what subsites can do with it.', 'wphb' ),
 
 	// Reference: front/ui/pages/setup-wizard/components/SetupWizardSubHeader.jsx:31

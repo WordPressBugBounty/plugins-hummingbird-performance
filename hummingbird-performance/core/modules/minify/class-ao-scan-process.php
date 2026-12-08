@@ -8,6 +8,7 @@
 namespace Hummingbird\Core\Modules\Minify;
 
 use Hummingbird\Core\Modules\Background\HB_Background_Process;
+use Hummingbird\Core\Mutex;
 use Hummingbird\Core\Utils;
 use WP_Http_Cookie;
 
@@ -37,6 +38,17 @@ class AO_Scan_Process extends HB_Background_Process {
 	 * @var   int
 	 */
 	const DEFAULT_TASKS_PER_REQUEST = 5;
+
+	/**
+	 * Seconds to wait for the scan-start lock before giving up.
+	 *
+	 * The loser of a start does not wait for the winner's scan; it is refused at once, like the
+	 * group-creation lock.
+	 *
+	 * @since 4.1.0
+	 * @var   int
+	 */
+	const SCAN_START_LOCK_TIMEOUT = 0;
 
 	/**
 	 * Initialize the AO scan background process.
@@ -223,30 +235,64 @@ class AO_Scan_Process extends HB_Background_Process {
 
 		$urls = array_map( 'esc_url_raw', $urls );
 
-		// Check if already running.
-		if ( $this->get_status()->is_running() ) {
+		$ran    = false;
+		$result = false;
+
+		// The check and the start are one step: two requests that both read "not running" would
+		// otherwise both start a scan.
+		$this->get_scan_start_mutex()->execute(
+			function () use ( $urls, &$ran, &$result ) {
+				$ran = true;
+
+				// Check if already running.
+				if ( $this->get_status()->is_running() ) {
+					$this->log( 'AO scan is already running' );
+					$result = false;
+					return;
+				}
+
+				$this->log( 'Starting AO scan for ' . count( $urls ) . ' URLs' );
+
+				try {
+					// Start the AO scanning.
+					if ( $this->scan_ao_assets( $urls ) ) {
+						$this->log( 'AO scan started successfully' );
+						$result = true;
+					} else {
+						$this->log( 'Failed to start AO scan process' );
+						$result = false;
+					}
+				} catch ( Exception $e ) {
+					$error = new \WP_Error( 'ao_scan_exception', $e->getMessage() );
+					$this->log( 'AO scan exception: ' . $e->getMessage() );
+					$result = $error;
+				}
+			}
+		);
+
+		if ( ! $ran ) {
+			// Another request holds the start lock: a scan is already being started.
 			$this->log( 'AO scan is already running' );
 			return false;
 		}
 
-		$this->log( 'Starting AO scan for ' . count( $urls ) . ' URLs' );
+		return $result;
+	}
 
-		try {
-			// Start the AO scanning.
-			$result = $this->scan_ao_assets( $urls );
+	/**
+	 * Get the advisory lock that keeps two scan starts from overlapping.
+	 *
+	 * @since 4.1.0
+	 * @return Mutex
+	 */
+	public function get_scan_start_mutex() {
+		global $wpdb;
 
-			if ( $result ) {
-				$this->log( 'AO scan started successfully' );
-				return true;
-			} else {
-				$this->log( 'Failed to start AO scan process' );
-				return false;
-			}
-		} catch ( Exception $e ) {
-			$error = new \WP_Error( 'ao_scan_exception', $e->getMessage() );
-			$this->log( 'AO scan exception: ' . $e->getMessage() );
-			return $error;
-		}
+		$site_scope = is_multisite() ? get_current_blog_id() . ':' . get_current_network_id() : 'single';
+		$lock_name  = 'wphb_ao_scan_start_' . md5( $this->get_identifier() . '|' . DB_NAME . '|' . $wpdb->prefix . '|' . $site_scope );
+		$mutex      = new Mutex( $lock_name );
+
+		return $mutex->set_timeout( self::SCAN_START_LOCK_TIMEOUT )->set_break_on_timeout( true );
 	}
 
 	/**

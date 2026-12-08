@@ -965,7 +965,8 @@ class Advanced extends Module {
 			'wphbGlobal',
 			array(
 				'ajaxurl'        => admin_url( 'admin-ajax.php' ),
-				'commentForm'    => $comment_form,
+				// Nested on purpose: wp_localize_script() html_entity_decode()s top-level scalars, which turns escaped comment text into live markup.
+				'commentForm'    => array( 'html' => $comment_form ),
 				'preloadComment' => $preload_comment,
 			)
 		);

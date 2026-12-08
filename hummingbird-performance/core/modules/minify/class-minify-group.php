@@ -9,6 +9,7 @@
 namespace Hummingbird\Core\Modules\Minify;
 
 use Hummingbird\Core\Filesystem;
+use Hummingbird\Core\Mutex;
 use Hummingbird\Core\Utils;
 use stdClass;
 use WP_Error;
@@ -160,6 +161,15 @@ class Minify_Group {
 	public $file_id = 0;
 
 	/**
+	 * Cached IDs of the minify group posts.
+	 *
+	 * Reset by clear_groups_cache() whenever a group post is created or deleted.
+	 *
+	 * @var array|null
+	 */
+	private static $posts_ids = null;
+
+	/**
 	 * Minify_Group constructor.
 	 *
 	 * @param array $var_values  Values.
@@ -175,6 +185,35 @@ class Minify_Group {
 	}
 
 	/**
+	 * Return the inputs the constructor accepts, for storage in the pending queue.
+	 *
+	 * These are the properties the group reads while it is being processed; most of them are
+	 * private, so the snapshot cannot be taken from outside the class.
+	 *
+	 * @return array
+	 */
+	public function get_snapshot() {
+		return array(
+			'hash'                => $this->hash,
+			'handles'             => $this->handles,
+			'handle_urls'         => $this->handle_urls,
+			'handle_versions'     => $this->handle_versions,
+			'handle_dependencies' => $this->handle_dependencies,
+			'extra'               => $this->extra,
+			'args'                => $this->args,
+			'type'                => $this->type,
+			'group_id'            => $this->group_id,
+			'dont_minify'         => $this->dont_minify,
+			'dont_combine'        => $this->dont_combine,
+			'dont_enqueue'        => $this->dont_enqueue,
+			'defer'               => $this->defer,
+			'inline'              => $this->inline,
+			'preload'             => $this->preload,
+			'async'               => $this->async,
+		);
+	}
+
+	/**
 	 * Get an instance of Minify_Group based on wphb_minify_group CPT ID
 	 *
 	 * @param int $post_id  wphb_minify_group CPT ID.
@@ -182,11 +221,12 @@ class Minify_Group {
 	 * @return Minify_Group|false
 	 */
 	public static function get_instance_by_post_id( int $post_id ) {
-		if ( ! in_array( $post_id, self::get_minify_groups_ids(), true ) ) {
+		if ( 'wphb_minify_group' !== get_post_type( $post_id ) ) {
 			return false;
 		}
 
-		$_vars = get_class_vars( 'Hummingbird\\Core\\Modules\\Minify\\Minify_Group' );
+		// Static properties are class state, not group data stored on the post.
+		$_vars = get_object_vars( new self() );
 		$vars  = array();
 		foreach ( $_vars as $_var_name => $_var_default ) {
 			$value = get_post_meta( $post_id, '_' . $_var_name, true );
@@ -272,7 +312,10 @@ class Minify_Group {
 				$results = $wpdb->get_results( $query, ARRAY_A ); //phpcs:ignore
 
 				foreach ( $results as $row ) {
-					$posts_titles[ $row['post_title'] ] = $row['ID'];
+					// Duplicate posts can share a title: the lowest ID (the oldest) is the canonical group.
+					if ( ! isset( $posts_titles[ $row['post_title'] ] ) || (int) $row['ID'] < (int) $posts_titles[ $row['post_title'] ] ) {
+						$posts_titles[ $row['post_title'] ] = $row['ID'];
+					}
 				}
 			}
 
@@ -295,22 +338,20 @@ class Minify_Group {
 		but based on PR review, team previously observed homepage deleted so
 		we are using this direct method to avoid cache or hook conflict causing so.
 		*/
-		static $posts_ids = null;
-
-		if ( null === $posts_ids ) {
+		if ( null === self::$posts_ids ) {
 			global $wpdb;
 
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$posts_ids = $wpdb->get_col(
+			self::$posts_ids = $wpdb->get_col(
 				"
-				SELECT ID 
-				FROM {$wpdb->posts} 
+				SELECT ID
+				FROM {$wpdb->posts}
 				WHERE post_type = 'wphb_minify_group'
 			"
 			);
 		}
 
-		return $posts_ids;
+		return self::$posts_ids;
 	}
 
 
@@ -320,6 +361,8 @@ class Minify_Group {
 	 * @return void
 	 */
 	public static function clear_groups_cache() {
+		self::$posts_ids = null;
+		wp_cache_delete( 'wphb_minify_groups' );
 		wp_cache_delete( 'wphb_minify_groups_ids' );
 		wp_cache_delete( 'wphb_minify_groups_titles' );
 	}
@@ -1056,8 +1099,39 @@ class Minify_Group {
 
 	/**
 	 * Refresh the unique hash for this group
+	 *
+	 * @todo The hash is keyed with the site's salts (wp_hash()) and names the group's file.
+	 *       Changing the salts gives every group a new file name the next time it is written, and
+	 *       an entry stored under the old hash cannot be matched to it again, which is why the
+	 *       pending queue uses get_queue_key() instead. An unkeyed hash would avoid this, but
+	 *       changing it renames every file on upgrade.
 	 */
 	public function refresh_hash() {
+		$this->hash = self::hash( $this->get_hash_input() );
+
+		if ( $this->file_id ) {
+			update_post_meta( $this->file_id, '_hash', $this->hash );
+		}
+	}
+
+	/**
+	 * Get the key this group is stored under in the pending queue.
+	 *
+	 * The key is derived from the group's inputs without the salts, so an entry queued before a
+	 * salt change can still be acknowledged after it.
+	 *
+	 * @return string
+	 */
+	public function get_queue_key() {
+		return md5( $this->get_hash_input() );
+	}
+
+	/**
+	 * Build the input string the group's hashes are derived from.
+	 *
+	 * @return string
+	 */
+	private function get_hash_input() {
 		$handles          = $this->get_handles();
 		$handles_versions = $this->handle_versions;
 
@@ -1069,15 +1143,12 @@ class Minify_Group {
 			$handles_versions = array( $handles_versions );
 		}
 
-		$hash       = implode( '-', $handles );
-		$hash      .= $this->args;
-		$hash      .= $this->type;
-		$hash      .= implode( '-', $handles_versions );
-		$this->hash = self::hash( $hash );
+		$input  = implode( '-', $handles );
+		$input .= $this->args;
+		$input .= $this->type;
+		$input .= implode( '-', $handles_versions );
 
-		if ( $this->file_id ) {
-			update_post_meta( $this->file_id, '_hash', $this->hash );
-		}
+		return $input;
 	}
 
 	/**
@@ -1092,6 +1163,13 @@ class Minify_Group {
 	/**
 	 * Get source hash.
 	 *
+	 * @todo The hash is keyed with the site's salts (wp_hash()), and the group post is found by a
+	 *       title built from it. Changing the salts makes every existing post unfindable: each group
+	 *       is optimized again and stored as a new post, while the old posts and their files stay
+	 *       until they expire, because the duplicate check matches by title and misses them. An
+	 *       unkeyed hash would avoid this, but changing it renames every title, so existing sites
+	 *       would re-optimize everything once on upgrade.
+	 *
 	 * @return string
 	 */
 	public function get_sources_hash() {
@@ -1104,6 +1182,43 @@ class Minify_Group {
 		}
 
 		return self::hash( $this->handle_urls );
+	}
+
+	/**
+	 * Get the title the group's post is stored and looked up by.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @return string
+	 */
+	public function get_post_title() {
+		return $this->get_sources_hash() . '-' . $this->type;
+	}
+
+	/**
+	 * Get the name the group's file is uploaded under.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @param string $suffix RTL suffix, empty for none.
+	 *
+	 * @return string
+	 */
+	public function get_file_name( $suffix = '' ) {
+		return 'wphb-' . $this->hash . $suffix . '.' . ( 'scripts' === $this->type ? 'js' : 'css' );
+	}
+
+	/**
+	 * Get the regular expression, without delimiters or anchors, that matches the names get_file_name() returns.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @param bool $with_unprefixed Whether to also match the unprefixed name older versions wrote.
+	 *
+	 * @return string
+	 */
+	public static function get_file_name_pattern( $with_unprefixed = false ) {
+		return ( $with_unprefixed ? '(?:wphb-)?' : 'wphb-' ) . '[0-9a-f]{32}[A-Za-z0-9._-]*\.(?:css|js)';
 	}
 
 	/**
@@ -1348,7 +1463,34 @@ class Minify_Group {
 	 * @return bool
 	 */
 	public static function insert_group( $group, $file ) {
-		$post_title   = $group->get_sources_hash() . '-' . $group->type;
+		$inserted = self::get_group_create_mutex( $group )->execute(
+			function () use ( $group, $file ) {
+				return self::insert_group_locked( $group, $file );
+			}
+		);
+
+		if ( null === $inserted ) {
+			// The lock was not acquired: another request is creating this group, so skip and let the next page view regenerate it.
+			Utils::get_module( 'minify' )->log( 'Skipping insert, another request is creating group: ' . $group->get_post_title() );
+
+			return false;
+		}
+
+		return $inserted;
+	}
+
+	/**
+	 * Insert group.
+	 *
+	 * Runs under the per-sources-hash lock taken by insert_group().
+	 *
+	 * @param Minify_Group $group  Group.
+	 * @param array        $file   Asset.
+	 *
+	 * @return bool
+	 */
+	private static function insert_group_locked( $group, $file ) {
+		$post_title   = $group->get_post_title();
 		$post_content = $file['response'];
 
 		/**
@@ -1432,13 +1574,13 @@ class Minify_Group {
 					}
 				}
 
-				$filename = $group->hash . $suffix . '.' . ( 'scripts' === $group->type ? 'js' : 'css' );
+				$filename = $group->get_file_name( $suffix );
 				do_action( 'wp_hummingbird_before_upload_minify_group', $filename, $file['response'] );
 				$upload = Filesystem::handle_file_upload( $filename, $file['response'] );
 				do_action( 'wp_hummingbird_after_upload_minify_group', $filename, $file['response'], $upload );
 				remove_filter( 'upload_mimes', array( 'Hummingbird\\Core\\Modules\Minify\\Minify_Group', 'upload_mimes' ), 999 );
 
-				if ( is_wp_error( $upload ) ) {
+				if ( is_wp_error( $upload ) || ! empty( $upload['error'] ) ) {
 					// Save error and delete post.
 					Utils::get_module( 'minify' )->log( 'Deleting (in insert_group function on upload error) the minify group file id : ' . $post_id );
 					wp_delete_post( $post_id, true );
@@ -1449,11 +1591,11 @@ class Minify_Group {
 
 				$url = empty( $suffix ) ? $upload['url'] : str_replace( $suffix, '', $upload['url'] );
 
-				update_post_meta( $group->file_id, '_url', $url );
-				update_post_meta( $group->file_id, '_path', $upload['file'] );
+				self::update_stored_url( $group->file_id, $url );
+				self::update_stored_path( $group->file_id, $upload['file'] );
 			} else {
 				// Just save URL.
-				update_post_meta( $group->file_id, '_url', $file['response'] );
+				self::update_stored_url( $group->file_id, $file['response'] );
 			}
 
 			update_post_meta( $group->file_id, '_expires', $expire_on );
@@ -1462,6 +1604,24 @@ class Minify_Group {
 		}
 
 		return false;
+	}
+
+	/**
+	 * Get the advisory lock that keeps two requests from creating the same group.
+	 *
+	 * @param Minify_Group $group  Group.
+	 *
+	 * @return Mutex
+	 */
+	private static function get_group_create_mutex( $group ) {
+		global $wpdb;
+
+		$site_scope = is_multisite() ? get_current_blog_id() . ':' . get_current_network_id() : 'single';
+		$lock_name  = 'wphb_ao_group_' . md5( DB_NAME . '|' . $wpdb->prefix . '|' . $group->get_post_title() . '|' . $site_scope );
+		$mutex      = new Mutex( $lock_name );
+
+		// A loser must not wait for the winner: the group is regenerated on the next page view.
+		return $mutex->set_timeout( 0 )->set_break_on_timeout( true );
 	}
 
 	/**
@@ -1589,7 +1749,7 @@ class Minify_Group {
 			return false;
 		}
 
-		$hash_title = $this->get_sources_hash() . '-' . $this->type;
+		$hash_title = $this->get_post_title();
 		if ( isset( $groups_titles[ $hash_title ] ) ) {
 			$this->file_id = $groups_titles[ $hash_title ];
 			return true;
@@ -1646,7 +1806,7 @@ class Minify_Group {
 
 			return '';
 		}
-		return get_post_meta( $this->file_id, '_url', true );
+		return self::get_stored_url( $this->file_id );
 	}
 
 	/**
@@ -1658,7 +1818,7 @@ class Minify_Group {
 		if ( ! $this->should_generate_file() ) {
 			return false;
 		}
-		return get_post_meta( $this->file_id, '_path', true );
+		return self::get_stored_path( $this->file_id );
 	}
 
 	public function get_file_url() {
@@ -1666,7 +1826,79 @@ class Minify_Group {
 			return false;
 		}
 
-		return get_post_meta( $this->file_id, '_url', true );
+		return self::get_stored_url( $this->file_id );
+	}
+
+	/**
+	 * Get the file path stored on a group post, whatever the current settings.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @param int $post_id Group post ID.
+	 *
+	 * @return string
+	 */
+	public static function get_stored_path( $post_id ) {
+		return get_post_meta( $post_id, '_path', true );
+	}
+
+	/**
+	 * Store the file path on a group post.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @param int    $post_id Group post ID.
+	 * @param string $path    Absolute file path.
+	 */
+	public static function update_stored_path( $post_id, $path ) {
+		update_post_meta( $post_id, '_path', $path );
+	}
+
+	/**
+	 * Remove the file path from a group post.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @param int $post_id Group post ID.
+	 */
+	public static function delete_stored_path( $post_id ) {
+		delete_post_meta( $post_id, '_path' );
+	}
+
+	/**
+	 * Get the URL stored on a group post, whatever the current settings.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @param int $post_id Group post ID.
+	 *
+	 * @return string
+	 */
+	public static function get_stored_url( $post_id ) {
+		return get_post_meta( $post_id, '_url', true );
+	}
+
+	/**
+	 * Store the URL on a group post.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @param int    $post_id Group post ID.
+	 * @param string $url     File or remote URL.
+	 */
+	public static function update_stored_url( $post_id, $url ) {
+		update_post_meta( $post_id, '_url', $url );
+	}
+
+	/**
+	 * Remove the URL from a group post.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @param int $post_id Group post ID.
+	 */
+	public static function delete_stored_url( $post_id ) {
+		delete_post_meta( $post_id, '_url' );
 	}
 
 	/**

@@ -44,8 +44,9 @@ class Caching extends Page {
 		$rss_opts   = $rss->get_options();
 
 		// Page caching can hit a dynamic error.
-		$page_cache_error = is_wp_error( $page_cache->error ) ? $page_cache->error->get_error_message() : false;
-
+		$page_cache_error = $page_cache->get_display_error();
+		$page_cache_error_code = is_wp_error( $page_cache->error ) ? $page_cache->error->get_error_code() : false;
+		$manage_plugins_url    = is_multisite() && current_user_can( 'manage_network_plugins' ) ? network_admin_url( 'plugins.php' ) : admin_url( 'plugins.php' );
 		$file_count = Page_Cache::get_cached_pages_count();
 
 		// Dynamic server-side data consumed by the React page.
@@ -95,8 +96,11 @@ class Caching extends Page {
 				array(
 					'enabled'            => $page_cache->is_active(),
 					'error'              => $page_cache_error,
+					'errorCode'          => $page_cache_error_code,
+					'managePluginsUrl'   => $manage_plugins_url,
 					'cachedFiles'        => $file_count,
-					'adminsCanDisable'   => isset( $pc_options['enabled'] ) && 'blog-admins' === $pc_options['enabled'],
+					'adminsCanDisable'   => isset( $pc_options['enabled'] ) && 'blog-admins' === $pc_options['enabled'] && (is_multisite() ? ! Fast_CGI::is_fast_cgi_enabled() : true),
+					'disabledByNetwork'  => Page_Cache::is_disabled_by_network( $pc_options ),
 					'detection'          => isset( $pc_options['detection'] ) ? $pc_options['detection'] : 'auto',
 					'preload'            => isset( $pc_options['preload'] ) ? (bool) $pc_options['preload'] : false,
 					'preloadType'        => isset( $pc_options['preload_type'] ) ? $pc_options['preload_type'] : array(
@@ -112,8 +116,9 @@ class Caching extends Page {
 					'isWpmuHosting'      => Utils::is_site_hosted_on_wpmudev(),
 					'opcacheEnabled'     => $opcache->is_enabled(),
 					'canCompress'        => ! isset( $gzip['HTML'] ) || ! $gzip['HTML'],
-					'cacheMethod'        => Fast_CGI::is_fast_cgi_enabled() ? 'static' : 'local',
+					'cacheMethod'        => Fast_CGI::get_display_cache_method( $page_cache->is_active() ),
 					'isFastCgiSupported' => Fast_CGI::is_fast_cgi_supported(),
+					'hasFastCgi'         => Fast_CGI::is_fast_cgi_enabled(),
 					'staticCacheTtl'     => isset( $fast_cgi_settings->ttl ) ? (int) $fast_cgi_settings->ttl : 480,
 					'staticBypassUrls'   => $static_bypass_urls,
 					'staticQueryParams'  => isset( $fast_cgi_settings->query_params ) && is_array( $fast_cgi_settings->query_params ) ? $fast_cgi_settings->query_params : array(),

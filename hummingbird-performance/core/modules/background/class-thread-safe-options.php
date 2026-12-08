@@ -128,11 +128,15 @@ class Thread_Safe_Options {
 		}
 		$json_object_string = implode( ',', $json_object );
 
-		return $wpdb->query( "
-			UPDATE {$table}
-			SET {$value_column} = JSON_SET({$value_column}, '$.\"$key\"', JSON_OBJECT({$json_object_string}))
-			WHERE {$column} = '$option_id';
-		" );
+		return $wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$table}
+				SET {$value_column} = JSON_SET({$value_column}, %s, JSON_OBJECT({$json_object_string}))
+				WHERE {$column} = %s;",
+				$this->get_json_path( $key ),
+				$option_id
+			)
+		);
 	}
 
 	private function json_remove( $option_id, $key, $site_option = false ) {
@@ -142,11 +146,15 @@ class Thread_Safe_Options {
 
 		$initialized = $this->initialize_json_object_option( $table, $column, $option_id, $value_column );
 
-		return $wpdb->query( "
-			UPDATE {$table}
-			SET {$value_column} = JSON_REMOVE({$value_column}, '$.\"$key\"')
-			WHERE {$column} = '$option_id';
-		" );
+		return $wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$table}
+				SET {$value_column} = JSON_REMOVE({$value_column}, %s)
+				WHERE {$column} = %s;",
+				$this->get_json_path( $key ),
+				$option_id
+			)
+		);
 	}
 
 	public function append_to_array( $option_id, $values ) {
@@ -322,6 +330,31 @@ class Thread_Safe_Options {
 		);
 	}
 
+	/**
+	 * Replace an option's value only when it still holds the expected value.
+	 *
+	 * @param string $option_id Option name.
+	 * @param string $expected  Value the option must hold for the replacement to happen.
+	 * @param string $value     Value to store.
+	 * @return int|false Affected rows, or false on error.
+	 */
+	public function replace_value_if_equals( $option_id, $expected, $value ) {
+		global $wpdb;
+
+		list( $table, $column, $value_column ) = $this->get_table_columns( false );
+
+		return $wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$table}
+				SET {$value_column} = %s
+				WHERE {$column} = %s AND {$value_column} = %s",
+				$value,
+				$option_id,
+				$expected
+			)
+		);
+	}
+
 	public function remove_from_array( $option_id, $value ) {
 		return $this->json_array_remove_scalars( $option_id, $value );
 	}
@@ -354,6 +387,17 @@ class Thread_Safe_Options {
 		return $this->set_json_values( $option_id, $associative_array );
 	}
 
+	/**
+	 * Store values under their keys without replacing keys that are already present.
+	 *
+	 * @param string $option_id         Option name.
+	 * @param array  $associative_array Values keyed by the JSON object key.
+	 * @return int|false Affected rows or false on error.
+	 */
+	public function insert_values( $option_id, $associative_array ) {
+		return $this->set_json_values( $option_id, $associative_array, false, 'JSON_INSERT' );
+	}
+
 	public function set_values_in_site_option( $option_id, $associative_array ) {
 		return $this->set_json_values( $option_id, $associative_array, true );
 	}
@@ -372,12 +416,22 @@ class Thread_Safe_Options {
 		return isset( $values[ $key ] ) ? $values[ $key ] : $default;
 	}
 
-	private function set_json_values( $option_id, $associative_array, $site_option = false ) {
+	/**
+	 * Build the JSON path for a key, escaping it as a JSON string does.
+	 *
+	 * @param string $key Key inside the stored object.
+	 * @return string
+	 */
+	private function get_json_path( $key ) {
+		return '$."' . str_replace( array( '\\', '"' ), array( '\\\\', '\\"' ), $key ) . '"';
+	}
+
+	private function set_json_values( $option_id, $associative_array, $site_option = false, $json_function = 'JSON_SET' ) {
 		return $this->run_json_set_query( $option_id, $associative_array, $site_option, function ( $value_column, $key, $value ) {
 			global $wpdb;
 
-			return $wpdb->prepare( "%s, %s", "$.\"$key\"", $value );
-		} );
+			return $wpdb->prepare( "%s, %s", $this->get_json_path( $key ), $value );
+		}, $json_function );
 	}
 
 	public function increment_values( $option_id, $keys ) {
@@ -401,7 +455,7 @@ class Thread_Safe_Options {
 		return $this->run_json_set_query( $option_id, $values, $site_option, function ( $value_column, $key, $addend ) {
 			global $wpdb;
 
-			return $wpdb->prepare( "%s, CAST(JSON_UNQUOTE(IFNULL(JSON_EXTRACT($value_column, %s), 0)) + %d AS SIGNED)", "$.\"$key\"", "$.\"$key\"", $addend );
+			return $wpdb->prepare( "%s, CAST(JSON_UNQUOTE(IFNULL(JSON_EXTRACT($value_column, %s), 0)) + %d AS SIGNED)", $this->get_json_path( $key ), $this->get_json_path( $key ), $addend );
 		} );
 	}
 
@@ -426,7 +480,7 @@ class Thread_Safe_Options {
 		return $this->run_json_set_query( $option_id, $values, $site_option, function ( $value_column, $key, $subtrahend ) {
 			global $wpdb;
 
-			return $wpdb->prepare( "%s, CAST(JSON_UNQUOTE(IFNULL(JSON_EXTRACT($value_column, %s), 0)) - %d AS SIGNED)", "$.\"$key\"", "$.\"$key\"", $subtrahend );
+			return $wpdb->prepare( "%s, CAST(JSON_UNQUOTE(IFNULL(JSON_EXTRACT($value_column, %s), 0)) - %d AS SIGNED)", $this->get_json_path( $key ), $this->get_json_path( $key ), $subtrahend );
 		} );
 	}
 
@@ -453,7 +507,7 @@ class Thread_Safe_Options {
 		return array( $table, $column, $value_column, $key_column );
 	}
 
-	private function run_json_set_query( $option_id, $values, $site_option, $prepare_single_value_query ) {
+	private function run_json_set_query( $option_id, $values, $site_option, $prepare_single_value_query, $json_function = 'JSON_SET' ) {
 		global $wpdb;
 
 		list( $table, $column, $value_column ) = $this->get_table_columns( $site_option );
@@ -469,7 +523,7 @@ class Thread_Safe_Options {
 
 		$query = "
 				UPDATE {$table}
-				SET $value_column = JSON_SET($value_column, $set)
+				SET $value_column = {$json_function}($value_column, $set)
 				WHERE {$column} = %s;
 		";
 
@@ -479,20 +533,24 @@ class Thread_Safe_Options {
 	private function initialize_json_object_option( $table, $column, $option_id, $value_column ) {
 		global $wpdb;
 
+		$autoload = $wpdb->options === $table ? ", `autoload` = 'no'" : '';
+
 		return $wpdb->query( "
 			INSERT IGNORE INTO {$table}
 			SET `$column` = '$option_id',
-				`$value_column` = '{}';
+				`$value_column` = '{}'{$autoload};
 		" );
 	}
 
 	private function initialize_json_array_option( $table, $column, $option_id, $value_column ) {
 		global $wpdb;
 
+		$autoload = $wpdb->options === $table ? ", `autoload` = 'no'" : '';
+
 		return $wpdb->query( "
 			INSERT IGNORE INTO {$table}
 			SET `$column` = '$option_id',
-				`$value_column` = '[]';
+				`$value_column` = '[]'{$autoload};
 		" );
 	}
 }

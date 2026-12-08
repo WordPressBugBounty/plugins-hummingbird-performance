@@ -604,7 +604,7 @@ class Exclusions extends Module {
 			$delay_js_exclusions = explode( "\n", $delay_js_exclusions );
 		}
 
-		$delay_js_exclusions = array_map( 'trim', array_filter( $delay_js_exclusions ) );
+		$delay_js_exclusions = array_values( array_map( 'trim', array_filter( $delay_js_exclusions ) ) );
 
 		if ( ! $delay_js_exclusions ) {
 			$delay_js_exclusions = array();

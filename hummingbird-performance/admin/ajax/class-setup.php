@@ -9,6 +9,7 @@
 namespace Hummingbird\Admin\Ajax;
 
 use Hummingbird\Core\Utils;
+use Hummingbird\Core\Modules\Performance;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

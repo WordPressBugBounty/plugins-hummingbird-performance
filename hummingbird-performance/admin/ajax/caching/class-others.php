@@ -133,6 +133,8 @@ class Others {
 			);
 		}
 
+		Activity_Log::record( self::ACTIVITY_MODULE, __( 'Gravatar cache cleared.', 'wphb' ) );
+
 		// Cached pages still point at the purged avatar files.
 		do_action( 'wphb_clear_page_cache' );
 

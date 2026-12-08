@@ -79,8 +79,6 @@ class AJAX {
 		add_action( 'wp_ajax_wphb_gutenberg_clear_post_cache', array( $this, 'gutenberg_clear_post_cache' ) );
 		// Cancel cache preload.
 		add_action( 'wp_ajax_wphb_preload_cancel', array( $this, 'cancel_cache_preload' ) );
-		// Remove advanced-cache.php file.
-		add_action( 'wp_ajax_wphb_remove_advanced_cache', array( $this, 'remove_advanced_cache' ) );
 		// Disable FastCGI cache.
 		add_action( 'wp_ajax_wphb_disable_fast_cgi', array( $this, 'disable_fast_cgi' ) );
 		// Switch Cache method.
@@ -141,6 +139,8 @@ class AJAX {
 			wp_send_json_error();
 		}
 
+		Activity_Log::record( 'caching', __( 'Page cache cleared.', 'wphb' ) );
+
 		wp_send_json_success();
 	}
 
@@ -172,6 +172,8 @@ class AJAX {
 				$mod->clear_cache();
 			}
 		}
+
+		Activity_Log::record( 'dashboard', __( 'All cache cleared.', 'wphb' ) );
 
 		// Remove notice.
 		delete_option( 'wphb-notice-cache-cleaned-show' );
@@ -264,6 +266,18 @@ class AJAX {
 			} else {
 				$mod->clear_cache();
 			}
+
+			switch ( $module ) {
+				case 'page_cache':
+					Activity_Log::record( 'caching', __( 'Page cache cleared.', 'wphb' ) );
+					break;
+				case 'minify':
+					Activity_Log::record( 'asset-optimization', __( 'AO cache cleared.', 'wphb' ) );
+					break;
+				case 'gravatar':
+					Activity_Log::record( 'caching', __( 'Gravatar cache cleared.', 'wphb' ) );
+					break;
+			}
 		}
 
 		update_option(
@@ -299,6 +313,8 @@ class AJAX {
 		if ( ! $status ) {
 			wp_send_json_error();
 		}
+
+		Activity_Log::record( 'Cloudflare', __( 'Cloudflare cache cleared.', 'wphb' ) );
 
 		update_option(
 			'wphb-notice-cache-global-cleared-show',
@@ -365,6 +381,7 @@ class AJAX {
 		foreach ( $sites as $site ) {
 			switch_to_blog( $site->blog_id );
 			Utils::get_module( 'page_cache' )->clear_cache( $site->domain . $site->path, false, false );
+			restore_current_blog();
 		}
 
 		// Revert the HTTP_HOST value back.
@@ -375,7 +392,15 @@ class AJAX {
 		// Reset cached pages count.
 		Page_Cache::set_cached_pages_count( 0 );
 
-		restore_current_blog();
+		// Drives the "cache cleared" notice/toast shown after the page reload.
+		update_option(
+			'wphb-notice-cache-global-cleared-show',
+			array(
+				'time'    => time(),
+				'modules' => 'Page',
+			)
+		);
+
 		wp_send_json_success();
 	}
 
@@ -419,6 +444,7 @@ class AJAX {
 					)
 				);
 			}
+
 			$can_run_test = Performance::can_run_test();
 			if ( true !== $can_run_test && $can_run_test > 0 ) {
 				// Same shape as above: the UI shows the message and stops polling.
@@ -432,6 +458,7 @@ class AJAX {
 					)
 				);
 			}
+
 			// Must run before init_scan(): that call deletes the previous report, whose scores this event sends.
 			Utils::get_module( 'mixpanel_analytics' )->events( 'performance' )->track_scan_started();
 			Utils::get_module( 'performance' )->init_scan();
@@ -900,26 +927,6 @@ class AJAX {
 	}
 
 	/**
-	 * Remove the advanced-cache.php file.
-	 *
-	 * @since 3.1.1
-	 */
-	public function remove_advanced_cache() {
-		check_ajax_referer( 'wphb-fetch', 'nonce' );
-
-		if ( ! current_user_can( 'edit_posts' ) ) {
-			die();
-		}
-
-		$adv_cache_file = dirname( get_theme_root() ) . '/advanced-cache.php';
-		if ( file_exists( $adv_cache_file ) ) {
-			unlink( $adv_cache_file );
-		}
-
-		wp_send_json_success();
-	}
-
-	/**
 	 * Disable FastCGI cache.
 	 *
 	 * This duplicates Admin\Ajax\disable_fast_cgi()
@@ -986,9 +993,7 @@ class AJAX {
 			$error_message         = is_wp_error( $response ) ? $response->get_error_message() : '';
 			$is_fast_cgi_activated = ! empty( $error_message ) ? 'error' : $activate_hosting_static_cache;
 
-			if ( 'hosting_static_cache' === $method ) {
-				$module->disable();
-			} elseif ( 'local_page_cache' === $method ) {
+			if ( 'local_page_cache' === $method ) {
 				$module->toggle_service( true, true );
 			}
 		}

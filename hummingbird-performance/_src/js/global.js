@@ -11,7 +11,6 @@ import HBDeactivationSurvey from './hb-deactivation-survey';
 		init() {
 			this.registerUpsellClick();
 			this.registerClearAllCache();
-			this.registerClearNetworkCache();
 			this.registerClearCacheFromNotice();
 			this.registerClearCloudflare();
 			this.registerSwitchCriticalCSS();
@@ -197,33 +196,6 @@ import HBDeactivationSurvey from './hb-deactivation-survey';
 
 			upsellSubmenuLink.addEventListener( 'click', ( event ) => {
 				window.wphbMixPanel.trackHBUpsell( 'pro_general', 'submenu', 'cta_clicked', event.currentTarget.href, 'hb_pro_upsell' );
-			} );
-		},
-
-		/**
-		 * Clear network cache.
-		 */
-		registerClearNetworkCache() {
-			const btn = document.querySelector(
-				'#wp-admin-bar-wphb-clear-cache-network-wide > a'
-			);
-
-			if ( ! btn ) {
-				return;
-			}
-
-			btn.addEventListener( 'click', () => {
-				if ( 'undefined' === typeof window.WPHB_Admin ) {
-					window.location.href =
-						'/wp-admin/network/admin.php?page=wphb-caching&update=open-ccnw';
-					return;
-				}
-
-				window.SUI.openModal(
-					'ccnw-modal',
-					'wpbody',
-					'ccnw-clear-now'
-				);
 			} );
 		},
 

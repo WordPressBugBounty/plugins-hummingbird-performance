@@ -34,6 +34,7 @@ class Cdn {
 		$endpoints = array(
 			'cdn_toggle',
 			'cdn_save_exclusions',
+			'cdn_save_exclusions_advanced_view',
 			'cdn_refresh_status',
 			'cdn_exclusion_options',
 		);
@@ -44,6 +45,7 @@ class Cdn {
 			 *
 			 * @uses cdn_toggle()
 			 * @uses cdn_save_exclusions()
+			 * @uses cdn_save_exclusions_advanced_view()
 			 * @uses cdn_refresh_status()
 			 * @uses cdn_exclusion_options()
 			 */
@@ -142,6 +144,25 @@ class Cdn {
 			$excluded_files,
 			__( 'CDN exclusions list updated.', 'wphb' )
 		);
+
+		wp_send_json_success( Utils::get_module( 'cdn' )->get_react_settings() );
+	}
+
+	/**
+	 * Switch the exclusions between the file picker and the advanced (textarea) view.
+	 *
+	 * @since 4.1.0
+	 */
+	public function cdn_save_exclusions_advanced_view() {
+		check_ajax_referer( 'wphb-fetch' );
+
+		if ( ! current_user_can( Utils::get_admin_capability() ) ) {
+			die();
+		}
+
+		$value = filter_input( INPUT_POST, 'data', FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE );
+
+		Settings::update_setting( 'exclusions_advanced_view', (bool) $value, 'cdn' );
 
 		wp_send_json_success( Utils::get_module( 'cdn' )->get_react_settings() );
 	}

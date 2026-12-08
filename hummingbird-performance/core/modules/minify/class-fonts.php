@@ -9,6 +9,7 @@
 namespace Hummingbird\Core\Modules\Minify;
 
 use Hummingbird\Core\Utils;
+use Hummingbird\Core\Modules\Minify;
 use Hummingbird\Core\Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -46,6 +47,11 @@ class Fonts {
 	 * @return string
 	 */
 	public function wphb_process_buffer( $html ) {
+		// The critical CSS service must see the page's own font markup.
+		if ( Utils::is_critical_css_generation_request() ) {
+			return $html;
+		}
+
 		$html = $this->add_font_display_swap_to_all_font_faces( $html );
 		$html = $this->wphb_preload_fonts( $html );
 
@@ -110,7 +116,7 @@ class Fonts {
 
 		$options = Settings::get_settings( 'minify' );
 
-		return $options['font_optimization'];
+		return ! Minify::is_disabled_network_wide() && $options['font_optimization'];
 	}
 
 	/**
@@ -121,7 +127,7 @@ class Fonts {
 	public function is_font_swap_enabled() {
 		$options = Settings::get_settings( 'minify' );
 
-		return $options['font_swap'];
+		return ! Minify::is_disabled_network_wide() && $options['font_swap'];
 	}
 
 	/**

@@ -119,13 +119,8 @@ class Browser {
 		$options          = Utils::get_module( 'caching' )->get_options();
 		$previous_options = $options;
 
-		// Do not update our database values if we're adjusting for Cloudflare, because the format is different.
-		if ( isset( $data['server'] ) && 'cloudflare' === $data['server'] ) {
-			$expiry_times = $options;
-		} else {
-			$options = wp_parse_args( $expiry_times, $options );
-			Utils::get_module( 'caching' )->update_options( $options );
-		}
+		$options = wp_parse_args( $expiry_times, $options );
+		Utils::get_module( 'caching' )->update_options( $options );
 
 		/**
 		 * Pass in caching type and value into a custom function.
@@ -166,20 +161,19 @@ class Browser {
 			),
 		);
 
-		if ( isset( $data['server'] ) && in_array( $data['server'], array( 'apache', 'cloudflare' ), true ) ) {
-			if ( 'apache' === $data['server'] ) {
-				Module_Server::unsave_htaccess( 'caching' );
-				$response['htaccessUpdated'] = Module_Server::save_htaccess( 'caching' );
-			}
-
-			if ( 'cloudflare' === $data['server'] ) {
-				$updated = Utils::get_module( 'cloudflare' )->set_caching_expiration( $data['expires']['CSS'] );
-
-				$response['htaccessUpdated'] = ! is_wp_error( $updated );
-			}
+		if ( isset( $data['server'] ) && 'apache' === $data['server'] ) {
+			Module_Server::unsave_htaccess( 'caching' );
+			$response['htaccessUpdated'] = Module_Server::save_htaccess( 'caching' );
 
 			$response['status'] = Utils::get_module( 'caching' )->get_analysis_data( true, true );
 			$response['human']  = array_map( array( 'Hummingbird\\Core\\Utils', 'human_read_time_diff' ), $response['status'] );
+
+			if ( ! empty( $response['htaccessUpdated'] ) ) {
+				Activity_Log::record(
+					self::ACTIVITY_MODULE,
+					__( 'Browser caching configured for Apache server type.', 'wphb' )
+				);
+			}
 		}
 
 		$file_type_labels = array(
@@ -204,26 +198,6 @@ class Browser {
 					__( '%1$s browser caching expiry set to %2$s.', 'wphb' ),
 					$label,
 					self::format_expiry_for_log( $current_value )
-				)
-			);
-		}
-
-		if ( isset( $data['server'] ) ) {
-			$server_labels = array(
-				'apache'     => __( 'Apache', 'wphb' ),
-				'nginx'      => __( 'Nginx', 'wphb' ),
-				'litespeed'  => __( 'LiteSpeed', 'wphb' ),
-				'iis'        => __( 'IIS', 'wphb' ),
-				'cloudflare' => __( 'Cloudflare', 'wphb' ),
-			);
-
-			$server = sanitize_key( $data['server'] );
-			Activity_Log::record(
-				self::ACTIVITY_MODULE,
-				sprintf(
-					/* translators: %s: server type. */
-					__( 'Browser caching configured for %s server type.', 'wphb' ),
-					$server_labels[ $server ] ?? ucfirst( $server )
 				)
 			);
 		}

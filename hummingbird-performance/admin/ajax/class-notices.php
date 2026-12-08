@@ -132,9 +132,11 @@ class Notices {
 			wp_send_json_error();
 		}
 
-		// 'cache-global-cleared' and 'free-rated' aren't permanent dismissals.
+		// 'cache-global-cleared', 'cache-cleaned' and 'free-rated' aren't permanent dismissals.
 		if ( 'cache-global-cleared' === $id ) {
 			delete_option( 'wphb-notice-cache-global-cleared-show' );
+		} elseif ( 'cache-cleaned' === $id ) {
+			delete_option( 'wphb-notice-cache-cleaned-show' );
 		} elseif ( 'free-rated' === $id ) {
 			if ( 'remind_later' === $sub_action ) {
 				update_site_option( 'wphb-notice-free-rated-later_date', time() + ( 7 * DAY_IN_SECONDS ) );

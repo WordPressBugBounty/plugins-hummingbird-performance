@@ -119,11 +119,13 @@ class Other_Settings {
 			$settings['control'] = $this->sanitize_cache_control( $data['control'] );
 
 			/**
-			 * Remember the custom selection, so switching to "All cache" and back
-			 * does not discard the cache types the user picked.
+			 * Remember the custom selection and the All/Custom mode.
 			 */
 			if ( is_array( $settings['control'] ) ) {
 				$settings['control_modules'] = $settings['control'];
+				$settings['control_mode']    = 'custom';
+			} elseif ( true === $settings['control'] ) {
+				$settings['control_mode'] = 'all';
 			}
 		}
 
@@ -170,7 +172,7 @@ class Other_Settings {
 			$was_debug_log_enabled = (bool) $page_cache_settings['settings']['debug_log'] || (bool) Settings::get_setting( 'log', 'minify' );
 
 			$page_cache_settings['settings']['debug_log'] = (int) $debug_log;
-			$page_cache->save_settings( $page_cache_settings );
+			$page_cache->save_settings( $page_cache_settings, false );
 
 			Settings::update_setting( 'log', $debug_log, 'minify' );
 
@@ -390,6 +392,7 @@ class Other_Settings {
 			'removeData'             => (bool) $settings['remove_data'],
 			'control'                => $settings['control'],
 			'controlModules'         => Utils::get_cache_control_modules(),
+			'controlMode'            => Settings::get_setting( 'control_mode', 'settings' ) === 'custom' ? 'custom' : 'all',
 			'debugLog'               => (bool) $page_cache['settings']['debug_log'] || (bool) Settings::get_setting( 'log', 'minify' ),
 			'cacheModules'           => Utils::get_cache_modules(),
 			'version'                => WPHB_VERSION,

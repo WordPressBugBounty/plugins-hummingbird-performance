@@ -111,6 +111,10 @@ class Installer {
 			update_option( 'wphb_run_onboarding', true );
 		}
 
+		// Same first-run flags activate() sets on the activating site: the Asset Optimization mode dialogs are per blog.
+		update_option( 'wphb-minification-show-config_modal', true );
+		update_option( 'wphb-minification-show-advanced_modal', true );
+
 		do_action( 'wphb_activate' );
 	}
 
@@ -197,6 +201,10 @@ class Installer {
 
 				if ( version_compare( $blog_version, '4.0', '<' ) ) {
 					self::upgrade_4_0_0_multi();
+				}
+
+				if ( version_compare( $blog_version, '4.1', '<' ) ) {
+					self::upgrade_4_1_0_multi();
 				}
 			}
 		}
@@ -298,6 +306,10 @@ class Installer {
 
 			if ( version_compare( $version, '4.0', '<' ) ) {
 				self::upgrade_4_0_0();
+			}
+
+			if ( version_compare( $version, '4.1', '<' ) ) {
+				self::upgrade_4_1_0();
 			}
 
 			update_site_option( 'wphb_version', WPHB_VERSION );
@@ -922,6 +934,19 @@ class Installer {
 	}
 
 	/**
+	 * Convert legacy collections and discard a legacy pending queue.
+	 *
+	 * Both run before anything that could return early: a site with Asset Optimization off still
+	 * has a collection worth keeping.
+	 *
+	 * @since 4.1
+	 */
+	private static function upgrade_4_1_0() {
+		Modules\Minify\Sources_Collector::convert_legacy_collections();
+		Utils::get_module( 'minify' )->discard_legacy_pending_queue();
+	}
+
+	/**
 	 * Move the cached pages counter out of the settings option.
 	 *
 	 * The counter used to live in `wphb_settings` > `page_cache` > `pages_cached`. It is runtime
@@ -1001,6 +1026,19 @@ class Installer {
 		}
 
 		self::maybe_migrate_cdn_settings( $minify_options );
+	}
+
+	/**
+	 * Convert legacy collections and discard a legacy pending queue on a subsite.
+	 *
+	 * There is no skip here: a subsite with Asset Optimization off still has a collection worth
+	 * keeping.
+	 *
+	 * @since 4.1
+	 */
+	private static function upgrade_4_1_0_multi() {
+		Modules\Minify\Sources_Collector::convert_legacy_collections();
+		Utils::get_module( 'minify' )->discard_legacy_pending_queue();
 	}
 
 	/**

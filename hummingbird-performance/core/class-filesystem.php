@@ -449,6 +449,67 @@ class Filesystem {
 	}
 
 	/**
+	 * Delete asset files no group post references, after a grace period.
+	 *
+	 * Only files whose names match the given pattern are considered, along with the temporary
+	 * files an interrupted upload leaves beside them. Directories are never touched, and the
+	 * recent files are kept so pages that still link to them keep working.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @param string[] $referenced_files Basenames of the files the group posts reference.
+	 * @param string   $name_pattern     Regular expression, without delimiters or anchors, for the file names.
+	 *
+	 * @return bool Whether any file was deleted.
+	 */
+	public function purge_orphaned_ao_files( $referenced_files, $name_pattern ) {
+		if ( is_wp_error( $this->status ) ) {
+			return false;
+		}
+
+		$file_path = Settings::get_setting( 'file_path', 'minify' );
+
+		// A root-relative path on multisite is shared by every site, and each site sees only its own posts.
+		if ( is_multisite() && ! empty( $file_path ) && '/' === $file_path[0] ) {
+			return false;
+		}
+
+		$path = trailingslashit( $this->get_minify_asset_path() );
+		if ( ! is_dir( $path ) ) {
+			return false;
+		}
+
+		// The tail matches the temporary name handle_file_upload() writes before renaming.
+		$pattern = '/^' . $name_pattern . '(?:\.[0-9a-f]+\.[0-9]+)?$/';
+
+		$files = @scandir( $path );
+		if ( false === $files ) {
+			return false;
+		}
+
+		$referenced_files = array_flip( (array) $referenced_files );
+		$swept            = false;
+
+		foreach ( $files as $file ) {
+			$full_path = $path . $file;
+
+			if ( ! is_file( $full_path ) || isset( $referenced_files[ $file ] ) || ! preg_match( $pattern, $file ) ) {
+				continue;
+			}
+
+			$modified = filemtime( $full_path );
+			if ( false === $modified || time() - $modified <= DAY_IN_SECONDS ) {
+				continue;
+			}
+
+			wp_delete_file( $full_path );
+			$swept = true;
+		}
+
+		return $swept;
+	}
+
+	/**
 	 * Clean up during uninstall.
 	 *
 	 * @since  1.6.0
@@ -652,6 +713,8 @@ class Filesystem {
 	 * @return array
 	 */
 	public static function handle_file_upload( $name, $bits ) {
+		$name = sanitize_file_name( $name );
+
 		if ( empty( $name ) ) {
 			return array(
 				'error' => __( 'Empty filename', 'wphb' ),
@@ -707,18 +770,7 @@ class Filesystem {
 			}
 		}
 
-		/**
-		 * We really should not be generating unique file names, because there are instances, when WP will
-		 * generate a bunch of similar files.
-		 * TODO: For now, we're going to remove similar files. But better to just remove the wp_unique_filename function.
-		 */
-		if ( file_exists( trailingslashit( $custom_dir ) . $name ) ) {
-			unlink( trailingslashit( $custom_dir ) . $name );
-		}
-
-		$filename = wp_unique_filename( $custom_dir, $name );
-
-		$new_file = trailingslashit( $custom_dir ) . $filename;
+		$new_file = trailingslashit( $custom_dir ) . $name;
 		if ( ! wp_mkdir_p( dirname( $new_file ) ) ) {
 			if ( 0 === strpos( $basedir, ABSPATH ) ) {
 				$error_path = str_replace( ABSPATH, '', $basedir ) . $custom_subdir;
@@ -735,7 +787,11 @@ class Filesystem {
 			);
 		}
 
-		$ifp = fopen( $new_file, 'wb' );
+		// Failures are reported through the returned error, not by a warning.
+		// Write to a temporary file in the same directory, then rename it over the target,
+		// so a reader sees either the old file or the new one, never a missing or partial one.
+		$tmp_file = $new_file . '.' . uniqid( '', true );
+		$ifp      = @fopen( $tmp_file, 'wb' );
 		if ( ! $ifp ) {
 			return array(
 				/* translators: %s: file name with path */
@@ -743,8 +799,25 @@ class Filesystem {
 			);
 		}
 
-		fwrite( $ifp, $bits );
+		if ( strlen( $bits ) !== @fwrite( $ifp, $bits ) ) {
+			fclose( $ifp );
+			@unlink( $tmp_file );
+
+			return array(
+				/* translators: %s: file name with path */
+				'error' => sprintf( __( 'Could not write file %s', 'wphb' ), $new_file ),
+			);
+		}
 		fclose( $ifp );
+
+		if ( ! @rename( $tmp_file, $new_file ) ) {
+			@unlink( $tmp_file );
+
+			return array(
+				/* translators: %s: file name with path */
+				'error' => sprintf( __( 'Could not write file %s', 'wphb' ), $new_file ),
+			);
+		}
 		clearstatcache();
 
 		// Set correct file permissions.
@@ -755,7 +828,7 @@ class Filesystem {
 		clearstatcache();
 
 		// Compute the URL.
-		$url = $baseurl . trailingslashit( $custom_subdir ) . $filename;
+		$url = $baseurl . trailingslashit( $custom_subdir ) . $name;
 
 		return array(
 			'file'  => $new_file,

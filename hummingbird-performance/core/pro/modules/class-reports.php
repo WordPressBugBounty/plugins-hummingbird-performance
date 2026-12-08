@@ -12,7 +12,6 @@
 namespace Hummingbird\Core\Pro\Modules;
 
 use DateTime;
-use DateTimeZone;
 use Exception;
 use Hummingbird\Core\Module;
 use Hummingbird\Core\Settings;
@@ -191,19 +190,8 @@ abstract class Reports extends Module {
 	 * @return false|int
 	 */
 	public static function local_to_utc( $time ) {
-		$tz = get_option( 'timezone_string' );
-		if ( ! $tz ) {
-			$gmt_offset = get_option( 'gmt_offset' );
-			if ( 0 === $gmt_offset ) {
-				return strtotime( $time );
-			}
-			$tz = self::get_timezone_string( $gmt_offset );
-		}
+		$timezone = wp_timezone();
 
-		if ( ! $tz ) {
-			$tz = 'UTC';
-		}
-		$timezone = new DateTimeZone( $tz );
 		try {
 			$time = new DateTime( $time, $timezone );
 			return $time->getTimestamp();
@@ -212,131 +200,6 @@ abstract class Reports extends Module {
 		}
 
 		return false;
-	}
-
-	/**
-	 * Get time zone string.
-	 *
-	 * @since  1.4.5
-	 *
-	 * @param  string $timezone  Time zone.
-	 *
-	 * @return false|string
-	 */
-	private static function get_timezone_string( $timezone ) {
-		$timezone = explode( '.', $timezone );
-		if ( isset( $timezone[1] ) ) {
-			$timezone[1] = 30;
-		} else {
-			$timezone[1] = '00';
-		}
-		$offset                  = implode( ':', $timezone );
-		list( $hours, $minutes ) = explode( ':', $offset );
-		$seconds                 = $hours * 60 * 60 + $minutes * 60;
-		$tz                      = timezone_name_from_abbr( '', $seconds, 1 );
-		if ( false === $tz ) {
-			$tz = timezone_name_from_abbr( '', $seconds, 0 );
-		}
-
-		return $tz;
-	}
-
-	/**
-	 * Refresh recipient Hub confirmation status before sending a report.
-	 *
-	 * @since 4.0.0
-	 *
-	 * @param array $recipients  Recipients currently stored for this report module.
-	 *
-	 * @return array Recipients with refreshed is_pending/is_subscribed/is_can_resend_confirmation flags.
-	 */
-	private function refresh_recipient_confirmation_status( array $recipients ) {
-		if ( is_multisite() && get_current_blog_id() !== get_main_site_id() ) {
-			return $recipients;
-		}
-
-		if ( ! Utils::has_access_to_hub() ) {
-			return $recipients;
-		}
-
-		$has_pending = false;
-		foreach ( $recipients as $recipient ) {
-			if ( ! empty( $recipient['is_pending'] ) ) {
-				$has_pending = true;
-				break;
-			}
-		}
-
-		if ( ! $has_pending ) {
-			return $recipients;
-		}
-
-		// Only ever ask the Hub about recipients that still need a confirmation.
-		$needs_check = static function ( $recipient ) {
-			return ! empty( $recipient['is_pending'] ) || empty( $recipient['is_subscribed'] );
-		};
-
-		$notifications     = Settings::get_setting( 'notifications', 'uptime' );
-		$master_recipients = ( is_array( $notifications ) && ! empty( $notifications['recipients'] ) && is_array( $notifications['recipients'] ) )
-			? array_filter( $notifications['recipients'], $needs_check )
-			: array();
-
-		$merged       = array_values( $master_recipients );
-		$known_emails = wp_list_pluck( $merged, 'email' );
-		foreach ( $recipients as $recipient ) {
-			if ( empty( $recipient['email'] ) || in_array( $recipient['email'], $known_emails, true ) || ! $needs_check( $recipient ) ) {
-				continue;
-			}
-			$merged[]       = $recipient;
-			$known_emails[] = $recipient['email'];
-		}
-
-		if ( empty( $merged ) ) {
-			return $recipients;
-		}
-
-		try {
-			$response = Utils::get_api()->uptime->sync_hub(
-				array(
-					'notification' => array(
-						'recipients' => $merged,
-					),
-				)
-			);
-		} catch ( Exception $e ) {
-			return $recipients;
-		}
-
-		if ( is_wp_error( $response ) || empty( $response->notification->recipients ) ) {
-			return $recipients;
-		}
-
-		$hub_recipients = json_decode( wp_json_encode( $response->notification->recipients ), true );
-		$hub_by_email   = array();
-		foreach ( $hub_recipients as $hub_recipient ) {
-			if ( ! empty( $hub_recipient['email'] ) ) {
-				$hub_by_email[ strtolower( $hub_recipient['email'] ) ] = $hub_recipient;
-			}
-		}
-
-		foreach ( $recipients as $index => $recipient ) {
-			if ( empty( $recipient['email'] ) ) {
-				continue;
-			}
-
-			$hub_match = isset( $hub_by_email[ strtolower( $recipient['email'] ) ] ) ? $hub_by_email[ strtolower( $recipient['email'] ) ] : null;
-			if ( ! $hub_match ) {
-				continue;
-			}
-
-			foreach ( array( 'is_pending', 'is_subscribed', 'is_can_resend_confirmation' ) as $flag ) {
-				if ( isset( $hub_match[ $flag ] ) ) {
-					$recipients[ $index ][ $flag ] = (bool) $hub_match[ $flag ];
-				}
-			}
-		}
-
-		return $recipients;
 	}
 
 	/**
@@ -356,18 +219,7 @@ abstract class Reports extends Module {
 			return;
 		}
 
-		$options['recipients'] = $this->refresh_recipient_confirmation_status( $options['recipients'] );
-		Settings::update_setting( 'reports', $options, $this::$module );
-
 		foreach ( $options['recipients'] as $recipient ) {
-			if ( isset( $recipient['is_pending'] ) && $recipient['is_pending'] ) {
-				continue;
-			}
-
-			if ( isset( $recipient['is_subscribed'] ) && ! $recipient['is_subscribed'] ) {
-				continue;
-			}
-
 			$params = array(
 				'REPORT_TYPE' => $this::$module,
 				'USER_NAME'   => $recipient['name'],

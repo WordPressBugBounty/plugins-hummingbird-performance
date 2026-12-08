@@ -312,16 +312,21 @@ class Minify_Groups_List {
 			 */
 			$group->maybe_load_file();
 			$group_src = $group->get_group_src();
+			$file_path = $group->get_file_path();
 
-			if ( $group->should_process_group() && $group->file_id && $group_src && ! $group->is_expired() ) {
+			// A recorded path must still exist on disk for the group to be ready.
+			if (
+				$group->should_process_group() &&
+				$group->file_id &&
+				$group_src &&
+				( ! $file_path || file_exists( $file_path ) ) &&
+				! $group->is_expired()
+			) {
 				// The group has its file and is not expired.
 				$this->set_group_status( $group->hash, 'ready' );
-			} elseif ( $group->should_process_group() && ( empty( $group_src ) || $group->is_expired() ) ) {
-				// The group must be processed, but it has no file yet.
+			} elseif ( $group->should_process_group() ) {
+				// The group must be processed, but it has no usable file yet.
 				$this->set_group_status( $group->hash, 'process' );
-
-				// Delete file in case there's one (but is expired).
-				$group->delete_file();
 			} else {
 				// The group won't be processed.
 				// Use the original handles and their URLs instead.

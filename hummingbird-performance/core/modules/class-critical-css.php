@@ -140,7 +140,7 @@ class Critical_Css extends Module {
 		$options      = Settings::get_settings( 'minify' );
 		$critical_css = $options['critical_css'];
 
-		if ( ! $critical_css ) {
+		if ( ! $critical_css || Minify::is_disabled_network_wide() ) {
 			return false;
 		}
 
@@ -377,7 +377,7 @@ class Critical_Css extends Module {
 	 * @return boolean
 	 */
 	public function should_add_critical_css( $html ) {
-		if ( isset( $_GET['hb_doing_critical'] ) && 1 === absint( $_GET['hb_doing_critical'] ) ) {
+		if ( Utils::is_critical_css_generation_request() ) {
 			return false;
 		}
 

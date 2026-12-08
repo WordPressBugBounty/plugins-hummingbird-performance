@@ -10,6 +10,7 @@ namespace Hummingbird\Admin\Pages;
 use Hummingbird\Admin\Page;
 use Hummingbird\Admin\Ajax\Notices;
 use Hummingbird\Core\Configs;
+use Hummingbird\Core\Modules\Caching\Fast_CGI;
 use Hummingbird\Core\Settings as Settings_Module;
 use Hummingbird\Core\Utils;
 use Hummingbird\WP_Hummingbird;
@@ -70,6 +71,7 @@ class Settings extends Page {
 				'removeData'             => (bool) $settings['remove_data'],
 				'control'                => $settings['control'],
 				'controlModules'         => Utils::get_cache_control_modules(),
+				'controlMode'            => Settings_Module::get_setting( 'control_mode', 'settings' ) === 'custom' ? 'custom' : 'all',
 				'debugLog'               => (bool) $page_cache['settings']['debug_log'] || (bool) Settings_Module::get_setting( 'log', 'minify' ),
 				'logDownloads'           => $log_downloads,
 				'noticeDismissed'        => Notices::is_dismissed( 'debug-log-info' ),
@@ -160,7 +162,8 @@ class Settings extends Page {
 			),
 			'pageCaching'       => array(
 				'subsitesCanDisable' => isset( $page_cache_options['enabled'] ) && 'blog-admins' === $page_cache_options['enabled'],
-				'moduleActive'       => isset( $page_cache_options['enabled'] ) && false !== $page_cache_options['enabled'],
+				'moduleActive'       => Fast_CGI::is_fast_cgi_enabled() || ( isset( $page_cache_options['enabled'] ) && false !== $page_cache_options['enabled'] ),
+				'isStaticServer'     => Fast_CGI::is_fast_cgi_enabled(),
 			),
 		);
 	}

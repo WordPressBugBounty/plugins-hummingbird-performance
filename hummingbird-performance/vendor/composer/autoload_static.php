@@ -134,6 +134,8 @@ class ComposerStaticInit25a5bea70d4abe72a0ec8848c7ceaf6c
         'Hummingbird\\Core\\Modules\\Minify\\Housekeeper' => __DIR__ . '/../..' . '/core/modules/minify/class-housekeeper.php',
         'Hummingbird\\Core\\Modules\\Minify\\Minify_Group' => __DIR__ . '/../..' . '/core/modules/minify/class-minify-group.php',
         'Hummingbird\\Core\\Modules\\Minify\\Minify_Groups_List' => __DIR__ . '/../..' . '/core/modules/minify/class-minify-groups-list.php',
+        'Hummingbird\\Core\\Modules\\Minify\\Pending_Queue' => __DIR__ . '/../..' . '/core/modules/minify/class-pending-queue.php',
+        'Hummingbird\\Core\\Modules\\Minify\\Pending_Queue_Snapshot' => __DIR__ . '/../..' . '/core/modules/minify/class-pending-queue-snapshot.php',
         'Hummingbird\\Core\\Modules\\Minify\\Scanner' => __DIR__ . '/../..' . '/core/modules/minify/class-scanner.php',
         'Hummingbird\\Core\\Modules\\Minify\\Sources_Collector' => __DIR__ . '/../..' . '/core/modules/minify/class-sources-collector.php',
         'Hummingbird\\Core\\Modules\\Minify\\URI_Rewriter' => __DIR__ . '/../..' . '/core/modules/minify/class-uri-rewriter.php',

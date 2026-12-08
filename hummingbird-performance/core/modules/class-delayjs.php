@@ -138,7 +138,7 @@ class Delayjs extends Module {
 			return false;
 		}
 
-		if ( $avoid_delayjs || ( defined( 'WPHBDONOTDELAYJS' ) && WPHBDONOTDELAYJS ) || Utils::is_amp() || Utils::wphb_is_page_builder() || is_preview() || is_customize_preview() ) {
+		if ( $avoid_delayjs || Utils::is_critical_css_generation_request() || ( defined( 'WPHBDONOTDELAYJS' ) && WPHBDONOTDELAYJS ) || Utils::is_amp() || Utils::wphb_is_page_builder() || is_preview() || is_customize_preview() ) {
 			return false;
 		}
 
@@ -220,7 +220,7 @@ class Delayjs extends Module {
 		$options  = Utils::get_module( 'minify' )->get_options();
 		$delay_js = $options['delay_js'];
 
-		if ( ! $delay_js ) {
+		if ( ! $delay_js || Minify::is_disabled_network_wide() ) {
 			return false;
 		}
 
@@ -408,11 +408,12 @@ class Delayjs extends Module {
 		$options = Utils::get_module( 'minify' )->get_options();
 
 		return array(
-			'delay_js'                   => $options['delay_js'],
-			'delay_js_timeout'           => $options['delay_js_timeout'],
-			'delay_js_exclude_inline_js' => $options['delay_js_exclude_inline_js'],
-			'notice_dismissed'           => Notices::is_dismissed( 'delay-js-info' ),
-			'exclusions'                 => array(
+			'delay_js'                        => $options['delay_js'],
+			'delay_js_timeout'                => $options['delay_js_timeout'],
+			'delay_js_exclude_inline_js'      => $options['delay_js_exclude_inline_js'],
+			'delay_js_keywords_advanced_view' => (bool) $options['delay_js_keywords_advanced_view'],
+			'notice_dismissed'                => Notices::is_dismissed( 'delay-js-info' ),
+			'exclusions'                      => array(
 				'files'      => $options['delay_js_files_exclusion'],
 				'post_types' => $options['delay_js_post_types_exclusion'],
 				'post_urls'  => $options['delay_js_post_urls_exclusion'],

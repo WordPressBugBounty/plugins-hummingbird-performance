@@ -522,6 +522,10 @@ class Safe_Mode {
 		);
 		$changes   = array_merge( $changes, self::extract_page_cache_preload_change( $hb_settings, $safe_mode_settings ) );
 		$changes   = array_merge( $changes, self::extract_critical_css_mode_change( $hb_settings, $safe_mode_settings ) );
+		$changes   = array_merge(
+			$changes,
+			self::extract_asset_optimization_dev_mode_file_changes( $raw_hb_settings, $raw_safe_mode_settings )
+		);
 		$live_mode = self::get_font_swap_mode( $hb_settings['minify'] ?? array() );
 		$safe_mode = self::get_font_swap_mode( $safe_mode_settings['minify'] ?? array() );
 
@@ -556,6 +560,35 @@ class Safe_Mode {
 		);
 
 		return $changes;
+	}
+
+	/**
+	 * Collapse Dev Mode's per-asset changes into a single row instead of one per file.
+	 *
+	 * @param array $raw_hb_settings        Live settings, unfiltered.
+	 * @param array $raw_safe_mode_settings Safe Mode settings, unfiltered.
+	 *
+	 * @return array
+	 */
+	private static function extract_asset_optimization_dev_mode_file_changes( array $raw_hb_settings, array $raw_safe_mode_settings ): array {
+		if ( ! SafeMode::has_dev_mode_file_changes( $raw_hb_settings, $raw_safe_mode_settings ) ) {
+			return array();
+		}
+
+		return array(
+			self::build_change(
+				'minify',
+				'dev_mode_files',
+				array(
+					'settingLabel'  => __( 'Dev Mode changes', 'wphb' ),
+					'oldValue'      => 'unchanged',
+					'newValue'      => 'changed',
+					'oldValueLabel' => __( 'No changes', 'wphb' ),
+					'newValueLabel' => __( 'Files updated', 'wphb' ),
+					'redacted'      => false,
+				)
+			),
+		);
 	}
 
 	/**

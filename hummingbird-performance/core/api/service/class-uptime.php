@@ -147,7 +147,8 @@ class Uptime extends Service {
 	/**
 	 * Sync Hub or update settings.
 	 *
-	 * Making a POST request to this endpoint will trigger a confirmation email for the selected recipient.
+	 * With no settings in $data the Hub saves nothing and only returns its current settings.
+	 * A recipient who is new to the Hub's recipient list is set to pending and gets a confirmation email.
 	 *
 	 * @since 2.1.0
 	 *

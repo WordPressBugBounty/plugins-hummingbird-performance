@@ -209,9 +209,10 @@ class Settings {
 				'ao_completed_time'                     => '',
 			),
 			'cdn'         => array(
-				'enabled'        => false,
-				'excluded_files' => array(),
-				'cdn_settings'   => array(),
+				'enabled'                  => false,
+				'excluded_files'           => array(),
+				'exclusions_advanced_view' => false,
+				'cdn_settings'             => array(),
 			),
 			'uptime'      => array(
 				'enabled'       => false,
@@ -341,6 +342,7 @@ class Settings {
 				'tracking'          => false,
 				'control'           => false, // Cache control in admin bar.
 				'control_modules'   => array(),
+				'control_mode'      => 'all', // Remembers "all"/"custom" pick while the shortcut is toggled off.
 			),
 			'database'    => array(
 				'reports' => array(
@@ -377,7 +379,7 @@ class Settings {
 			'performance' => array( 'dismissed', 'reports' ),
 			'advanced'    => array( 'query_string', 'viewport_meta', 'emoji', 'post_revisions', 'prefetch', 'preconnect', 'cart_fragments' ),
 			'cloudflare'  => array( 'enabled', 'connected', 'last_check', 'email', 'api_key', 'account_id', 'zone', 'zone_name', 'plan', 'page_rules', 'cache_expiry', 'apo_paid', 'apo' ),
-			'cdn'         => array( 'enabled', 'excluded_files' ),
+			'cdn'         => array( 'enabled', 'excluded_files', 'exclusions_advanced_view' ),
 		);
 
 		return $options[ $module ];

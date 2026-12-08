@@ -1,6 +1,6 @@
 === Hummingbird Performance - Cache & Page Speed Optimization for Core Web Vitals | Critical CSS | Minify CSS | Defer CSS Javascript | CDN ===
 Plugin Name: Hummingbird Performance - Cache & Page Speed Optimization for Core Web Vitals | Critical CSS | Minify CSS | Defer CSS Javascript | CDN
-Version: 4.0.3
+Version: 4.1.0
 Author: WPMU DEV
 Author URI: https://wpmudev.com/
 Contributors: WPMUDEV
@@ -8,7 +8,7 @@ Tags: Cache, Caching, Performance, Critical CSS, Minify CSS
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.0.3
+Stable tag: 4.1.0
 License: GPLv2
 License URI: http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -110,7 +110,7 @@ Configs allow you to save your preferred Hummingbird configuration settings and 
 
 ### Delay Javascript Resources ([Pro Only](https://wpmudev.com/project/wp-hummingbird/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=hummingbird-readme-delayjs))
 
-Boost site performance dramatically by delaying the loading of JS files and third-party scripts until direct user interaction (e.g. scroll or click). Enjoy faster loading pages, improve web vitals, and ace your PageSpeed scores.
+Boost site performance dramatically by delaying the loading of JS files and third-party scripts until direct user interaction (e.g. scroll or click). Enjoy faster loading pages, improve web vitals, and ace your PageSpeed scores. 
 
 Activate in one click, includes user interaction timeout and the option to exclude critical files from being delayed. A paid WPMU DEV account (the developers of Hummingbird) is required to access this feature. You can check out our affordable plans [here](https://wpmudev.com/pricing/).
 
@@ -209,8 +209,21 @@ We take plugin security incredibly seriously; if you have a bug or vulnerability
 5. Schedule automated performance reports and instant uptime alerts easily.
 6. Track website uptime and server response times in real-time.
 
-
 == Changelog ==
+
+= 4.1.0 ( 2026-12-08 ) =
+- New: Identify Cached Pages is now available in the free version
+- New: Search for all exclusions
+- New: Advanced View for CDN and keyword exclusions
+- New: Cloudflare integration on subsites
+- New: "avoid-wphbcdn" class to skip the Hummingbird CDN for specific assets
+- Improvement: CDN is turned off automatically when it's disabled or the membership expires, so the site layout doesn't break
+- Improvement: CDN now shows bandwidth usage for the whole account
+- Improvement: Delay JavaScript and Critical CSS stop on subsites when Asset Optimization is disabled network-wide
+- Improvement: Security hardening
+- Fix: Plugin data growing indefinitely on busy sites
+- Fix: Asset Optimization page crashing with some Delay JavaScript exclusions
+- Fix: Update notice shown over the Setup Wizard
 
 = 4.0.3 ( 2026-11-16 ) =
 - Improvement: Miscellaneous code improvements and bug fixes

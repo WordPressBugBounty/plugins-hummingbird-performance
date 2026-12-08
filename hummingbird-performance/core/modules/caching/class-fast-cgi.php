@@ -132,12 +132,47 @@ class Fast_CGI {
 	}
 
 	/**
+	 * Resolve which cache method the UI should show as selected.
+	 *
+	 * Page_Cache::enable() already prefers static/FastCGI caching over local.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @param bool $page_cache_active Whether the local page cache module is currently active.
+	 *
+	 * @return string 'static' or 'local'.
+	 */
+	public static function get_display_cache_method( $page_cache_active ) {
+		if ( self::is_fast_cgi_enabled() ) {
+			return 'static';
+		}
+
+		if ( ! $page_cache_active && self::is_fast_cgi_supported() ) {
+			return 'static';
+		}
+
+		return 'local';
+	}
+
+	/**
 	 * Update fastCGI status transient.
+	 *
+	 * Also acts as the single place that detects a local -> static switch, no matter how it was triggered (Hub, UI, or the live header/hosting).
 	 *
 	 * @param bool $status FastCGI status.
 	 */
 	public static function update_fast_cgi_status( $status ) {
+		$was_enabled = (bool) self::is_fast_cgi_enabled();
+
 		set_site_transient( self::WPHB_FAST_CGI_STATUS, $status, DAY_IN_SECONDS );
+
+		if ( $status && ! $was_enabled ) {
+			$page_cache = Utils::get_module( 'page_cache' );
+
+			if ( $page_cache && $page_cache->is_locally_enabled() ) {
+				$page_cache->disable();
+			}
+		}
 	}
 
 	/**

@@ -759,17 +759,23 @@ class Hub {
 		}
 
 		$notification_settings = $hub_settings->notification;
-		$settings              = array();
 
-		if ( ! $notification_settings->is_active ) {
-			$settings['enabled'] = false;
-		} else {
-			$settings['enabled']   = true;
-			$settings['threshold'] = isset( $notification_settings->threshold ) ? (int) $notification_settings->threshold : 0;
+		// Merge into existing settings -- update_setting() replaces the whole
+		// option, so unset fields here (e.g. all_recipients) would get wiped.
+		$settings = Settings::get_setting( 'notifications', 'uptime' );
+		if ( ! is_array( $settings ) ) {
+			$settings = array();
+		}
 
-			if ( isset( $notification_settings->recipients ) && is_array( $notification_settings->recipients ) ) {
-				$settings['recipients'] = json_decode( wp_json_encode( $notification_settings->recipients ), true );
-			}
+		$settings['enabled'] = ! empty( $notification_settings->is_active );
+
+		if ( isset( $notification_settings->threshold ) ) {
+			$settings['threshold'] = (int) $notification_settings->threshold;
+		}
+
+		// Recipients stay attached regardless of active state; disabling shouldn't drop them.
+		if ( isset( $notification_settings->recipients ) && is_array( $notification_settings->recipients ) ) {
+			$settings['recipients'] = json_decode( wp_json_encode( $notification_settings->recipients ), true );
 		}
 
 		Settings::update_setting( 'notifications', $settings, 'uptime' );

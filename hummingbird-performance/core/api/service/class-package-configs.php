@@ -70,6 +70,20 @@ class Package_Configs extends Service {
 	}
 
 	/**
+	 * Update the name and description of a config on the Hub.
+	 *
+	 * @param string $config_id Hub config id.
+	 * @param array  $data      Config payload (name, description, package).
+	 *
+	 * @return array|object|WP_Error
+	 */
+	public function update_config( $config_id, $data ) {
+		$this->request->add_header_argument( 'Content-Type', 'application/json' );
+
+		return $this->request->patch( 'package-configs/' . rawurlencode( $config_id ), wp_json_encode( $data ) );
+	}
+
+	/**
 	 * Fetch this plugin's configs from the Hub.
 	 *
 	 * @param string $package_id WPMU DEV package id.

@@ -263,22 +263,53 @@ class Admin {
 	 * Redirect admin pages removed in 4.0.0 to their new location.
 	 *
 	 * Old links (Hub, emails, bookmarks) would otherwise show the
-	 * "Sorry, you are not allowed to access this page." error.
+	 * "Sorry, you are not allowed to access this page." error, or a
+	 * blank page when the page still exists but the 3.x tab ID does not.
 	 *
 	 * @since 4.0.0
 	 */
 	public function maybe_redirect_legacy_page() {
+		// Page is gone: redirect whatever the view.
 		$legacy_pages = array(
-			'wphb-performance' => 'admin.php?page=wphb',
+			'wphb-performance'   => 'admin.php?page=wphb',
+			'wphb-notifications' => 'admin.php?page=wphb-advanced&view=alerts_reports',
+		);
+
+		// Page still exists: only these 3.x tab IDs redirect.
+		$legacy_views = array(
+			'wphb-caching'      => array(
+				'main'     => 'admin.php?page=wphb-caching&view=page_cache',
+				'caching'  => 'admin.php?page=wphb-caching&view=others',
+				'gravatar' => 'admin.php?page=wphb-caching&view=others',
+				'rss'      => 'admin.php?page=wphb-caching&view=others',
+			),
+			'wphb-advanced'     => array(
+				'db' => 'admin.php?page=wphb-advanced&view=database_cleanup',
+			),
+			'wphb-minification' => array(
+				'gzip' => 'admin.php?page=wphb-minification',
+			),
 		);
 
 		$current_page = $this->get_current_page_slug();
-		if ( ! isset( $legacy_pages[ $current_page ] ) ) {
+		$current_view = sanitize_key( filter_input( INPUT_GET, 'view', FILTER_UNSAFE_RAW ) );
+
+		// Network Admin has no Asset Optimization page: open its network setting while it is off, the main site's page once it is on.
+		if ( is_network_admin() && 'wphb-minification' === $current_page ) {
+			$url = Minify::is_disabled_network_wide()
+				? network_admin_url( 'admin.php?page=wphb-settings&view=permissions' )
+				: get_admin_url( get_main_site_id(), 'admin.php?page=wphb-minification' );
+
+			wp_safe_redirect( $url );
+			exit;
+		}
+
+		$path = $legacy_pages[ $current_page ] ?? $legacy_views[ $current_page ][ $current_view ] ?? null;
+		if ( ! $path ) {
 			return;
 		}
 
-		$path = $legacy_pages[ $current_page ];
-		$url  = is_network_admin() ? network_admin_url( $path ) : admin_url( $path );
+		$url = is_network_admin() ? network_admin_url( $path ) : admin_url( $path );
 
 		wp_safe_redirect( $url );
 		exit;
@@ -420,6 +451,9 @@ class Admin {
 	 * Refresh fastCGI status.
 	 */
 	public function wphb_refresh_fast_cgi_status() {
+		// Cheap, local-only check to sync hub side FastCGI status change.
+		Utils::get_api()->hosting->has_fast_cgi();
+
 		$current_page = $this->get_current_page_slug();
 		if ( 'wphb-caching' !== $current_page ) {
 			return;

@@ -1033,8 +1033,10 @@ class Cloudflare extends Module {
 		if ( 'attachment' === $post_type ) {
 			$attachment_urls = array();
 			foreach ( get_intermediate_image_sizes() as $size ) {
-				$attachment_src    = wp_get_attachment_image_src( $post_id, $size );
-				$attachment_urls[] = $attachment_src[0];
+				$attachment_src = wp_get_attachment_image_src( $post_id, $size );
+				if ( $attachment_src ) {
+					$attachment_urls[] = $attachment_src[0];
+				}
 			}
 			$urls = array_merge(
 				$urls,

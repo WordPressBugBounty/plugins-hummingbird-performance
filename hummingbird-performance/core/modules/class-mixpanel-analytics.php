@@ -61,6 +61,7 @@ class Mixpanel_Analytics extends Module {
 		'wphb-minification' => 'ao_page',
 		'wphb-caching'      => 'pagecaching_page',
 		'wphb-setup'        => 'setup_wizard',
+		'wphb-settings'     => 'settings',
 	);
 
 	/**

@@ -171,8 +171,22 @@ class Configs {
 		$existing = get_site_option( self::OPTION_NAME, array() );
 		update_site_option( self::OPTION_NAME, $list );
 		$this->handleActivityLog( $existing, $list );
+		$failed = $configs->sync_edits_to_hub( $existing, $list );
 
-		wp_send_json_success( array( 'configs' => $list ) );
+		$warning = '';
+		if ( $failed ) {
+			// Re-check only retries with Hub access, so a disconnected site is not promised one.
+			$warning = Utils::has_access_to_hub()
+				? __( 'Saved on this site. The Hub could not be updated and will be retried on the next re-check.', 'wphb' )
+				: __( 'Saved on this site. The change will be sent to the Hub once the site is reconnected.', 'wphb' );
+		}
+
+		wp_send_json_success(
+			array(
+				'configs' => $list,
+				'warning' => $warning,
+			)
+		);
 	}
 
 	/**

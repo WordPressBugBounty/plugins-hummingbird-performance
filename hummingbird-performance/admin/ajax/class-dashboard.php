@@ -20,6 +20,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Dashboard {
 
 	/**
+	 * Activity log module slug.
+	 *
+	 * @var string
+	 */
+	const ACTIVITY_MODULE = 'dashboard';
+
+	/**
 	 * Dashboard constructor.
 	 */
 	public function __construct() {
@@ -52,6 +59,8 @@ class Dashboard {
 				$mod->clear_cache();
 			}
 		}
+
+		Activity_Log::record( self::ACTIVITY_MODULE, __( 'All cache cleared.', 'wphb' ) );
 
 		wp_send_json_success(
 			array(

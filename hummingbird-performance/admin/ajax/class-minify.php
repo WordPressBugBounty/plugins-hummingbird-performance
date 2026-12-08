@@ -206,6 +206,7 @@ class Minify {
 		if ( Utils::get_module( 'critical_css' )->is_active() ) {
 			Utils::get_module( 'mixpanel_analytics' )->events( 'asset_optimization' )->track_critical_css_cache_purge();
 		}
+		Activity_Log::record( self::ACTIVITY_MODULE, __( 'AO cache cleared.', 'wphb' ) );
 
 		wp_send_json_success(
 			array(
@@ -800,14 +801,6 @@ class Minify {
 		$current_swap_mode  = $this->get_font_swap_mode( $options );
 
 		if ( $previous_swap_mode !== $current_swap_mode ) {
-			Activity_Log::record_toggle_when_changed(
-				self::ACTIVITY_MODULE,
-				'off' !== $previous_swap_mode,
-				'off' !== $current_swap_mode,
-				__( 'Swap web fonts enabled.', 'wphb' ),
-				__( 'Swap web fonts disabled.', 'wphb' )
-			);
-
 			if ( 'safe' === $previous_swap_mode || 'safe' === $current_swap_mode ) {
 				Activity_Log::record_toggle_when_changed(
 					self::ACTIVITY_MODULE,
@@ -941,6 +934,10 @@ class Minify {
 		$options['delay_js_plugins_themes_exclusion'] = isset( $settings['plugins'] ) ? array_map( 'sanitize_text_field', (array) $settings['plugins'] ) : array();
 		$options['delay_js_ads_tracker_exclusion']    = isset( $settings['ads'] ) ? array_map( 'sanitize_key', (array) $settings['ads'] ) : array();
 		$options['delay_js_exclusions']               = isset( $settings['keywords'] ) ? array_map( 'sanitize_text_field', (array) $settings['keywords'] ) : array();
+
+		if ( isset( $settings['keywords_advanced_view'] ) ) {
+			$options['delay_js_keywords_advanced_view'] = (bool) $settings['keywords_advanced_view'];
+		}
 
 		$minify->update_options( $options );
 		$minify->clear_cache( false );

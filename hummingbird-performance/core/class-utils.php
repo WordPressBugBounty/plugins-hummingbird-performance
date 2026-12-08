@@ -639,6 +639,9 @@ class Utils {
 			case 'wpmudev':
 				$link = "$domain/$utm_tags";
 				break;
+			case 'hub':
+				$link = "$domain/hub2/?hpo=hummingbird";
+				break;
 			case 'tutorials':
 				$link = "$domain/blog/tutorials/tutorial-category/hummingbird-pro/$utm_tags";
 				break;
@@ -1385,6 +1388,17 @@ class Utils {
 
 		// amp_is_request For AMP plugin v2.0+ and is_amp_endpoint For older/other AMP plugins.
 		return ( function_exists( 'is_amp_endpoint' ) && is_amp_endpoint() ) || ( function_exists( 'amp_is_request' ) && amp_is_request() );
+	}
+
+	/**
+	 * Whether the WPMU DEV critical CSS service is fetching this page to generate critical CSS for it.
+	 *
+	 * @since 4.0.1
+	 *
+	 * @return bool
+	 */
+	public static function is_critical_css_generation_request() {
+		return isset( $_GET['hb_doing_critical'] ) && 1 === absint( $_GET['hb_doing_critical'] );
 	}
 
 	/**

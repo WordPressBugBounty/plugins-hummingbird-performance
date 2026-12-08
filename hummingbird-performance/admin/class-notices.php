@@ -280,7 +280,6 @@ class Notices {
 			'plugin-compat'               => 'user',
 			'free-deactivated'            => 'site',
 			'connect-for-site-monitoring' => 'site',
-			'cache-cleaned'               => 'site',
 		);
 
 		if ( isset( $react_notices[ $notice ] ) ) {
@@ -299,6 +298,7 @@ class Notices {
 			'free-rated',
 			'legacy-critical-css',
 			'cache-global-cleared',
+			'cache-cleaned',
 		);
 
 		if ( in_array( $notice, $user_notices, true ) ) {
@@ -766,11 +766,7 @@ class Notices {
 	 * @return array Empty array when there's nothing to show.
 	 */
 	public function get_cache_cleaned_notice() {
-		if ( ! React_Notices::is_dismissed( 'cache-cleaned' ) && $this->is_dismissed( 'cache-cleaned', 'option' ) ) {
-			React_Notices::mark_dismissed( 'cache-cleaned', 'site' );
-		}
-
-		if ( React_Notices::is_dismissed( 'cache-cleaned' ) ) {
+		if ( $this->is_dismissed( 'cache-cleaned', 'option' ) ) {
 			return array();
 		}
 
@@ -783,42 +779,59 @@ class Notices {
 			return array();
 		}
 
-		$actions = array();
-
 		if ( $minify_active ) {
 			$description = Whitelabel::replace_branding_terms( __( "We've noticed you've made changes to your website. If you’ve installed new plugins or themes, we recommend you re-check Hummingbird's Asset Optimization configuration to ensure those new files are added	correctly.", 'wphb' ) );
-
-			$recheck_url = add_query_arg(
-				array(
-					'recheck-files' => 'true',
-					'_wpnonce'      => wp_create_nonce( 'wphb-recheck-files' ),
-				),
-				Utils::get_admin_menu_url( 'minification' )
-			);
-
-			$actions[] = array(
-				'label' => __( 'Re-check Asset Optimization', 'wphb' ),
-				'url'   => esc_url( $recheck_url ),
-			);
 		} else {
 			$description = Whitelabel::replace_branding_terms( __( "We've noticed you've made changes to your website. We recommend you clear Hummingbird's page cache to avoid any issues.", 'wphb' ) );
 		}
-
-		// Mirrors the legacy notice's always-present "Clear Cache" button
-		// (bound to an instant AJAX purge there); here it links to the
-		// Caching page instead, since the generic toast only supports
-		// URL-opening actions (see usePageNotices.jsx).
-		$actions[] = array(
-			'label' => __( 'Clear Cache', 'wphb' ),
-			'url'   => esc_url( Utils::get_admin_menu_url( 'caching' ) ),
-		);
 
 		return array(
 			'id'          => 'cache-cleaned',
 			'description' => $description,
 			'scope'       => 'site',
-			'actions'     => $actions,
+			'cta'         => $this->get_cache_cleaned_cta( $minify_active, $caching_active ),
 		);
+	}
+
+	/**
+	 * Secondary CTA for the "cache-cleaned" modal, alongside "Clear Cache".
+	 * Mirrors clear_cache()'s recheck/adjust-settings links and gating.
+	 *
+	 * @since 4.1.0
+	 *
+	 * @param bool $minify_active  Whether the minify module is active.
+	 * @param bool $caching_active Whether the page cache module is active.
+	 *
+	 * @return array Empty array when neither CTA applies.
+	 */
+	private function get_cache_cleaned_cta( $minify_active, $caching_active ) {
+		if ( $minify_active && ! ( is_multisite() && is_network_admin() ) ) {
+			return array(
+				'type'  => 'recheck-ao',
+				'label' => __( 'Re-check Asset Optimization', 'wphb' ),
+				'url'   => esc_url_raw(
+					add_query_arg(
+						array(
+							'recheck-files'       => 'true',
+							'_wpnonce'            => wp_create_nonce( 'wphb-recheck-files' ),
+							'wphb-notice-dismiss' => 'cache-cleaned',
+						),
+						Utils::get_admin_menu_url( 'minification' )
+					)
+				),
+			);
+		}
+
+		if ( $caching_active && ( ! is_multisite() || is_network_admin() ) ) {
+			return array(
+				'type'  => 'adjust-settings',
+				'label' => __( 'Adjust notification settings', 'wphb' ),
+				// No dismiss flag: this only opens the settings, and the notice stays until it is acted on.
+				'url'   => esc_url_raw( Utils::get_admin_menu_url( 'caching' ) . '#wphb-detection-settings' ),
+			);
+		}
+
+		return array();
 	}
 
 	/**
@@ -849,8 +862,9 @@ class Notices {
 			// Add new files link.
 			$recheck_file_url = add_query_arg(
 				array(
-					'recheck-files' => 'true',
-					'_wpnonce'      => wp_create_nonce( 'wphb-recheck-files' ),
+					'recheck-files'       => 'true',
+					'_wpnonce'            => wp_create_nonce( 'wphb-recheck-files' ),
+					'wphb-notice-dismiss' => 'cache-cleaned',
 				),
 				Utils::get_admin_menu_url( 'minification' )
 			);
@@ -862,6 +876,7 @@ class Notices {
 
 		$additional .= '<a href="#" id="wp-admin-notice-wphb-clear-cache" class="button">' . __( 'Clear Cache', 'wphb' ) . '</a>';
 		if ( $caching_active ) {
+			// No dismiss flag: this only opens the settings, and the notice stays until it is acted on.
 			$adjust_settings_url = Utils::get_admin_menu_url( 'caching' ) . '#wphb-detection-settings';
 			if ( ! is_multisite() || is_network_admin() ) {
 				$additional .= '<a href="' . esc_url( $adjust_settings_url ) . '" style="color:#888;margin-left:10px;text-decoration:none">' . __( 'Adjust notification settings', 'wphb' ) . '</a>';
@@ -1230,7 +1245,7 @@ class Notices {
 			'actions'     => array(
 				array(
 					'label' => __( 'Learn more', 'wphb' ),
-					'url'   => esc_url( Utils::get_link( 'plugin', 'hummingbird_update_notice_learn_more' ) . '#changelog' ),
+					'url'   => esc_url_raw( Utils::get_link( 'plugin', 'hummingbird_update_notice_learn_more' ) . '#changelog' ),
 				),
 				array(
 					// No `url` -- this action just dismisses the notice.
@@ -1238,7 +1253,7 @@ class Notices {
 				),
 				array(
 					'label' => __( 'Update now', 'wphb' ),
-					'url'   => esc_url( $this->get_plugin_update_url() ),
+					'url'   => esc_url_raw( $this->get_plugin_update_url() ),
 				),
 			),
 		);

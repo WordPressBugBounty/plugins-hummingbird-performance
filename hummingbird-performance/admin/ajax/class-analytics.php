@@ -57,6 +57,11 @@ class Analytics {
 		$mixpanel   = Utils::get_module( 'mixpanel_analytics' );
 		$properties = isset( $data['properties'] ) && is_array( $data['properties'] ) ? $mixpanel->wphb_sanitize_data( $data['properties'] ) : array();
 
+		// The browser only ever reports the disconnect modal being cancelled; the builder adds the opt-in state, as it does for the submit.
+		if ( 'Disconnect Site' === $event ) {
+			wp_send_json_success( array( 'tracked' => $mixpanel->events( 'general' )->track_disconnect_site( 'cancel' ) ) );
+		}
+
 		wp_send_json_success( array( 'tracked' => $mixpanel->track( $event, $properties ) ) );
 	}
 }

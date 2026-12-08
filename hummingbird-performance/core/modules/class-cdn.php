@@ -56,6 +56,13 @@ class Cdn extends Module {
 	const CRON_HOOK = 'wp_hb_daily_cron';
 
 	/**
+	 * API error code for a lapsed membership ("Not a current member.").
+	 *
+	 * @since 4.0
+	 */
+	const API_ERROR_NOT_MEMBER = 3;
+
+	/**
 	 * API version.
 	 *
 	 * @access private
@@ -81,9 +88,13 @@ class Cdn extends Module {
 	 * Schedule cron
 	 */
 	public function schedule_cron() {
-		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
-			wp_schedule_event( time(), 'daily', self::CRON_HOOK );
+		// A lapsed membership locks the zone without a warning day, so check twice a day. Events scheduled daily by 4.0 are moved over here.
+		if ( 'twicedaily' === wp_get_schedule( self::CRON_HOOK ) ) {
+			return;
 		}
+
+		wp_clear_scheduled_hook( self::CRON_HOOK );
+		wp_schedule_event( time(), 'twicedaily', self::CRON_HOOK );
 	}
 
 	/**
@@ -108,14 +119,32 @@ class Cdn extends Module {
 		$new_status   = $this->parse_cdn_status_response( $api_response );
 
 		if ( $new_status && ! is_wp_error( $new_status ) ) {
-			$previous_url = $this->get_active_cdn_url();
-
-			Settings::update_setting( 'cdn_settings', $new_status, 'cdn' );
-
-			$this->purge_page_cache_on_url_change( $previous_url );
+			$this->save_status( $new_status );
+		} elseif ( is_wp_error( $new_status ) && self::API_ERROR_NOT_MEMBER === (int) $new_status->get_error_code() && is_object( $status ) ) {
+			// The server locks the zone once the membership lapses. Stop rewriting now instead of waiting for the Dashboard plugin's sync to flip is_member().
+			$disabled              = clone $status;
+			$disabled->cdn_enabled = false;
+			$this->save_status( $disabled );
 		}
 
 		return $new_status;
+	}
+
+	/**
+	 * Persist a CDN status and clear the page cache when the rewrite target changed.
+	 *
+	 * @since 4.0
+	 *
+	 * @param object $status Status to store as `cdn_settings`.
+	 *
+	 * @return void
+	 */
+	private function save_status( $status ) {
+		$previous_url = $this->get_active_cdn_url();
+
+		Settings::update_setting( 'cdn_settings', $status, 'cdn' );
+
+		$this->purge_page_cache_on_url_change( $previous_url );
 	}
 
 	/**
@@ -132,14 +161,15 @@ class Cdn extends Module {
 		$settings = $options['cdn_settings'];
 
 		return array(
-			'enabled'         => $this->is_active(),
-			'exclusions'      => implode( "\n", (array) $options['excluded_files'] ),
-			'cdnEnabling'     => ! empty( $settings->cdn_enabling ),
-			'endpointUrl'     => ! empty( $settings->endpoint_url ) ? $settings->endpoint_url : '',
-			'statusString'    => $this->get_status_string( $this->is_active(), $settings ),
-			'bandwidthUrl'    => Utils::get_link( 'account', 'hummingbird_cdn_bandwidth' ),
-			'noticeDismissed' => Notices::is_dismissed( 'cdn-exclusions-info' ),
-			'aoEnabled'       => Utils::get_module( 'minify' )->is_active(),
+			'enabled'                => $this->is_active(),
+			'exclusions'             => implode( "\n", (array) $options['excluded_files'] ),
+			'exclusionsAdvancedView' => (bool) $options['exclusions_advanced_view'],
+			'cdnEnabling'            => ! empty( $settings->cdn_enabling ),
+			'endpointUrl'            => ! empty( $settings->endpoint_url ) ? $settings->endpoint_url : '',
+			'statusString'           => $this->get_status_string( $this->is_active(), $settings ),
+			'bandwidthUrl'           => Utils::get_link( 'account', 'hummingbird_cdn_bandwidth' ),
+			'noticeDismissed'        => Notices::is_dismissed( 'cdn-exclusions-info' ),
+			'aoEnabled'              => Utils::get_module( 'minify' )->is_active(),
 		);
 	}
 
@@ -162,7 +192,8 @@ class Cdn extends Module {
 			return 'activating';
 		}
 
-		$bandwidth      = isset( $settings->bandwidth ) ? (float) $settings->bandwidth : 0.0;
+		// The limit covers the whole account, so compare the account total rather than this site's share.
+		$bandwidth      = isset( $settings->user_bandwidth_in_bytes ) ? (float) $settings->user_bandwidth_in_bytes : 0.0;
 		$bandwidth_plan = ! empty( $settings->bandwidth_plan ) ? (int) $settings->bandwidth_plan : 10;
 		$percentage     = round( 100 * $bandwidth / 1024 / 1024 / 1024 / $bandwidth_plan );
 
@@ -170,7 +201,8 @@ class Cdn extends Module {
 			return 'overcap';
 		}
 
-		if ( $percentage >= 90 ) {
+		// Near the limit the CDN still serves. If the API reports it off (lapsed membership), say disabled instead.
+		if ( $percentage >= 90 && ! empty( $settings->cdn_enabled ) ) {
 			return 'upgrade';
 		}
 
@@ -198,7 +230,10 @@ class Cdn extends Module {
 			return $should_rewrite;
 		}
 
-		$should_rewrite = ! ( is_admin() || is_customize_preview() || is_embed() );
+		// ?avoid-wphbcdn=true bypasses the CDN for one request.
+		$avoid_cdn = filter_input( INPUT_GET, 'avoid-wphbcdn', FILTER_VALIDATE_BOOLEAN );
+
+		$should_rewrite = ! ( $avoid_cdn || is_admin() || is_customize_preview() || is_embed() || Utils::is_critical_css_generation_request() );
 
 		return $should_rewrite;
 	}
@@ -351,7 +386,8 @@ class Cdn extends Module {
 	private function prepare_cdn_base_url() {
 		$settings = $this->get_cdn_settings();
 
-		if ( empty( $settings ) || empty( $settings->site_id ) || empty( $settings->endpoint_url ) ) {
+		// The API drops cdn_enabled a day before it locks the zone (every request then returns 403) while still returning the endpoint, so the flag has to gate rewriting too.
+		if ( empty( $settings ) || empty( $settings->cdn_enabled ) || empty( $settings->site_id ) || empty( $settings->endpoint_url ) ) {
 			return '';
 		}
 
@@ -561,7 +597,7 @@ class Cdn extends Module {
 		if ( $value ) {
 			$this->enable_cdn();
 		} else {
-			// Otherwise this site's server keeps pinging the CDN API daily
+			// Otherwise this site's server keeps pinging the CDN API twice a day
 			// forever, even after the feature is turned off.
 			wp_clear_scheduled_hook( self::CRON_HOOK );
 		}

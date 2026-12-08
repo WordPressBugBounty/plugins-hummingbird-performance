@@ -78,7 +78,8 @@ class Advanced extends Page {
 					'threshold' => isset( $lazy['threshold'] ) ? (int) $lazy['threshold'] : 0,
 				),
 				'commentLimit'       => (int) get_option( 'comments_per_page' ),
-				'gravatarUrl'        => admin_url( 'admin.php?page=wphb-caching&view=others' ),
+				// Gravatar caching is a network setting on a multisite: the Others tab exists only in the Network Admin.
+				'gravatarUrl'        => $this->get_gravatar_caching_url(),
 				'rules'              => Ajax_Tools::get_rules(),
 			),
 			'databaseCleanup'        => array(
@@ -91,6 +92,24 @@ class Advanced extends Page {
 			'alertsReports'   => Alerts_Reports::get_page_data(),
 			'uptime'          => Ajax_Uptime::get_page_data( $this->get_uptime_data_range() ),
 		);
+	}
+
+	/**
+	 * Link to the Gravatar Caching settings (Cache > Others). On a multisite that tab lives in the Network Admin,
+	 * so site admins who cannot manage the network get no link.
+	 *
+	 * @since 4.0.0
+	 *
+	 * @return string
+	 */
+	private function get_gravatar_caching_url() {
+		$path = 'admin.php?page=wphb-caching&view=others';
+
+		if ( ! is_multisite() ) {
+			return admin_url( $path );
+		}
+
+		return current_user_can( 'manage_network' ) ? network_admin_url( $path ) : '';
 	}
 
 	/**

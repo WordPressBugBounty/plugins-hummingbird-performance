@@ -23,6 +23,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Database_Cleanup {
 
 	/**
+	 * Activity log module slug.
+	 *
+	 * @var string
+	 */
+	const ACTIVITY_MODULE = 'database';
+
+	/**
 	 * Database_Cleanup constructor.
 	 */
 	public function __construct() {
@@ -103,6 +110,8 @@ class Database_Cleanup {
 			$settings = array();
 		}
 
+		$was_enabled = ! empty( $settings['enabled'] );
+
 		$frequency = isset( $data['frequency'] ) ? (int) $data['frequency'] : 7;
 		if ( ! in_array( $frequency, array( 1, 7, 30 ), true ) ) {
 			$frequency = 7;
@@ -137,6 +146,10 @@ class Database_Cleanup {
 			$settings['tables'][ $field ] = ! empty( $tables[ $field ] );
 		}
 
+		$previous_recipient_emails = ! empty( $settings['recipients'] ) && is_array( $settings['recipients'] )
+			? wp_list_pluck( $settings['recipients'], 'email' )
+			: array();
+
 		$recipients             = isset( $data['recipients'] ) && is_array( $data['recipients'] ) ? $data['recipients'] : array();
 		$settings['recipients'] = array();
 		foreach ( $recipients as $recipient ) {
@@ -149,6 +162,8 @@ class Database_Cleanup {
 			);
 		}
 
+		$new_recipient_emails = wp_list_pluck( $settings['recipients'], 'email' );
+
 		$settings['last_sent'] = '';
 
 		Settings::update_setting( 'reports', $settings, 'database' );
@@ -160,6 +175,22 @@ class Database_Cleanup {
 			}
 		} else {
 			wp_clear_scheduled_hook( 'wphb_database_report' );
+		}
+
+		Activity_Log::record_toggle_when_changed(
+			self::ACTIVITY_MODULE,
+			$was_enabled,
+			$settings['enabled'],
+			__( 'Cleanup schedule enabled.', 'wphb' ),
+			__( 'Cleanup schedule disabled.', 'wphb' )
+		);
+
+		if ( array_diff( $new_recipient_emails, $previous_recipient_emails ) ) {
+			Activity_Log::record( self::ACTIVITY_MODULE, __( 'Recipient added.', 'wphb' ) );
+		}
+
+		if ( array_diff( $previous_recipient_emails, $new_recipient_emails ) ) {
+			Activity_Log::record( self::ACTIVITY_MODULE, __( 'Recipient removed.', 'wphb' ) );
 		}
 
 		wp_send_json_success( array( 'settings' => $this->with_avatars( $settings ) ) );
@@ -186,11 +217,21 @@ class Database_Cleanup {
 			$settings = array();
 		}
 
+		$was_enabled = ! empty( $settings['enabled'] );
+
 		$settings['enabled'] = false;
 
 		wp_clear_scheduled_hook( 'wphb_database_report' );
 
 		Settings::update_setting( 'reports', $settings, 'database' );
+
+		Activity_Log::record_toggle_when_changed(
+			self::ACTIVITY_MODULE,
+			$was_enabled,
+			$settings['enabled'],
+			__( 'Cleanup schedule enabled.', 'wphb' ),
+			__( 'Cleanup schedule disabled.', 'wphb' )
+		);
 
 		wp_send_json_success( array( 'settings' => $this->with_avatars( $settings ) ) );
 	}
